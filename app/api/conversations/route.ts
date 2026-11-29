@@ -40,14 +40,20 @@ export async function POST(request: NextRequest) {
       return typeof item.user === "string" && typeof item.ai === "string" && Boolean(item.user.trim()) && Boolean(item.ai.trim())
     })
     .slice(0, 100)
-    .flatMap((message) => [
-      { conversation_id: conversation.id, role: "user", content: message.user.slice(0, 1000) },
-      { conversation_id: conversation.id, role: "assistant", content: message.ai.slice(0, 4000) },
-    ])
+    .flatMap((message, index) => {
+      const userCreatedAt = Date.now() + index * 2
+      return [
+        { conversation_id: conversation.id, role: "user", content: message.user.slice(0, 1000), created_at: new Date(userCreatedAt).toISOString() },
+        { conversation_id: conversation.id, role: "assistant", content: message.ai.slice(0, 4000), created_at: new Date(userCreatedAt + 1).toISOString() },
+      ]
+    })
 
   if (safeMessages.length) {
     const { error: messagesError } = await supabase.from("messages").insert(safeMessages)
-    if (messagesError) return NextResponse.json({ error: "Could not save chat" }, { status: 500 })
+    if (messagesError) {
+      await supabase.from("conversations").delete().eq("id", conversation.id).eq("user_id", user.id)
+      return NextResponse.json({ error: "Could not save chat" }, { status: 500 })
+    }
   }
 
   return NextResponse.json({ conversation })

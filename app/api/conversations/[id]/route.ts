@@ -7,11 +7,20 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
+  const { data: conversation, error: conversationError } = await supabase
+    .from("conversations")
+    .select("id")
+    .eq("id", id)
+    .eq("user_id", user.id)
+    .maybeSingle()
+  if (conversationError || !conversation) return NextResponse.json({ error: "Chat not found" }, { status: 404 })
+
   const { data, error } = await supabase
     .from("messages")
     .select("id, role, content, created_at")
     .eq("conversation_id", id)
     .order("created_at", { ascending: true })
+    .order("id", { ascending: true })
   if (error) return NextResponse.json({ error: "Could not load chat" }, { status: 500 })
   return NextResponse.json({ messages: data ?? [] })
 }

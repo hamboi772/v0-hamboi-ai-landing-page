@@ -56,10 +56,11 @@ async function getConversationHistory(supabase: Awaited<ReturnType<typeof create
     .from("messages")
     .select("role, content")
     .eq("conversation_id", conversationId)
-    .order("created_at", { ascending: true })
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
     .limit(20)
   if (error) throw error
-  return data?.map((message: { role: string; content: string }) => ({ role: message.role, content: message.content })) ?? []
+  return data?.reverse().map((message: { role: string; content: string }) => ({ role: message.role, content: message.content })) ?? []
 }
 
 async function saveMessages(
@@ -68,11 +69,18 @@ async function saveMessages(
   userMsg: string,
   botResponse: string,
 ) {
+  const userCreatedAt = Date.now()
   const { error } = await supabase.from("messages").insert([
-    { conversation_id: conversationId, role: "user", content: userMsg },
-    { conversation_id: conversationId, role: "assistant", content: botResponse },
+    { conversation_id: conversationId, role: "user", content: userMsg, created_at: new Date(userCreatedAt).toISOString() },
+    { conversation_id: conversationId, role: "assistant", content: botResponse, created_at: new Date(userCreatedAt + 1).toISOString() },
   ])
   if (error) throw error
+
+  const { error: updateError } = await supabase
+    .from("conversations")
+    .update({ updated_at: new Date().toISOString() })
+    .eq("id", conversationId)
+  if (updateError) console.error("Conversation timestamp update failed", updateError.code)
 }
 
 function detectCrisis(input: string): string | null {
