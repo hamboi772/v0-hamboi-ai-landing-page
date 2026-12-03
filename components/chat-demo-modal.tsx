@@ -172,23 +172,24 @@ export function ChatDemoModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
     if (!supabase) return setAuthError("Sign in is unavailable right now.")
 
     try {
-      const result = authMode === "sign-in"
-        ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-              emailRedirectTo: process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL || `${window.location.origin}/auth/callback`,
-            },
-          })
+      if (authMode === "sign-up") {
+        const response = await fetch("/api/auth/sign-up", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        })
+        if (!response.ok) {
+          const payload = await response.json().catch(() => null)
+          return setAuthError(payload?.error ?? "We couldn't create your account. Please try again.")
+        }
+      }
+
+      const result = await supabase.auth.signInWithPassword({ email, password })
 
       if (result.error?.code === "email_not_confirmed") {
         return setAuthError("Please confirm your email from the link we sent, then sign in again.")
       }
       if (result.error) return setAuthError("That email or password could not be used. Please try again.")
-      if (authMode === "sign-up" && !result.data.session) {
-        return setAuthError("Check your email to confirm your account. Your guest chat is still in this tab; sign in after confirming to save it.")
-      }
       if (!result.data.user || !result.data.session) {
         return setAuthError("Sign in was not completed. Your guest chat is still in this tab.")
       }
