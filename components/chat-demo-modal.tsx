@@ -12,6 +12,8 @@ interface SavedConversation { id: string; title: string; created_at: string; upd
 const GUEST_HISTORY_KEY = "hamboi-guest-chat-history"
 const makeId = () => `session_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`
 
+export const CHAT_DEMO_VISIBILITY_EVENT = "hamboi:chat-demo-visibility"
+
 export function ChatDemoModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [conversation, setConversation] = useState<ConversationMessage[]>([])
   const [savedChats, setSavedChats] = useState<SavedConversation[]>([])
@@ -68,6 +70,10 @@ export function ChatDemoModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }) }, [conversation, displayingMessage])
   useEffect(() => { if (isOpen) setTimeout(() => textInputRef.current?.focus(), 100) }, [isOpen])
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent<boolean>(CHAT_DEMO_VISIBILITY_EVENT, { detail: isOpen }))
+  }, [isOpen])
 
   const clearChat = () => {
     setConversation([]); setConversationId(null); setError(""); setDisplayingMessage(null); setTextInput(""); setShowHistory(false); sessionIdRef.current = makeId()

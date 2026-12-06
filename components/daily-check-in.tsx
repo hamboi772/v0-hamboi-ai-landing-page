@@ -5,6 +5,7 @@ import { Heart, Smile, Meh, Frown, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { createClient } from "@/lib/supabase/client"
+import { CHAT_DEMO_VISIBILITY_EVENT } from "@/components/chat-demo-modal"
 
 const moods = [
   { icon: Heart, label: "Great", color: "text-green-500", value: 5 },
@@ -18,6 +19,13 @@ export function DailyCheckIn() {
   const [showCheckIn, setShowCheckIn] = useState(false)
   const [selectedMood, setSelectedMood] = useState<number | null>(null)
   const [saving, setSaving] = useState(false)
+  const [isChatOpen, setIsChatOpen] = useState(false)
+
+  useEffect(() => {
+    const handleChatVisibility = (event: Event) => setIsChatOpen((event as CustomEvent<boolean>).detail)
+    window.addEventListener(CHAT_DEMO_VISIBILITY_EVENT, handleChatVisibility)
+    return () => window.removeEventListener(CHAT_DEMO_VISIBILITY_EVENT, handleChatVisibility)
+  }, [])
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -63,7 +71,7 @@ export function DailyCheckIn() {
     }
   }
 
-  if (!showCheckIn) return null
+  if (!showCheckIn || isChatOpen) return null
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 bg-hamboi-dark-card border-2 border-hamboi-purple/40 rounded-2xl shadow-2xl shadow-hamboi-purple/20 p-6 z-50 animate-in slide-in-from-bottom duration-300">
