@@ -3,6 +3,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Cormorant_Garamond, DM_Sans } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { Toaster } from "sonner"
 import { ResizeObserverFix } from "@/components/resize-observer-fix"
 import "./globals.css"
 
@@ -92,6 +93,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <ResizeObserverFix />
         {children}
+        <Toaster position="top-center" />
         <Analytics />
         <script
           dangerouslySetInnerHTML={{
