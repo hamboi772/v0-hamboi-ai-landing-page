@@ -41,7 +41,7 @@ export function MoodTrackerDashboard() {
 
   const fetchMoodHistory = async () => {
     try {
-      const response = await fetch("/api/moods")
+      const response = await fetch("/api/moods", { cache: "no-store" })
       if (response.status === 401) { setAuthRequired(true); return }
       const data = await response.json()
       if (data.success) { setMoodHistory(data.moods); setAuthRequired(false) }

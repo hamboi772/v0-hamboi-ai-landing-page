@@ -32,6 +32,8 @@ export async function POST(request: NextRequest) {
   }
 }
 
+export const dynamic = "force-dynamic"
+
 export async function GET() {
   const { supabase, user } = await getAuthenticatedSupabase()
   if (!user) return NextResponse.json({ error: "Sign in required" }, { status: 401 })
@@ -47,5 +49,5 @@ export async function GET() {
     return NextResponse.json({ error: "Failed to fetch entries" }, { status: 500 })
   }
 
-  return NextResponse.json({ success: true, entries: data ?? [] })
+  return NextResponse.json({ success: true, entries: data ?? [] }, { headers: { "Cache-Control": "private, no-store" } })
 }

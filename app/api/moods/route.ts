@@ -29,6 +29,8 @@ export async function POST(request: NextRequest) {
   }
 }
 
+export const dynamic = "force-dynamic"
+
 export async function GET() {
   const { supabase, user } = await getAuthenticatedSupabase()
   if (!user) return NextResponse.json({ error: "Sign in required" }, { status: 401 })
@@ -43,5 +45,5 @@ export async function GET() {
     console.error("Mood fetch failed", error.code)
     return NextResponse.json({ error: "Failed to fetch moods" }, { status: 500 })
   }
-  return NextResponse.json({ success: true, moods: data ?? [] })
+  return NextResponse.json({ success: true, moods: data ?? [] }, { headers: { "Cache-Control": "private, no-store" } })
 }

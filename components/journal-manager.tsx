@@ -50,7 +50,7 @@ export function JournalManager() {
 
   const fetchEntries = async () => {
     try {
-      const res = await fetch("/api/journal")
+      const res = await fetch("/api/journal", { cache: "no-store" })
       if (res.status === 401) { setAuthRequired(true); return }
       const data = await res.json()
       if (data.success) { setEntries(data.entries); setAuthRequired(false) }
