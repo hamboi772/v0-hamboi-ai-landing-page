@@ -1,0 +1,118 @@
+"use client"
+
+import { useEffect, useState, type FormEvent, type ReactNode } from "react"
+import { createClient } from "@/lib/supabase/client"
+
+type AuthUser = { id: string; email?: string }
+
+export function WellnessAuthGate({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [checking, setChecking] = useState(true)
+  const [isCreatingAccount, setIsCreatingAccount] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState("")
+  const [error, setError] = useState("")
+
+  useEffect(() => {
+    const supabase = createClient()
+    if (!supabase) {
+      setError("Supabase isn’t configured yet. Add the project URL and publishable key in Vercel environment variables.")
+      setChecking(false)
+      return
+    }
+
+    supabase.auth.getUser().then(({ data }) => {
+      setUser(data.user)
+      setChecking(false)
+    })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null)
+    })
+    return () => subscription.unsubscribe()
+  }, [])
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setBusy(true)
+    setError("")
+    setMessage("")
+    const form = new FormData(event.currentTarget)
+    const email = String(form.get("email") || "").trim()
+    const password = String(form.get("password") || "")
+    const supabase = createClient()
+
+    if (!supabase) {
+      setError("Supabase isn’t configured. Please check the Vercel environment variables.")
+      setBusy(false)
+      return
+    }
+
+    const result = isCreatingAccount
+      ? await supabase.auth.signUp({ email, password })
+      : await supabase.auth.signInWithPassword({ email, password })
+
+    if (result.error) {
+      setError(result.error.message)
+    } else if (isCreatingAccount && !result.data.session) {
+      setMessage("Account created. Check your email to confirm it, then sign in here.")
+      setIsCreatingAccount(false)
+      event.currentTarget.reset()
+    } else {
+      setUser(result.data.user)
+    }
+    setBusy(false)
+  }
+
+  async function handleSignOut() {
+    const supabase = createClient()
+    if (supabase) await supabase.auth.signOut()
+    setUser(null)
+  }
+
+  if (checking) return <p style={styles.notice}>Checking your sign-in…</p>
+
+  if (!user) {
+    return (
+      <section style={styles.card}>
+        <h2 style={styles.title}>{isCreatingAccount ? "Create your account" : "Sign in to your private space"}</h2>
+        <p style={styles.description}>Your mood check-ins and journal entries are private to your account.</p>
+        <form onSubmit={handleSubmit} style={styles.form}>
+          <label style={styles.label}>Email<input name="email" type="email" autoComplete="email" required style={styles.input} /></label>
+          <label style={styles.label}>Password<input name="password" type="password" autoComplete={isCreatingAccount ? "new-password" : "current-password"} minLength={6} required style={styles.input} /></label>
+          {error && <p role="alert" style={styles.error}>{error}</p>}
+          {message && <p role="status" style={styles.message}>{message}</p>}
+          <button type="submit" disabled={busy} style={styles.button}>{busy ? "Please wait…" : isCreatingAccount ? "Create account" : "Sign in"}</button>
+        </form>
+        <button type="button" onClick={() => { setIsCreatingAccount(!isCreatingAccount); setError(""); setMessage("") }} style={styles.link}>
+          {isCreatingAccount ? "Already have an account? Sign in" : "New here? Create an account"}
+        </button>
+      </section>
+    )
+  }
+
+  return (
+    <>
+      <div style={styles.signedIn}>
+        <span>Signed in{user.email ? ` as ${user.email}` : ""}. Your entries are private.</span>
+        <button type="button" onClick={handleSignOut} style={styles.signOut}>Sign out</button>
+      </div>
+      {children}
+    </>
+  )
+}
+
+const styles: Record<string, React.CSSProperties> = {
+  card: { maxWidth: 460, margin: "0 auto", padding: 24, background: "#0D1120", border: "1px solid rgba(255,255,255,0.12)", color: "#F5F5F5" },
+  title: { fontSize: 26, margin: "0 0 8px", fontFamily: "'Cormorant Garamond', serif" },
+  description: { color: "#A5A5A5", fontSize: 14, lineHeight: 1.6, marginBottom: 20 },
+  form: { display: "grid", gap: 14 },
+  label: { display: "grid", gap: 7, color: "#D0D0D0", fontSize: 13 },
+  input: { width: "100%", boxSizing: "border-box", background: "#06080F", color: "#F5F5F5", border: "1px solid rgba(255,255,255,0.18)", padding: "12px 14px", fontSize: 15 },
+  button: { background: "#0CF2C8", color: "#06080F", border: 0, padding: "13px 16px", fontWeight: 700, cursor: "pointer" },
+  link: { marginTop: 16, border: 0, background: "transparent", color: "#0CF2C8", cursor: "pointer", padding: 0 },
+  error: { color: "#FCA5A5", fontSize: 13, margin: 0 },
+  message: { color: "#86EFAC", fontSize: 13, margin: 0 },
+  notice: { color: "#A5A5A5", padding: 16 },
+  signedIn: { display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", marginBottom: 24, color: "#A5A5A5", fontSize: 13 },
+  signOut: { background: "transparent", color: "#0CF2C8", border: "1px solid rgba(12,242,200,0.3)", padding: "8px 12px", cursor: "pointer" },
+}

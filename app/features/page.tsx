@@ -2,6 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { MoodTrackerDashboard } from "@/components/mood-tracker-dashboard"
 import { JournalManager } from "@/components/journal-manager"
 import { ReferralDashboard } from "@/components/referral-dashboard"
+import { WellnessAuthGate } from "@/components/wellness-auth-gate"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ArrowLeft } from "lucide-react"
@@ -30,25 +31,19 @@ export default function FeaturesPage() {
           </p>
         </div>
 
-        <Tabs defaultValue="mood" className="space-y-6">
-          <TabsList className="flex gap-8 bg-transparent border-b border-border p-0 rounded-none h-auto w-full justify-start">
-            <TabsTrigger value="mood" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent px-0 py-3 text-base font-medium font-sans">Mood Tracker</TabsTrigger>
-            <TabsTrigger value="journal" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent px-0 py-3 text-base font-medium font-sans">Journal</TabsTrigger>
-            <TabsTrigger value="referral" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent px-0 py-3 text-base font-medium font-sans">Share & Refer</TabsTrigger>
-          </TabsList>
+        <WellnessAuthGate>
+          <Tabs defaultValue="mood" className="space-y-6">
+            <TabsList className="flex gap-8 bg-transparent border-b border-border p-0 rounded-none h-auto w-full justify-start">
+              <TabsTrigger value="mood" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent px-0 py-3 text-base font-medium font-sans">Mood Tracker</TabsTrigger>
+              <TabsTrigger value="journal" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent px-0 py-3 text-base font-medium font-sans">Journal</TabsTrigger>
+              <TabsTrigger value="referral" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent px-0 py-3 text-base font-medium font-sans">Share & Refer</TabsTrigger>
+            </TabsList>
 
-          <TabsContent value="mood">
-            <MoodTrackerDashboard />
-          </TabsContent>
-
-          <TabsContent value="journal">
-            <JournalManager />
-          </TabsContent>
-
-          <TabsContent value="referral">
-            <ReferralDashboard />
-          </TabsContent>
-        </Tabs>
+            <TabsContent value="mood"><MoodTrackerDashboard /></TabsContent>
+            <TabsContent value="journal"><JournalManager /></TabsContent>
+            <TabsContent value="referral"><ReferralDashboard /></TabsContent>
+          </Tabs>
+        </WellnessAuthGate>
       </main>
 
       <Footer />

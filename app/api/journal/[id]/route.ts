@@ -1,62 +1,54 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { createClient } from "@supabase/supabase-js"
-
-function getSupabaseClient() {
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
-}
+import { createClient } from "@/lib/supabase/server"
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const supabase = getSupabaseClient()
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 })
+    }
+
+    const supabase = await createClient()
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) return NextResponse.json({ error: "Please sign in to edit entries" }, { status: 401 })
+
     const { id } = await params
     const body = await request.json()
-    const { title, content, mood_tag } = body
-
-    console.log("[v0] Updating journal entry:", id)
+    const title = typeof body.title === "string" ? body.title.trim() : ""
+    const content = typeof body.content === "string" ? body.content.trim() : ""
+    if (!title || !content) return NextResponse.json({ error: "Title and entry text are required" }, { status: 400 })
 
     const { data, error } = await supabase
       .from("journal_entries")
-      .update({
-        title,
-        content,
-        mood_tag,
-        updated_at: new Date().toISOString(),
-      })
+      .update({ title, content, mood_tag: typeof body.mood_tag === "string" ? body.mood_tag || null : null, updated_at: new Date().toISOString() })
       .eq("id", id)
+      .eq("user_id", user.id)
       .select()
       .single()
 
-    if (error) {
-      console.error("[v0] Journal update error:", error)
-      throw error
-    }
-
-    console.log("[v0] Journal entry updated successfully")
+    if (error) throw error
     return NextResponse.json({ success: true, entry: data })
   } catch (error) {
-    console.error("[v0] Update journal error:", error)
-    return NextResponse.json({ error: "Failed to update journal entry" }, { status: 500 })
+    console.error("Journal update error:", error)
+    return NextResponse.json({ error: "Failed to update entry" }, { status: 500 })
   }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const supabase = getSupabaseClient()
-    const { id } = await params
-
-    console.log("[v0] Deleting journal entry:", id)
-
-    const { error } = await supabase.from("journal_entries").delete().eq("id", id)
-
-    if (error) {
-      console.error("[v0] Journal delete error:", error)
-      throw error
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 })
     }
 
-    console.log("[v0] Journal entry deleted successfully")
+    const supabase = await createClient()
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) return NextResponse.json({ error: "Please sign in to delete entries" }, { status: 401 })
+
+    const { id } = await params
+    const { error } = await supabase.from("journal_entries").delete().eq("id", id).eq("user_id", user.id)
+    if (error) throw error
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error("[v0] Delete journal error:", error)
-    return NextResponse.json({ error: "Failed to delete journal entry" }, { status: 500 })
+    console.error("Journal delete error:", error)
+    return NextResponse.json({ error: "Failed to delete entry" }, { status: 500 })
   }
 }
