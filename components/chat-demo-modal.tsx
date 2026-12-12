@@ -196,7 +196,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
       setConversations((current) => current.map((item) => item.id === conversationId ? { ...item, title: data.title || item.title, updated_at: new Date().toISOString() } : item).sort((a, b) => b.updated_at.localeCompare(a.updated_at)))
       void loadConversations()
     } catch (sendError) {
-      setMessages((current) => current.at(-1)?.role === "user" && current.at(-1)?.content === text ? current.slice(0, -1) : current)
+      setMessages((current) => current[current.length - 1]?.role === "user" && current[current.length - 1]?.content === text ? current.slice(0, -1) : current)
       setError(sendError instanceof Error ? sendError.message : "I couldn’t send that just now. Please try again.")
       setTextInput(text)
     } finally {
@@ -318,8 +318,9 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
 export function ChatDemoModal({ isOpen, onClose }: ChatDemoModalProps) {
   if (!isOpen) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 backdrop-blur-sm sm:p-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-2 backdrop-blur-sm sm:p-5">
       <div className="relative w-full max-w-6xl">
+        <button type="button" onClick={onClose} aria-label="Close chat" className="absolute right-2 top-2 z-[60] flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0D1120] text-[#A5A5A5] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CF2C8]"><X className="h-5 w-5" /></button>
         <WellnessAuthGate>
           <SignedInChat onClose={onClose} />
         </WellnessAuthGate>
