@@ -49,11 +49,11 @@ export function Header() {
 
   const closeMenu = () => setIsMobileMenuOpen(false)
   const navLinks = [
-    { label: "Features", href: "#features" },
-    { label: "How it works", href: "#how-it-works" },
+    { label: "Features", href: "/#features" },
+    { label: "How it works", href: "/#how-it-works" },
     { label: "Resources", href: "/resources" },
-    { label: "Our story", href: "#our-story" },
-    { label: "Safety", href: "#safety" },
+    { label: "Our story", href: "/#our-story" },
+    { label: "Safety", href: "/#safety" },
   ]
 
   return (
