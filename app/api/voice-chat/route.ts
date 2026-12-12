@@ -108,7 +108,7 @@ async function callAI(messages: any[], assistantName: string): Promise<{ respons
     try {
       const personalizedSystemPrompt = systemPrompt
         .replace("You are Hamboi,", "You are " + assistantName + ",")
-        .replaceAll("Hamboi:", assistantName + ":")
+        .replace(/Hamboi:/g, assistantName + ":")
         .replace("I'm Hamboi,", "I'm " + assistantName + ",")
       const res = await fetch(provider.url, {
         method: "POST",
@@ -156,7 +156,7 @@ export async function POST(request: NextRequest) {
     const userMessage = body.message
     const conversationId = typeof body.conversationId === "string" ? body.conversationId : null
     const requestedName = typeof body.assistantName === "string" ? body.assistantName.trim().slice(0, 24) : ""
-    const assistantName = requestedName || "Hamboi"
+    const assistantName = requestedName.replace(/[^a-zA-Z0-9 _-]/g, "").replace(/\s+/g, " ").trim().slice(0, 24) || "Hamboi"
 
     if (!userMessage || typeof userMessage !== "string" || !userMessage.trim()) {
       return NextResponse.json({ error: "Message is required" }, { status: 400 })
