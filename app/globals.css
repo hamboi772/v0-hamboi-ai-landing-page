@@ -2233,29 +2233,38 @@
   margin-inline: auto;
 }
 
-.hm-survey .text-center.mb-14 ~ div[style] {
+.hm-survey-intro-card,
+.hm-survey-chat,
+.hm-survey-result-card {
   border-color: var(--hm-hairline) !important;
   border-radius: 14px !important;
   background: var(--hm-surface) !important;
 }
 
-.hm-survey .text-center.mb-14 ~ div[style] h3 {
+.hm-survey-intro-card h3 {
   color: var(--hm-text) !important;
   font-family: var(--hm-display) !important;
   font-size: 28px !important;
   font-weight: 500 !important;
 }
 
-.hm-survey .text-center.mb-14 ~ div[style] p {
+.hm-survey-intro-card p,
+.hm-survey-result-card p {
   color: var(--hm-secondary-text) !important;
 }
 
-.hm-survey .text-center.mb-14 ~ div[style] button {
+.hm-survey-intro-card button {
   min-height: 46px;
   border-radius: 9px !important;
   background: var(--hm-accent) !important;
   color: #06110F !important;
   font-weight: 600 !important;
+}
+
+.hm-survey-chat [style*="background: transparent"] {
+  min-height: 44px;
+  border-radius: 8px !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
 }
 
 @media (max-width: 900px) {
