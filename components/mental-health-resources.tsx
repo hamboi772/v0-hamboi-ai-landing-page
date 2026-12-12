@@ -1,98 +1,131 @@
 "use client"
 
-import { AlertTriangle, ArrowRight, Clock, Phone } from "lucide-react"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Phone, Clock, Shield, AlertTriangle, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { nigerianMentalHealthResources } from "@/lib/data/nigerian-mental-health-resources"
 import { useState } from "react"
 
 export function MentalHealthResources() {
   const [filter, setFilter] = useState<"all" | "crisis" | "counseling">("all")
-  const filteredResources =
-    filter === "all" ? nigerianMentalHealthResources : nigerianMentalHealthResources.filter((resource) => resource.type === filter)
 
-  const filters = [
-    { value: "all" as const, label: "All resources" },
-    { value: "crisis" as const, label: "Crisis lines" },
-    { value: "counseling" as const, label: "Counseling" },
-  ]
+  const filteredResources =
+    filter === "all" ? nigerianMentalHealthResources : nigerianMentalHealthResources.filter((r) => r.type === filter)
 
   return (
-    <section className="hm-section hm-resource-section" aria-labelledby="resource-heading">
-      <div className="hm-container">
-        <div className="hm-section-head">
-          <p className="hm-kicker"><span className="hm-rule" aria-hidden="true" />Help beyond the app</p>
-          <div className="hm-section-copy">
-            <h2 className="hm-section-title" id="resource-heading">Mental health contacts in Nigeria</h2>
-            <p className="hm-section-description">
-              Phone numbers and contacts for crisis support and counseling services.
-            </p>
-          </div>
+    <section className="py-20 px-4 bg-gradient-to-b from-hamboi-dark-bg via-[#1a1a3e] to-hamboi-dark-bg">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-16 animate-fade-in-up">
+          <h2 className="text-5xl md:text-6xl font-black text-white mb-6 leading-tight">
+            Nigerian Mental Health Resources
+          </h2>
+          <p className="text-lg md:text-xl text-hamboi-text-muted max-w-2xl mx-auto leading-relaxed">
+            Free crisis hotlines and mental health support services available across Nigeria
+          </p>
         </div>
 
-        <div className="hm-resource-filters" role="group" aria-label="Filter support contacts">
-          {filters.map((item) => (
-            <button
-              key={item.value}
-              className={filter === item.value ? "hm-resource-filter is-active" : "hm-resource-filter"}
-              onClick={() => setFilter(item.value)}
-              aria-pressed={filter === item.value}
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="flex gap-3 justify-center mb-10 flex-wrap">
+          <Button
+            variant={filter === "all" ? "default" : "outline"}
+            onClick={() => setFilter("all")}
+            className={
+              filter === "all"
+                ? "bg-gradient-to-r from-hamboi-purple to-hamboi-blue text-white hover:opacity-90"
+                : "border-hamboi-purple/30 text-hamboi-purple hover:bg-hamboi-purple/10"
+            }
+          >
+            All Resources
+          </Button>
+          <Button
+            variant={filter === "crisis" ? "default" : "outline"}
+            onClick={() => setFilter("crisis")}
+            className={
+              filter === "crisis"
+                ? "bg-gradient-to-r from-hamboi-purple to-hamboi-blue text-white hover:opacity-90"
+                : "border-hamboi-purple/30 text-hamboi-purple hover:bg-hamboi-purple/10"
+            }
+          >
+            Crisis Lines
+          </Button>
+          <Button
+            variant={filter === "counseling" ? "default" : "outline"}
+            onClick={() => setFilter("counseling")}
+            className={
+              filter === "counseling"
+                ? "bg-gradient-to-r from-hamboi-purple to-hamboi-blue text-white hover:opacity-90"
+                : "border-hamboi-purple/30 text-hamboi-purple hover:bg-hamboi-purple/10"
+            }
+          >
+            Counseling
+          </Button>
         </div>
 
-        <div className="hm-resource-grid">
+        <div className="grid md:grid-cols-2 gap-6">
           {filteredResources.map((resource, index) => (
-            <article className="hm-resource-card" key={resource.name + index}>
-              <div className="hm-resource-heading">
-                <div>
-                  <h3>{resource.name}</h3>
-                  <p>{resource.description}</p>
+            <Card
+              key={index}
+              className="border-2 border-hamboi-purple/40 hover:border-hamboi-purple/70 hover:shadow-xl hover:shadow-hamboi-purple/30 transition-all duration-300 smooth-hover bg-hamboi-dark-card backdrop-blur-sm"
+            >
+              <CardHeader>
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <CardTitle className="text-xl mb-2 text-white">{resource.name}</CardTitle>
+                    <CardDescription className="text-hamboi-text-muted">{resource.description}</CardDescription>
+                  </div>
+                  <div className="w-10 h-10 rounded-full bg-hamboi-green/30 flex items-center justify-center flex-shrink-0 ml-2">
+                    <Shield className="h-5 w-5 text-hamboi-green" />
+                  </div>
                 </div>
-                <span className="hm-resource-icon" aria-hidden="true">
-                  <Phone size={18} strokeWidth={1.6} />
-                </span>
-              </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center gap-2 text-sm text-hamboi-text-muted">
+                  <Clock className="h-4 w-4" />
+                  <span>{resource.availability}</span>
+                </div>
 
-              <p className="hm-resource-availability">
-                <Clock size={15} strokeWidth={1.6} aria-hidden="true" />
-                {resource.availability}
-              </p>
-
-              <div className="hm-resource-numbers">
-                {resource.phone.map((number, numberIndex) => (
-                  <a
-                    key={number + numberIndex}
-                    href={"tel:" + number.replace(/\s/g, "")}
-                    aria-label={"Call " + resource.name + " at " + number}
-                  >
-                    <Phone size={15} strokeWidth={1.6} aria-hidden="true" />
-                    <span>{number}</span>
-                  </a>
-                ))}
-              </div>
-            </article>
+                <div className="space-y-2">
+                  {resource.phone.map((number, idx) => (
+                    <a
+                      key={idx}
+                      href={`tel:${number.replace(/\s/g, "")}`}
+                      className="flex items-center gap-3 p-4 rounded-xl bg-hamboi-dark-bg hover:bg-hamboi-purple/20 transition-all border border-hamboi-purple/40 hover:border-hamboi-purple/70 smooth-hover"
+                    >
+                      <div className="w-8 h-8 rounded-full bg-hamboi-purple/30 flex items-center justify-center flex-shrink-0">
+                        <Phone className="h-4 w-4 text-hamboi-green" />
+                      </div>
+                      <span className="font-mono font-bold text-white">{number}</span>
+                    </a>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           ))}
         </div>
 
-        <div className="hm-resource-all">
-          <Link className="hm-button hm-button--secondary" href="/resources">
-            Browse all support contacts
-            <ArrowRight size={17} strokeWidth={1.7} aria-hidden="true" />
+        <div className="mt-12 flex justify-center animate-fade-in-up">
+          <Link href="/resources">
+            <Button className="bg-gradient-to-r from-hamboi-green to-hamboi-cyan text-hamboi-dark-bg font-bold text-lg px-8 py-6 rounded-2xl shadow-xl shadow-hamboi-green/20 hover:scale-105 transition-transform group">
+              View All Resources & Stories
+              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
           </Link>
         </div>
 
-        <aside className="hm-emergency-note">
-          <AlertTriangle size={19} strokeWidth={1.6} aria-hidden="true" />
-          <div>
-            <h3>In an immediate emergency</h3>
-            <p>
-              If you or someone else may be in immediate danger, call <a href="tel:112">112</a> or
-              {" "}<a href="tel:767">767</a> in Lagos.
-            </p>
+        <div className="mt-10 p-6 bg-red-50 border-2 border-red-200 rounded-2xl animate-fade-in-up">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+              <AlertTriangle className="h-5 w-5 text-red-600" />
+            </div>
+            <div>
+              <h3 className="font-bold text-red-900 mb-2 text-lg">In Case of Emergency</h3>
+              <p className="text-red-800 leading-relaxed">
+                If you or someone you know is in immediate danger, please call <strong>112</strong> (National Emergency)
+                or <strong>767</strong> (Lagos Emergency) immediately.
+              </p>
+            </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   )

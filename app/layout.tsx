@@ -6,35 +6,32 @@ import { Analytics } from "@vercel/analytics/next"
 import { ResizeObserverFix } from "@/components/resize-observer-fix"
 import "./globals.css"
 
-const displayFont = Cormorant_Garamond({
+const _cormorantGaramond = Cormorant_Garamond({ 
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-cormorant",
+  weight: ["400", "500", "600", "700"]
 })
-
-const interfaceFont = DM_Sans({
+const _dmSans = DM_Sans({ 
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"]
 })
 
 export const metadata: Metadata = {
-  title: "Hamboi Mindcare - Mental health support for teens",
+  title: "Hamboi Mindcare - Your Mental Health Companion for Teens",
   description:
-    "A place for African teenagers to check in, write, and talk through what is on their mind.",
-  keywords: ["mental health", "teens", "anxiety", "stress", "emotional wellness", "Africa"],
+    "Talk to Hamboi Mindcare anytime you need support. 24/7 mental health companion designed specifically for teenagers. Private, safe, and always here for you.",
+  keywords: ["mental health", "teens", "anxiety", "stress", "AI companion", "teen support", "emotional wellness"],
   authors: [{ name: "Abdulhameed Abolarinwa Abiodun" }],
   manifest: "/manifest.json",
   openGraph: {
-    title: "Hamboi Mindcare - Mental health support for teens",
-    description: "A place for African teenagers to check in, write, and talk through what is on their mind.",
+    title: "Hamboi Mindcare - Your Mental Health Matters",
+    description: "Talk to Hamboi Mindcare anytime you need support. Private, safe, and always here for you.",
     type: "website",
     url: "https://hamboimindcare.site",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hamboi Mindcare - Mental health support for teens",
-    description: "A place for African teenagers to check in, write, and talk through what is on their mind.",
+    title: "Hamboi Mindcare - Your Mental Health Matters",
+    description: "Talk to Hamboi Mindcare anytime you need support. Private, safe, and always here for you.",
   },
   appleWebApp: {
     capable: true,
@@ -44,7 +41,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#06080F",
+  themeColor: "#7c3aed",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -54,17 +51,19 @@ export const viewport: Viewport = {
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Abdulhameed Abolarinwa Abiodun",
-  alternateName: "Hamboi",
-  jobTitle: "Founder",
-  description: "Nigerian teenage founder of Hamboi MindCare.",
-  url: "https://hamboimindcare.site",
-  sameAs: ["https://www.linkedin.com/in/abiodun-hamboi-hameed"],
-  worksFor: {
+  "name": "Abdulhameed Abolarinwa Abiodun",
+  "alternateName": "Hamboi",
+  "jobTitle": "Founder",
+  "description": "Nigerian teenage founder of Hamboi MindCare, a free AI-powered mental health platform for African teenagers.",
+  "url": "https://hamboimindcare.site",
+  "sameAs": [
+    "https://www.linkedin.com/in/abiodun-hamboi-hameed"
+  ],
+  "worksFor": {
     "@type": "Organization",
-    name: "Hamboi MindCare",
-    url: "https://hamboimindcare.site",
-  },
+    "name": "Hamboi MindCare",
+    "url": "https://hamboimindcare.site"
+  }
 }
 
 export default function RootLayout({
@@ -73,7 +72,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background">
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="mobile-web-app-capable" content="yes" />
@@ -84,12 +83,13 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </head>
-      <body className={`${interfaceFont.variable} ${displayFont.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <ResizeObserverFix />
         {children}
         <Analytics />
@@ -99,8 +99,11 @@ export default function RootLayout({
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
                   navigator.serviceWorker.register('/service-worker.js')
+                    .then(function(registration) {
+                      console.log('[v0] Service Worker registered');
+                    })
                     .catch(function(err) {
-                      console.log('Service Worker registration failed:', err);
+                      console.log('[v0] Service Worker registration failed:', err);
                     });
                 });
               }

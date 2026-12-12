@@ -25,7 +25,7 @@ import { ScrollRevealProvider } from "@/components/scroll-reveal-provider"
 
 export default function HomePage() {
   return (
-    <main className="hm-home min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <ScrollRevealProvider />
       <CrisisBanner />
       <Header />

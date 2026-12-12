@@ -22,8 +22,10 @@ interface Question {
 interface Persona {
   id: string
   name: string
+  emoji: string
   tagline: string
   description: string
+  color: string
   features: string[]
   message: string
 }
@@ -32,42 +34,42 @@ interface Persona {
 const QUESTIONS: Question[] = [
   {
     id: 1,
-    message: "Real talk — when something is stressing you out, what do you usually do? ",
+    message: "Real talk — when something is stressing you out, what do you usually do? 👀",
     replies: [
-      { text: "Keep it in and act like I'm fine ", value: "internalize" },
-      { text: "Distract myself with my phone or music ", value: "distract" },
-      { text: "Talk to someone I trust ", value: "social" },
-      { text: "I honestly don't know ", value: "unsure" },
+      { text: "Keep it in and act like I'm fine 😶", value: "internalize" },
+      { text: "Distract myself with my phone or music 🎧", value: "distract" },
+      { text: "Talk to someone I trust 💬", value: "social" },
+      { text: "I honestly don't know 🤷", value: "unsure" },
     ],
   },
   {
     id: 2,
-    message: "How's school or life pressure been lately? Be honest with me ",
+    message: "How's school or life pressure been lately? Be honest with me 🙏",
     replies: [
-      { text: "It's a lot. I'm barely keeping up ", value: "overwhelmed" },
-      { text: "Stressful but I'm managing somehow ", value: "coping" },
-      { text: "It comes and goes tbh ", value: "mixed" },
-      { text: "Actually doing okay rn ", value: "okay" },
+      { text: "It's a lot. I'm barely keeping up 😮‍💨", value: "overwhelmed" },
+      { text: "Stressful but I'm managing somehow 😤", value: "coping" },
+      { text: "It comes and goes tbh 🌤️", value: "mixed" },
+      { text: "Actually doing okay rn 🙂", value: "okay" },
     ],
   },
   {
     id: 3,
-    message: "When you're having a bad day, what do you need most? ",
+    message: "When you're having a bad day, what do you need most? 💭",
     replies: [
-      { text: "Someone to just listen, no advice ", value: "listened" },
-      { text: "Practical tips to feel better fast ", value: "practical" },
-      { text: "To be left alone until I'm ready ", value: "space" },
-      { text: "Honestly just distraction ", value: "distraction" },
+      { text: "Someone to just listen, no advice 🫂", value: "listened" },
+      { text: "Practical tips to feel better fast ⚡", value: "practical" },
+      { text: "To be left alone until I'm ready 🌙", value: "space" },
+      { text: "Honestly just distraction 📱", value: "distraction" },
     ],
   },
   {
     id: 4,
-    message: "Last one — do you feel like people around you actually understand what you go through? ",
+    message: "Last one — do you feel like people around you actually understand what you go through? 🤔",
     replies: [
-      { text: "Not at all. I feel invisible sometimes ", value: "unseen" },
-      { text: "Maybe one or two people get it ", value: "few" },
-      { text: "Sort of, but it's complicated ", value: "complicated" },
-      { text: "Yeah I have good people around me ", value: "supported" },
+      { text: "Not at all. I feel invisible sometimes 😔", value: "unseen" },
+      { text: "Maybe one or two people get it 🤏", value: "few" },
+      { text: "Sort of, but it's complicated 😶‍🌫️", value: "complicated" },
+      { text: "Yeah I have good people around me 💜", value: "supported" },
     ],
   },
 ]
@@ -76,48 +78,58 @@ const QUESTIONS: Question[] = [
 const PERSONAS: Record<string, Persona> = {
   "the-quiet-fighter": {
     id: "the-quiet-fighter",
-    name: "The Quiet Reflector",
-    tagline: "You may need time before you share.",
+    name: "The Quiet Fighter",
+    emoji: "🌊",
+    tagline: "You carry more than people realise.",
+    color: "#6366f1",
     description:
-      "Taking time to sort through things can be useful. If carrying it alone feels heavy, writing one thought down may be a gentle place to start.",
-    features: ["Journal entries", "Mood check-ins"],
-    message: "You can begin with one thing that has been on your mind today.",
+      "You deal with a lot internally — keeping things together on the outside while processing everything alone. You're stronger than you think, but you deserve support too.",
+    features: ["Daily check-ins", "Private journal", "Breathing exercises"],
+    message: "Hamboi was built for people like you. A safe space that doesn't judge — just listens.",
   },
   "the-resilient-one": {
     id: "the-resilient-one",
-    name: "The Steady Improviser",
-    tagline: "You find ways to keep moving.",
+    name: "The Resilient One",
+    emoji: "🔥",
+    tagline: "You keep going even when it's hard.",
+    color: "#f97316",
     description:
-      "You may already have ways to get through difficult days. A check-in can help you notice which small things feel supportive.",
-    features: ["Mood check-ins", "Journal entries"],
-    message: "You do not need to have everything figured out to take one useful step.",
+      "Life throws a lot at you but you find a way through it. You're not unaffected — you're just built different. The right tools can help you go from surviving to thriving.",
+    features: ["Streak tracking", "Daily missions", "XP & level system"],
+    message: "Your consistency deserves to be rewarded. Hamboi turns your daily effort into progress you can actually see.",
   },
   "the-overthinker": {
     id: "the-overthinker",
-    name: "The Deep Thinker",
-    tagline: "You may turn a lot over in your mind.",
+    name: "The Overthinker",
+    emoji: "🌀",
+    tagline: "Your mind never really switches off.",
+    color: "#a855f7",
     description:
-      "When many thoughts arrive at once, putting one of them into words can make it easier to look at what matters now.",
-    features: ["Journal entries", "A place to talk"],
-    message: "You can start with the thought that feels loudest, and take it from there.",
+      "You feel things deeply and your brain is always running. Sometimes that's a superpower — sometimes it keeps you up at night. You need an outlet, not more advice.",
+    features: ["Talk to Hamboi AI", "Journaling prompts", "Grounding exercises"],
+    message: "Hamboi gives your thoughts somewhere to go — so they don't stay stuck in your head.",
   },
   "the-social-soul": {
     id: "the-social-soul",
-    name: "The Connection Seeker",
-    tagline: "Feeling understood matters to you.",
+    name: "The Social Soul",
+    emoji: "💬",
+    tagline: "Connection is how you heal.",
+    color: "#22c55e",
     description:
-      "Talking with someone you trust can help you put a difficult moment into words. You can also explore support contacts when you need more help.",
-    features: ["A place to talk", "Support resources"],
-    message: "You deserve support from real people who care about you, too.",
+      "You process things by talking, sharing, and being around people. When you feel disconnected, everything feels harder. You thrive when you have community.",
+    features: ["Community leaderboard", "Referral challenges", "Shared badges"],
+    message: "Hamboi's community was made for you — grow together with other Nigerian teens who get it.",
   },
   "the-grounded-one": {
     id: "the-grounded-one",
-    name: "The Thoughtful Observer",
-    tagline: "You notice what helps you feel steady.",
+    name: "The Grounded One",
+    emoji: "🌿",
+    tagline: "You know yourself better than most.",
+    color: "#4ade80",
     description:
-      "Taking stock of what has been working can help you make room for it again. A short check-in or journal entry can support that reflection.",
-    features: ["Mood check-ins", "Journal entries"],
-    message: "Keep what is helping, and give yourself room to change your mind.",
+      "You're in a decent place and you know what keeps you stable. You're not looking for a fix — just tools to stay consistent and keep growing.",
+    features: ["Weekly challenges", "Growth tracking", "Wellness check-ins"],
+    message: "Hamboi helps you build on what's already working — and stay that way.",
   },
 }
 
@@ -145,18 +157,23 @@ function TypingBubble() {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
       <div style={avatarStyle}>H</div>
-      <div style={{ background: "#111622", border: "1px solid rgba(245,245,245,0.09)", borderRadius: "12px 12px 12px 4px", padding: "12px 16px", color: "#A5A5A5", fontSize: 13 }}>
-        Preparing the next question
+      <div style={{ background: "#1e1535", borderRadius: "18px 18px 18px 4px", padding: "12px 16px", display: "flex", gap: 5, alignItems: "center" }}>
+        {[0, 1, 2].map(i => (
+          <div key={i} style={{
+            width: 7, height: 7, borderRadius: "50%", background: "#7c6fa0",
+            animation: `bounce 1.2s ease-in-out ${i * 0.2}s infinite`,
+          }} />
+        ))}
       </div>
     </div>
   )
 }
 
 const avatarStyle: React.CSSProperties = {
-  width: 34, height: 34, borderRadius: 9, flexShrink: 0,
-  background: "#0D1120", border: "1px solid rgba(12,242,200,0.3)",
+  width: 34, height: 34, borderRadius: "50%", flexShrink: 0,
+  background: "linear-gradient(135deg,#7C3AED,#a855f7)",
   display: "flex", alignItems: "center", justifyContent: "center",
-  fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 500, color: "#0CF2C8",
+  fontSize: 13, fontWeight: 900, color: "white",
 }
 
 // ─── Main Component ───────────────────────────────────────────────────────────
@@ -186,7 +203,7 @@ export function SurveySection() {
     setIsTyping(true)
     setTimeout(() => {
       setIsTyping(false)
-      addMsg({ from: "hamboi", text: "Hey  I'm Hamboi. I just want to get to know you a little — no wrong answers here." })
+      addMsg({ from: "hamboi", text: "Hey 👋 I'm Hamboi. I just want to get to know you a little — no wrong answers here." })
       setTimeout(() => {
         setIsTyping(true)
         setTimeout(() => {
@@ -213,7 +230,7 @@ export function SurveySection() {
       setIsTyping(true)
       setTimeout(() => {
         setIsTyping(false)
-        addMsg({ from: "hamboi", text: "Okay I think I get you now  Give me a sec..." })
+        addMsg({ from: "hamboi", text: "Okay I think I get you now 💜 Give me a sec..." })
         setTimeout(() => {
           const result = getPersona(newAnswers)
           setPersona(result)
@@ -226,7 +243,7 @@ export function SurveySection() {
       setIsTyping(true)
 
       // Occasional acknowledgement
-      const acks = ["Got it ", "Okay, real ", "I hear you.", "Thanks for being honest ", "Noted "]
+      const acks = ["Got it 🙏", "Okay, real 💜", "I hear you.", "Thanks for being honest 🫂", "Noted 💜"]
       const useAck = Math.random() > 0.4
 
       setTimeout(() => {
@@ -267,59 +284,59 @@ export function SurveySection() {
   }
 
   return (
-    <section className="hm-section hm-survey">
+    <section className="py-20 px-4 bg-background border-t border-border">
       <div className="max-w-2xl mx-auto">
 
         {/* ── Header ── */}
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 border px-4 py-2 text-sm font-bold mb-6" style={{ borderColor: "rgba(255, 255, 255, 0.07)", color: "#8B8B8B" }}>
-            A short reflection
+            💬 Find your Hamboi type
           </div>
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-5 leading-tight">
-            What kind of support feels useful to you?
+            What kind of person are you really?
           </h2>
           <p className="text-lg max-w-xl mx-auto" style={{ color: "#8B8B8B" }}>
-            Four questions help you reflect on how you handle stress and what kinds of support may feel useful. Your result is a reflection, not a label.
+            4 quick questions. Hamboi chats with you, then shows you your mental health type — and exactly how the app was built for you.
           </p>
         </div>
 
         {/* ── Intro card ── */}
         {stage === "intro" && (
-          <div className="hm-survey-intro-card" style={{
+          <div style={{
             background: "#0F1219", border: "1px solid rgba(255, 255, 255, 0.07)",
-            borderRadius: 12, padding: "40px 32px", textAlign: "center",
+            borderRadius: 0, padding: "40px 32px", textAlign: "center",
             boxShadow: "none",
           }}>
-            
+            <div style={{ fontSize: 56, marginBottom: 20 }}>💜</div>
             <h3 style={{ fontSize: 22, fontWeight: 700, color: "#F5F5F5", marginBottom: 10, fontFamily: "'DM Sans', sans-serif" }}>
               Talk to Hamboi
             </h3>
             <p style={{ fontSize: 14, color: "#8B8B8B", lineHeight: 1.7, marginBottom: 28, maxWidth: 340, margin: "0 auto 28px" }}>
-              Answer four questions and see which Hamboi tools may be a useful place to start.
+              Answer 4 honest questions and find out your mental health persona — plus how Hamboi was designed specifically for someone like you.
             </p>
             <button
               onClick={startChat}
               style={{
                 background: "#F5F5F5",
-                color: "#06080F", border: "none", borderRadius: 12,
+                color: "#06080F", border: "none", borderRadius: 0,
                 padding: "14px 32px", fontSize: 15, fontWeight: 700,
                 cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
                 boxShadow: "none",
               }}
             >
-              Begin the reflection
+              Start the conversation →
             </button>
             <p style={{ fontSize: 11, color: "#606060", marginTop: 16 }}>
-              Takes about 1 minute · Not a diagnosis
+              Anonymous · Takes about 1 minute · Not a diagnosis
             </p>
           </div>
         )}
 
         {/* ── Chat ── */}
         {stage === "chat" && (
-          <div className="hm-survey-chat" style={{
+          <div style={{
             background: "#0F1219", border: "1px solid rgba(255, 255, 255, 0.07)",
-            borderRadius: 12, overflow: "hidden",
+            borderRadius: 0, overflow: "hidden",
             boxShadow: "none",
             fontFamily: "'DM Sans', sans-serif",
           }}>
@@ -357,7 +374,7 @@ export function SurveySection() {
                     maxWidth: "72%",
                     background: msg.from === "hamboi" ? "#1A1D26" : "#F5F5F5",
                     color: msg.from === "hamboi" ? "#F5F5F5" : "#06080F",
-                    borderRadius: 12,
+                    borderRadius: 0,
                     padding: "11px 15px", fontSize: 14, lineHeight: 1.5, fontWeight: 500,
                   }}>
                     {msg.text}
@@ -375,9 +392,9 @@ export function SurveySection() {
                   onClick={() => handleReply(r)}
                   style={{
                     background: "transparent", border: "1px solid rgba(255, 255, 255, 0.12)",
-                    borderRadius: 12, padding: "11px 16px", textAlign: "left",
+                    borderRadius: 0, padding: "11px 16px", textAlign: "left",
                     color: "#F5F5F5", fontSize: 13, fontWeight: 600, cursor: "pointer",
-                    fontFamily: "'DM Sans', sans-serif", transition: "background-color 0.15s ease",
+                    fontFamily: "'DM Sans', sans-serif", transition: "all 0.15s",
                   }}
                   onMouseEnter={e => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)")}
                   onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
@@ -386,7 +403,7 @@ export function SurveySection() {
                 </button>
               ))}
               {!canReply && !isTyping && (
-                <div style={{ textAlign: "center", fontSize: 12, color: "#606060", padding: "6px 0" }}>Preparing the next question</div>
+                <div style={{ textAlign: "center", fontSize: 12, color: "#606060", padding: "6px 0" }}>Hamboi is thinking...</div>
               )}
             </div>
           </div>
@@ -394,16 +411,16 @@ export function SurveySection() {
 
         {/* ── Result ── */}
         {stage === "result" && persona && (
-          <div className="hm-survey-result" style={{
+          <div style={{
             opacity: resultVisible ? 1 : 0,
-            transform: resultVisible ? "translateY(0)" : "translateY(8px)",
-            transition: "opacity 0.3s ease, transform 0.3s ease",
-            fontFamily: "'DM Sans', sans-serif",
+            transform: resultVisible ? "translateY(0)" : "translateY(20px)",
+            transition: "all 0.6s ease",
+            fontFamily: "'Nunito',sans-serif",
           }}>
             {/* Persona card */}
-            <div className="hm-survey-result-card" style={{
+            <div style={{
               background: "#0F1219", border: "1px solid rgba(255, 255, 255, 0.07)",
-              borderRadius: 12, overflow: "hidden",
+              borderRadius: 0, overflow: "hidden",
               boxShadow: "none",
             }}>
               {/* Top banner */}
@@ -412,9 +429,9 @@ export function SurveySection() {
                 borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 padding: "32px 24px", textAlign: "center",
               }}>
-                
+                <div style={{ fontSize: 56, marginBottom: 12 }}>{persona.emoji}</div>
                 <div style={{ fontSize: 11, color: "#8B8B8B", textTransform: "uppercase", letterSpacing: 3, marginBottom: 6 }}>
-                  Your reflection
+                  Your Hamboi type
                 </div>
                 <h3 style={{ fontSize: 28, fontWeight: 700, color: "#F5F5F5", marginBottom: 8, fontFamily: "'Cormorant Garamond', serif" }}>{persona.name}</h3>
                 <p style={{ fontSize: 16, color: "#0CF2C8", fontWeight: 600 }}>{persona.tagline}</p>
@@ -429,12 +446,12 @@ export function SurveySection() {
                 {/* Hamboi message */}
                 <div style={{
                   background: "#1A1D26", border: "1px solid rgba(255, 255, 255, 0.07)",
-                  borderRadius: 12, padding: "16px", marginBottom: 20,
+                  borderRadius: 0, padding: "16px", marginBottom: 20,
                   display: "flex", gap: 12, alignItems: "flex-start",
                 }}>
                   <div style={avatarStyle}>H</div>
                   <div>
-                    <div style={{ fontSize: 11, color: "#8B8B8B", marginBottom: 5 }}>A thought for you</div>
+                    <div style={{ fontSize: 11, color: "#8B8B8B", marginBottom: 5 }}>Hamboi says</div>
                     <div style={{ fontSize: 14, color: "#F5F5F5", lineHeight: 1.6, fontStyle: "italic" }}>
                       "{persona.message}"
                     </div>
@@ -444,16 +461,16 @@ export function SurveySection() {
                 {/* Features */}
                 <div style={{ marginBottom: 24 }}>
                   <div style={{ fontSize: 11, color: "#8B8B8B", textTransform: "uppercase", letterSpacing: 2, marginBottom: 12 }}>
-                    Tools you can explore
+                    Built for you in Hamboi
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {persona.features.map((f, i) => (
                       <div key={i} style={{
                         display: "flex", alignItems: "center", gap: 10,
                         background: "transparent", border: "1px solid rgba(255, 255, 255, 0.07)",
-                        borderRadius: 12, padding: "10px 14px",
+                        borderRadius: 0, padding: "10px 14px",
                       }}>
-                        <div style={{ width: 8, height: 8, borderRadius: 12, background: "#0CF2C8", flexShrink: 0 }} />
+                        <div style={{ width: 8, height: 8, borderRadius: 0, background: "#0CF2C8", flexShrink: 0 }} />
                         <span style={{ fontSize: 13, fontWeight: 600, color: "#F5F5F5" }}>{f}</span>
                       </div>
                     ))}
@@ -464,20 +481,20 @@ export function SurveySection() {
                 <button
                   style={{
                     width: "100%", background: "#F5F5F5",
-                    color: "#06080F", border: "none", borderRadius: 12, padding: "15px 0",
+                    color: "#06080F", border: "none", borderRadius: 0, padding: "15px 0",
                     fontSize: 15, fontWeight: 700, cursor: "pointer",
                     fontFamily: "'DM Sans', sans-serif",
                     boxShadow: "none", marginBottom: 10,
                   }}
-                  onClick={() => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })}
+                  onClick={() => document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" })}
                 >
-                  Explore Hamboi 
+                  Try Hamboi free — made for you 💜
                 </button>
                 <button
                   onClick={reset}
                   style={{
                     width: "100%", background: "transparent",
-                    border: "1px solid rgba(255, 255, 255, 0.07)", borderRadius: 12, padding: "12px 0",
+                    border: "1px solid rgba(255, 255, 255, 0.07)", borderRadius: 0, padding: "12px 0",
                     fontSize: 13, fontWeight: 600, color: "#F5F5F5", cursor: "pointer",
                     fontFamily: "'DM Sans', sans-serif",
                   }}
@@ -491,14 +508,16 @@ export function SurveySection() {
 
         {/* Crisis note */}
         <p className="text-center text-xs mt-8" style={{ color: "#8B8B8B" }}>
-          This is not a diagnosis. If you or someone else may be in immediate danger, call{" "}
-          <span style={{ color: "#0CF2C8", fontWeight: 600 }}>112</span> or{" "}
-          <span style={{ color: "#0CF2C8", fontWeight: 600 }}>767</span> in Lagos.
+          This is not a diagnostic tool. If you&apos;re in crisis, call MANI Nigeria free on{" "}
+          <span style={{ color: "#0CF2C8", fontWeight: 600 }}>0809 111 6264</span> (24/7).
         </p>
       </div>
 
       <style>{`
-        
+        @keyframes bounce {
+          0%, 60%, 100% { transform: translateY(0); }
+          30% { transform: translateY(-6px); }
+        }
         button:active { opacity: 0.85; transform: scale(0.98); }
       `}</style>
     </section>

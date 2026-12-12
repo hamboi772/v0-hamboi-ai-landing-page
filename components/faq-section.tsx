@@ -2,54 +2,59 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const faqs = [
   {
-    question: "Can I try Hamboi without an account?",
+    question: "Is Hamboi Mindcare free?",
     answer:
-      "You can explore the public pages and resources without signing in. Sign in when you want to use features that save your chats, moods, or journal entries.",
+      "Hamboi offers a free tier with essential features including unlimited conversations, mood tracking, and access to coping strategies. Premium features like advanced insights and priority support are available with a subscription.",
   },
   {
-    question: "How does the chat work?",
+    question: "How does the AI work?",
     answer:
-      "The chat responds to what you choose to share and can offer a place to reflect or explore a next step. It is not a therapist, medical provider, or emergency service.",
+      "Hamboi uses advanced AI trained specifically for teen mental health support. It listens to what you share, provides empathetic responses, and offers evidence-based coping strategies. It learns your preferences over time to give more personalized support.",
   },
   {
-    question: "Is Hamboi a replacement for therapy?",
+    question: "Is it a replacement for therapy?",
     answer:
-      "No. Hamboi is a support tool, not a replacement for professional care. If something feels serious or keeps affecting your life, consider talking with a trusted adult or qualified professional.",
+      "No, Hamboi is a support tool, not a replacement for professional therapy or medical advice. We encourage seeking help from licensed professionals for serious mental health concerns. Hamboi can complement therapy by providing 24/7 support between sessions.",
   },
   {
-    question: "What if I need urgent help?",
+    question: "What if I'm in crisis?",
     answer:
-      "If you or someone else may be in immediate danger, call 112 or 767 in Lagos. You can also browse the support contacts listed on the Resources page.",
+      "Hamboi can detect when you might be in crisis and will immediately provide resources including the 988 Suicide & Crisis Lifeline and Crisis Text Line. Your safety is our priority.",
   },
   {
-    question: "What happens to the things I save?",
+    question: "How is my data protected?",
     answer:
-      "Saved chats and journal entries are tied to the account you use to sign in. Read the Privacy Policy for details about account information, data handling, and requests.",
+      "All conversations are end-to-end encrypted. We're COPPA and GDPR compliant. Your data is never sold to third parties. You can delete all your data at any time. We conduct regular security audits to ensure your information stays safe.",
   },
   {
-    question: "Can a parent see my conversations?",
+    question: "Can parents see my conversations?",
     answer:
-      "For details about who can access account information and saved content, read the Privacy Policy. Share only what you feel comfortable saving in an online account.",
+      "Your conversations with Hamboi are private by default. Parents can access an optional dashboard that shows general usage patterns and mood trends, but they cannot read your actual conversations without your explicit permission.",
   },
 ]
 
 export function FAQSection() {
   return (
-    <section id="faq" className="hm-section hm-faq-section">
-      <div className="hm-container hm-faq-container">
-        <div className="hm-section-head">
-          <p className="hm-kicker"><span className="hm-rule" aria-hidden="true" />Questions, answered</p>
-          <div className="hm-section-copy">
-            <h2 className="hm-section-title">Before you begin</h2>
-            <p className="hm-section-description">A few practical details about using Hamboi Mindcare.</p>
-          </div>
+    <section id="faq" className="py-20 lg:py-28 bg-gradient-to-b from-hamboi-dark-bg via-[#1a1a3e] to-hamboi-dark-bg">
+      <div className="container mx-auto px-4 max-w-3xl">
+        <div className="text-center space-y-6 mb-16">
+          <h2 className="text-5xl md:text-6xl font-black text-white leading-tight">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-lg md:text-xl text-hamboi-text-muted">Got questions? We've got answers.</p>
         </div>
 
-        <Accordion type="single" collapsible className="hm-faq-list">
+        <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq, index) => (
-            <AccordionItem key={faq.question} value={"item-" + index} className="hm-faq-item">
-              <AccordionTrigger className="hm-faq-trigger">{faq.question}</AccordionTrigger>
-              <AccordionContent className="hm-faq-answer">{faq.answer}</AccordionContent>
+            <AccordionItem
+              key={index}
+              value={`item-${index}`}
+              className="border border-hamboi-purple/40 rounded-2xl px-6 bg-hamboi-dark-card data-[state=open]:border-hamboi-purple/70 data-[state=open]:bg-[#1E1B2E] data-[state=open]:shadow-xl data-[state=open]:shadow-hamboi-purple/20 transition-all"
+            >
+              <AccordionTrigger className="text-left text-white font-bold hover:text-hamboi-green hover:no-underline py-5 text-lg">
+                {faq.question}
+              </AccordionTrigger>
+              <AccordionContent className="text-hamboi-text-muted pb-5 leading-relaxed">{faq.answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
