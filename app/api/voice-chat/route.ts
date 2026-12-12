@@ -1,11 +1,6 @@
 // Hamboi Mindcare - Multi-Provider Fallback + Supabase Persistence
 import { type NextRequest, NextResponse } from "next/server"
-import { createClient } from "@supabase/supabase-js"
-
-// Supabase client - only created if env vars exist
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
+import { createClient } from "@/lib/supabase/server"
 
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>()
 
@@ -48,50 +43,6 @@ function checkRateLimit(ip: string): boolean {
   if (record.count >= 20) return false
   record.count += 1
   return true
-}
-
-// Load conversation history from Supabase
-async function getConversationHistory(sessionId: string, userId?: string) {
-  // If Supabase is available and we have a userId, load from DB
-  if (supabase && userId) {
-    const { data } = await supabase
-      .from("chat_messages")
-      .select("role, content")
-      .eq("user_id", userId)
-      .eq("session_id", sessionId)
-      .order("created_at", { ascending: true })
-      .limit(12) // last 6 exchanges
-
-    if (data && data.length > 0) {
-      return data.map((m) => ({ role: m.role, content: m.content }))
-    }
-  }
-  return []
-}
-
-// Save messages to Supabase
-async function saveMessages(
-  sessionId: string,
-  userId: string,
-  userMsg: string,
-  botResponse: string
-) {
-  if (!supabase) return
-
-  await supabase.from("chat_messages").insert([
-    {
-      user_id: userId,
-      session_id: sessionId,
-      role: "user",
-      content: userMsg,
-    },
-    {
-      user_id: userId,
-      session_id: sessionId,
-      role: "assistant",
-      content: botResponse,
-    },
-  ])
 }
 
 function detectCrisis(input: string): string | null {
@@ -150,7 +101,7 @@ The Hamboi MindCare goal is to make teenagers feel heard, supported, and a littl
 
 Most importantly, help each person feel heard, supported, and a little less alone while keeping the conversation safe. Never use the phrase "E get small issue on my end right now" unless the application has detected a real technical failure.`
 
-async function callAI(messages: any[]): Promise<{ response: string; provider: string }> {
+async function callAI(messages: any[], assistantName: string): Promise<{ response: string; provider: string }> {
   for (const provider of providers) {
     if (!provider.key) continue
 
@@ -171,7 +122,8 @@ async function callAI(messages: any[]): Promise<{ response: string; provider: st
           model: provider.model,
           max_tokens: 300,
           temperature: 0.7,
-          messages: [{ role: "system", content: systemPrompt }, ...messages],
+          const personalizedSystemPrompt = systemPrompt.replace("You are Hamboi,", "You are " + assistantName + ",").replaceAll("Hamboi:", assistantName + ":")
+          messages: [{ role: "system", content: personalizedSystemPrompt }, ...messages],
         }),
       })
 
@@ -192,56 +144,71 @@ async function callAI(messages: any[]): Promise<{ response: string; provider: st
 
 export async function POST(request: NextRequest) {
   try {
+    const supabase = await createClient()
+    if (!supabase) return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 })
+
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return NextResponse.json({ error: "Please sign in to use saved chats" }, { status: 401 })
+
     const body = await request.json()
     const userMessage = body.message
-    const sessionId = body.sessionId || "default"
-    const userId = body.userId || null // pass from frontend when user is logged in
+    const conversationId = body.conversationId
+    const requestedName = typeof body.assistantName === "string" ? body.assistantName.trim().slice(0, 24) : ""
+    const assistantName = requestedName || "Hamboi"
 
     if (!userMessage || typeof userMessage !== "string" || !userMessage.trim()) {
-      return NextResponse.json(
-        { error: "Message is required", response: "I no receive your message. Abeg try again?" },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "Message is required" }, { status: 400 })
+    }
+    if (userMessage.trim().length > 500) {
+      return NextResponse.json({ error: "Please keep your message under 500 characters" }, { status: 400 })
+    }
+    if (typeof conversationId !== "string") {
+      return NextResponse.json({ error: "Start a conversation before sending a message" }, { status: 400 })
     }
 
-    if (userMessage.trim().length > 500) {
-      return NextResponse.json({ response: "Abeg keep am short, I dey listen! 😊" })
-    }
+    const { data: conversation, error: loadError } = await supabase
+      .from("chat_conversations")
+      .select("id, title, messages")
+      .eq("id", conversationId)
+      .eq("user_id", user.id)
+      .maybeSingle()
+
+    if (loadError) throw loadError
+    if (!conversation) return NextResponse.json({ error: "Conversation not found" }, { status: 404 })
 
     const userMessageTrimmed = userMessage.trim()
     const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim()
+    if (!checkRateLimit(ip)) return NextResponse.json({ error: "Too many requests" }, { status: 429 })
 
-    if (!checkRateLimit(ip)) {
-      return NextResponse.json({ error: "Too many requests" }, { status: 429 })
-    }
-
+    const previousMessages = Array.isArray(conversation.messages) ? conversation.messages : []
+    const userTurn = { role: "user", content: userMessageTrimmed }
     const crisisResponse = detectCrisis(userMessageTrimmed)
+    let response: string
+    let provider: string | null = null
+
     if (crisisResponse) {
-      if (userId) await saveMessages(sessionId, userId, userMessageTrimmed, crisisResponse)
-      return NextResponse.json({ response: crisisResponse })
+      response = crisisResponse
+    } else {
+      const result = await callAI([...previousMessages.slice(-12), userTurn], assistantName)
+      response = result.response
+      provider = result.provider
     }
 
-    // Load history from Supabase if user is logged in, otherwise empty
-    const history = userId ? await getConversationHistory(sessionId, userId) : []
+    const nextMessages = [...previousMessages, userTurn, { role: "assistant", content: response }]
+    const nextTitle = conversation.title === "New conversation"
+      ? userMessageTrimmed.replace(/\s+/g, " ").slice(0, 56) || "New conversation"
+      : conversation.title
 
-    const messages = [
-      ...history,
-      { role: "user", content: userMessageTrimmed },
-    ]
+    const { error: saveError } = await supabase
+      .from("chat_conversations")
+      .update({ messages: nextMessages, title: nextTitle, updated_at: new Date().toISOString() })
+      .eq("id", conversationId)
+      .eq("user_id", user.id)
 
-    const { response, provider } = await callAI(messages)
-
-    // Save to Supabase if user is logged in
-    if (userId) {
-      await saveMessages(sessionId, userId, userMessageTrimmed, response)
-    }
-
-    return NextResponse.json({ response, _provider: provider })
+    if (saveError) throw saveError
+    return NextResponse.json({ response, title: nextTitle, _provider: provider })
   } catch (error: any) {
-    console.error("All providers failed:", error.message)
-    return NextResponse.json(
-      { error: "AI service temporarily unavailable" },
-      { status: 503 },
-    )
+    console.error("Chat request failed:", error?.message || error)
+    return NextResponse.json({ error: "Chat is temporarily unavailable. Please try again." }, { status: 503 })
   }
 }
