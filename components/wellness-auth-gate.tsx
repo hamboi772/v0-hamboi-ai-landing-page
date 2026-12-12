@@ -16,51 +16,74 @@ export function WellnessAuthGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     const supabase = createClient()
     if (!supabase) {
-      setError("Supabase isn’t configured yet. Add the project URL and publishable key in Vercel environment variables.")
+      setError("Supabase isn’t configured yet. Add the project URL and publishable or anon key in Vercel environment variables.")
       setChecking(false)
       return
     }
 
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user)
-      setChecking(false)
-    })
+    let active = true
+    let authStateChanged = false
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      authStateChanged = true
       setUser(session?.user ?? null)
     })
-    return () => subscription.unsubscribe()
+
+    async function checkUser() {
+      try {
+        const { data, error: authError } = await supabase.auth.getUser()
+        if (!active) return
+        if (!authStateChanged) setUser(data.user)
+        if (authError) setError("Could not verify your sign-in. Please refresh and try again.")
+      } catch {
+        if (active) setError("Could not verify your sign-in. Please refresh and try again.")
+      } finally {
+        if (active) setChecking(false)
+      }
+    }
+
+    void checkUser()
+    return () => {
+      active = false
+      subscription.unsubscribe()
+    }
   }, [])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const formElement = event.currentTarget
     setBusy(true)
     setError("")
     setMessage("")
-    const form = new FormData(event.currentTarget)
-    const email = String(form.get("email") || "").trim()
-    const password = String(form.get("password") || "")
-    const supabase = createClient()
 
-    if (!supabase) {
-      setError("Supabase isn’t configured. Please check the Vercel environment variables.")
+    try {
+      const form = new FormData(formElement)
+      const email = String(form.get("email") || "").trim()
+      const password = String(form.get("password") || "")
+      const supabase = createClient()
+
+      if (!supabase) {
+        setError("Supabase isn’t configured. Please check the Vercel environment variables.")
+        return
+      }
+
+      const result = isCreatingAccount
+        ? await supabase.auth.signUp({ email, password })
+        : await supabase.auth.signInWithPassword({ email, password })
+
+      if (result.error) {
+        setError(result.error.message)
+      } else if (isCreatingAccount && !result.data.session) {
+        setMessage("Account created. Check your email to confirm it, then sign in here.")
+        setIsCreatingAccount(false)
+        formElement.reset()
+      } else if (result.data.user) {
+        setUser(result.data.user)
+      }
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Sign-in request failed. Please try again.")
+    } finally {
       setBusy(false)
-      return
     }
-
-    const result = isCreatingAccount
-      ? await supabase.auth.signUp({ email, password })
-      : await supabase.auth.signInWithPassword({ email, password })
-
-    if (result.error) {
-      setError(result.error.message)
-    } else if (isCreatingAccount && !result.data.session) {
-      setMessage("Account created. Check your email to confirm it, then sign in here.")
-      setIsCreatingAccount(false)
-      event.currentTarget.reset()
-    } else {
-      setUser(result.data.user)
-    }
-    setBusy(false)
   }
 
   async function handleSignOut() {
