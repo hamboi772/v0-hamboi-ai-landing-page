@@ -106,6 +106,10 @@ async function callAI(messages: any[], assistantName: string): Promise<{ respons
     if (!provider.key) continue
 
     try {
+      const personalizedSystemPrompt = systemPrompt
+        .replace("You are Hamboi,", "You are " + assistantName + ",")
+        .replaceAll("Hamboi:", assistantName + ":")
+        .replace("I'm Hamboi,", "I'm " + assistantName + ",")
       const res = await fetch(provider.url, {
         method: "POST",
         headers: {
@@ -122,7 +126,6 @@ async function callAI(messages: any[], assistantName: string): Promise<{ respons
           model: provider.model,
           max_tokens: 300,
           temperature: 0.7,
-          const personalizedSystemPrompt = systemPrompt.replace("You are Hamboi,", "You are " + assistantName + ",").replaceAll("Hamboi:", assistantName + ":")
           messages: [{ role: "system", content: personalizedSystemPrompt }, ...messages],
         }),
       })
