@@ -44,27 +44,22 @@ export function JournalManager() {
   const [promptIdx, setPromptIdx] = useState(0)
   const [formData, setFormData] = useState({ title: "", content: "", mood_tag: "" })
 
-  const [userId] = useState(() => {
-    if (typeof window !== "undefined") {
-      let id = localStorage.getItem("hamboi_user_id")
-      if (!id) {
-        id = `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
-        localStorage.setItem("hamboi_user_id", id)
-      }
-      return id
-    }
-    return ""
-  })
-
-  useEffect(() => { fetchEntries() }, [])
+  useEffect(() => { void fetchEntries() }, [])
 
   const fetchEntries = async () => {
     try {
-      const res = await fetch(`/api/journal?user_id=${userId}`)
+      const res = await fetch("/api/journal")
       const data = await res.json()
-      if (data.success) setEntries(data.entries)
+      if (!res.ok || !data.success) {
+        const message = data.error || "Couldn’t load journal entries"
+        console.error("[v0] Failed to fetch journal entries:", message)
+        toast.error(message)
+        return
+      }
+      setEntries(Array.isArray(data.entries) ? data.entries : [])
     } catch (err) {
       console.error("[v0] Failed to fetch journal entries:", err)
+      toast.error("Couldn’t load journal entries. Try again.")
     }
   }
 
@@ -80,20 +75,29 @@ export function JournalManager() {
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: userId, ...formData }),
+        body: JSON.stringify(formData),
       })
       const data = await res.json()
-      if (data.success) {
+      if (res.ok && data.success) {
+        if (data.entry) {
+          setEntries((current) =>
+            editingEntry
+              ? current.map((entry) => entry.id === data.entry.id ? data.entry : entry)
+              : [data.entry, ...current.filter((entry) => entry.id !== data.entry.id)],
+          )
+        } else {
+          void fetchEntries()
+        }
         toast.success(editingEntry ? "Entry updated 💜" : "Entry saved 💜")
         setFormData({ title: "", content: "", mood_tag: "" })
         setIsCreating(false)
         setEditingEntry(null)
         setPromptIdx((p) => (p + 1) % PROMPTS.length)
-        fetchEntries()
       } else {
         toast.error(data.error || "Couldn't save entry")
       }
     } catch (err) {
+      console.error("[v0] Journal save request failed:", err)
       toast.error("Something went wrong. Try again.")
     } finally {
       setLoading(false)
@@ -105,14 +109,15 @@ export function JournalManager() {
     try {
       const res = await fetch(`/api/journal/${deleteEntry}`, { method: "DELETE" })
       const data = await res.json()
-      if (data.success) {
+      if (res.ok && data.success) {
+        setEntries((current) => current.filter((entry) => entry.id !== deleteEntry))
         toast.success("Entry deleted")
         setDeleteEntry(null)
-        fetchEntries()
       } else {
-        toast.error("Couldn't delete entry")
+        toast.error(data.error || "Couldn't delete entry")
       }
     } catch (err) {
+      console.error("[v0] Journal delete request failed:", err)
       toast.error("Something went wrong.")
     }
   }
