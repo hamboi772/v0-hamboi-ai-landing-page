@@ -9,10 +9,10 @@ const crisisResources = [
 
 const footerLinks = {
   product: [
-    { name: "Features", href: "#features" },
-    { name: "How it works", href: "#how-it-works" },
+    { name: "Features", href: "/#features" },
+    { name: "How it works", href: "/#how-it-works" },
     { name: "Resources hub", href: "/resources" },
-    { name: "Our story", href: "#our-story" },
+    { name: "Our story", href: "/#our-story" },
     { name: "Explore the app", href: "/features" },
   ],
   company: [
