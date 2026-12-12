@@ -64,7 +64,7 @@ The wellness sign-in and save routes read these Vercel environment variables:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - Either `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` or the legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-The publishable key takes precedence if both are set. Add the variables to the deployment environment and redeploy after changing them. The email provider must be enabled in the Supabase project. If email confirmation is required, a new account must confirm the email before signing in; the sign-up form will show that instruction.
+The publishable key takes precedence if both are set. Add the variables to the deployment environment and redeploy after changing them. The email provider must be enabled in the Supabase project. In Supabase Auth URL Configuration, set the Site URL to the deployed website's exact origin (for example, `https://your-domain.example`) and add that origin to the allowed Redirect URLs. Keep `http://localhost:3000/**` only for local development. This app does not pass an `emailRedirectTo` value during sign-up, so confirmation emails use Supabase's Site URL; if it is still `http://localhost:3000`, the confirmation link will open localhost. If email confirmation is required, the account is created but cannot sign in until the address is confirmed.
 
 Never expose `SUPABASE_SERVICE_ROLE_KEY` in a `NEXT_PUBLIC_*` variable. The mood and journal routes use the user's session and row-level security; the service role is not needed for them.
 
