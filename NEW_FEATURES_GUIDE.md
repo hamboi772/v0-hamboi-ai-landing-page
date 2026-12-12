@@ -57,6 +57,19 @@
 
 ---
 
+## Supabase Auth and Deployment Setup
+
+The wellness sign-in and save routes read these Vercel environment variables:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- Either `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` or the legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+The publishable key takes precedence if both are set. Add the variables to the deployment environment and redeploy after changing them. The email provider must be enabled in the Supabase project. If email confirmation is required, a new account must confirm the email before signing in; the sign-up form will show that instruction.
+
+Never expose `SUPABASE_SERVICE_ROLE_KEY` in a `NEXT_PUBLIC_*` variable. The mood and journal routes use the user's session and row-level security; the service role is not needed for them.
+
+For troubleshooting, `401` from a mood or journal API means the request has no signed-in session, `503` means the URL/key environment variables are missing, and `500` means to check the deployed server logs for a database or policy error.
+
 ## Technical Implementation
 
 ### Database Tables Created
