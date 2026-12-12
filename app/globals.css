@@ -964,7 +964,7 @@
   background-image: none !important;
 }
 
-.hm-home h2 {
+.hm-home > section h2 {
   color: var(--hm-text) !important;
   font-family: var(--hm-display) !important;
   font-size: clamp(38px, 5.4vw, 68px) !important;
@@ -973,7 +973,7 @@
   line-height: 1.06 !important;
 }
 
-.hm-home h3 {
+.hm-home > section h3 {
   font-weight: 500;
 }
 
