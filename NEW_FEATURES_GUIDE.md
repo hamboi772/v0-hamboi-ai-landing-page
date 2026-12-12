@@ -60,13 +60,11 @@
 ## Technical Implementation
 
 ### Database Tables Created
-File: `scripts/002_create_mood_journal_referral_tables.sql`
-- ✅ `moods` table with RLS policies
-- ✅ `journal_entries` table with RLS policies
-- ✅ `referrals` table with unique codes
-- ✅ `referral_conversions` table for tracking
+Files:
+- `scripts/002_create_mood_journal_referral_tables.sql` creates the mood, journal, and referral tables.
+- `scripts/003_private_mood_journal.sql` replaces the legacy mood and journal policies with user-scoped policies.
 
-**To activate:** Run this SQL script in your Supabase dashboard
+**To activate:** On a fresh database, run script 002 first and then script 003 in the Supabase SQL Editor. If the tables already exist, run script 003. Do not rerun script 002 after script 003 because script 002 recreates permissive mood and journal policies.
 
 ### API Routes Created
 - ✅ `/api/moods` - GET moods, POST new mood
@@ -134,8 +132,9 @@ File: `scripts/002_create_mood_journal_referral_tables.sql`
 ### 1. Run Database Script
 \`\`\`sql
 -- Go to Supabase Dashboard → SQL Editor
--- Paste contents of scripts/002_create_mood_journal_referral_tables.sql
--- Run the script
+-- On a fresh database, run 002_create_mood_journal_referral_tables.sql first.
+-- Then run 003_private_mood_journal.sql to enforce per-user access.
+-- If the tables already exist, run only 003_private_mood_journal.sql.
 \`\`\`
 
 ### 2. Publish the App
@@ -159,7 +158,7 @@ File: `scripts/002_create_mood_journal_referral_tables.sql`
 
 ## Everything Is Ready
 
-✅ Database schema designed with security (RLS policies)
+✅ Mood and journal data protected by per-user RLS after both SQL scripts run
 ✅ API routes built and working
 ✅ UI components created and styled
 ✅ Navigation integrated
