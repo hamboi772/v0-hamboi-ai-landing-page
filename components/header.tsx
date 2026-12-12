@@ -1,8 +1,7 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Menu, X, Heart, Download, Smartphone } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Download, Heart, Menu, Smartphone, X } from "lucide-react"
 import Link from "next/link"
 
 export function Header() {
@@ -13,22 +12,17 @@ export function Header() {
   const [showIOSInstructions, setShowIOSInstructions] = useState(false)
 
   useEffect(() => {
-    // Check if iOS
     const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as any).standalone === true
+
     setIsIOS(isIOSDevice)
+    setIsInstallable(isIOSDevice && !isStandalone)
 
-    // Check if already installed as PWA
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
-                         (window.navigator as any).standalone === true
-    
-    if (!isStandalone) {
-      setIsInstallable(true)
-    }
-
-    // Listen for install prompt (Android/Desktop)
-    const handler = (e: Event) => {
-      e.preventDefault()
-      setDeferredPrompt(e)
+    const handler = (event: Event) => {
+      event.preventDefault()
+      setDeferredPrompt(event)
       setIsInstallable(true)
     }
 
@@ -42,169 +36,136 @@ export function Header() {
       return
     }
 
-    if (deferredPrompt) {
-      deferredPrompt.prompt()
-      const { outcome } = await deferredPrompt.userChoice
-      if (outcome === "accepted") {
-        setIsInstallable(false)
-      }
+    if (!deferredPrompt) return
+
+    try {
+      await (deferredPrompt as any).prompt()
+      const choice = await (deferredPrompt as any).userChoice
+      if (choice.outcome === "accepted") setIsInstallable(false)
+    } finally {
       setDeferredPrompt(null)
     }
   }
 
+  const closeMenu = () => setIsMobileMenuOpen(false)
   const navLinks = [
     { label: "Features", href: "#features" },
-    { label: "How It Works", href: "#how-it-works" },
+    { label: "How it works", href: "#how-it-works" },
     { label: "Resources", href: "/resources" },
-    { label: "Articles", href: "/articles" },
+    { label: "Our story", href: "#our-story" },
     { label: "Safety", href: "#safety" },
-    { label: "FAQ", href: "#faq" },
   ]
 
   return (
-    <header className="sticky top-0 z-50 bg-gradient-to-br from-hamboi-dark-bg/95 to-[#1a1a2e]/95 backdrop-blur-lg border-b border-hamboi-purple/30">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
+    <>
+      <header className="hm-site-header">
+        <div className="hm-container hm-header-inner">
           <Link
             href="/"
-            className="flex items-center gap-2 hover:opacity-80 transition"
+            className="hm-brand"
             title="HAMBOI - Hope And Mind Balance: Outreach Initiative"
+            onClick={closeMenu}
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-hamboi-green to-hamboi-cyan flex items-center justify-center">
-              <Heart className="h-5 w-5 text-white font-bold" />
-            </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-hamboi-green to-hamboi-cyan bg-clip-text text-transparent">Hamboi</span>
+            <span className="hm-brand-mark" aria-hidden="true">
+              <Heart size={17} strokeWidth={1.7} />
+            </span>
+            <span className="hm-brand-name">Hamboi Mindcare</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hm-main-nav" aria-label="Main navigation">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-hamboi-text-muted hover:text-hamboi-green font-semibold transition-colors"
-              >
+              <Link key={link.href} href={link.href}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hm-header-actions">
             {isInstallable && (
-              <Button
-                onClick={handleInstallClick}
-                className="bg-gradient-to-r from-hamboi-purple to-hamboi-blue text-white hover:opacity-90"
-              >
-                <Download className="h-4 w-4 mr-2" />
-                Install App
-              </Button>
+              <button className="hm-icon-button hm-header-install" onClick={handleInstallClick} aria-label="Install Hamboi">
+                <Download size={17} strokeWidth={1.7} aria-hidden="true" />
+              </button>
             )}
-            <Link href="/donate">
-              <Button
-                variant="outline"
-                className="border-hamboi-pink text-hamboi-pink hover:bg-hamboi-pink/10 bg-transparent"
-              >
-                <Heart className="h-4 w-4 mr-2 fill-current" />
-                Donate
-              </Button>
-            </Link>
-            <Link href="/features">
-              <Button
-                variant="outline"
-                className="border-hamboi-purple text-hamboi-purple hover:bg-hamboi-purple/10 bg-transparent"
-              >
-                My Dashboard
-              </Button>
+            <Link className="hm-button" href="/features">
+              Open my space
             </Link>
           </div>
 
           <button
-            className="md:hidden p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            className="hm-menu-toggle"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMobileMenuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
           </button>
         </div>
 
         {isMobileMenuOpen && (
-          <nav className="md:hidden pt-4 pb-2 space-y-4">
+          <nav className="hm-mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="block text-hamboi-dark/70 hover:text-hamboi-purple transition-colors font-medium"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
+              <Link key={link.href} href={link.href} onClick={closeMenu}>
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <Link href="/donate" onClick={() => setIsMobileMenuOpen(false)}>
-              <Button className="w-full bg-gradient-to-r from-hamboi-pink to-hamboi-purple hover:opacity-90">
-                <Heart className="h-4 w-4 mr-2 fill-current" />
-                Donate
-              </Button>
-            </Link>
-            <Link href="/features" onClick={() => setIsMobileMenuOpen(false)}>
-              <Button className="w-full bg-hamboi-purple hover:bg-hamboi-purple/90">My Dashboard</Button>
-            </Link>
             {isInstallable && (
-              <Button
-                onClick={() => {
-                  handleInstallClick()
-                  setIsMobileMenuOpen(false)
-                }}
-                className="w-full bg-gradient-to-r from-hamboi-purple to-hamboi-blue text-white hover:opacity-90"
-              >
-                <Download className="h-4 w-4 mr-2" />
-                Install App
-              </Button>
+              <button className="hm-button hm-button--secondary" onClick={handleInstallClick}>
+                <Download size={17} aria-hidden="true" />
+                Install Hamboi
+              </button>
             )}
+            <Link className="hm-button" href="/features" onClick={closeMenu}>
+              Open my space
+            </Link>
           </nav>
         )}
+      </header>
 
-        {/* iOS Install Instructions Modal */}
-        {showIOSInstructions && (
-          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setShowIOSInstructions(false)}>
-            <div className="bg-white rounded-2xl p-6 max-w-sm w-full" onClick={(e) => e.stopPropagation()}>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-hamboi-dark">Install on iPhone/iPad</h3>
-                <button onClick={() => setShowIOSInstructions(false)} className="p-1">
-                  <X className="h-5 w-5" />
-                </button>
+      {showIOSInstructions && (
+        <div
+          className="hm-install-backdrop"
+          role="presentation"
+          onClick={() => setShowIOSInstructions(false)}
+        >
+          <section
+            className="hm-install-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="install-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="hm-install-heading">
+              <div>
+                <p className="hm-kicker"><span className="hm-rule" aria-hidden="true" />Add Hamboi to your home screen</p>
+                <h2 id="install-title">Keep your space close</h2>
               </div>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-hamboi-purple/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-hamboi-purple font-bold">1</span>
-                  </div>
-                  <p className="text-hamboi-dark/70">Tap the <strong>Share</strong> button at the bottom of Safari (the square with an arrow pointing up)</p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-hamboi-purple/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-hamboi-purple font-bold">2</span>
-                  </div>
-                  <p className="text-hamboi-dark/70">Scroll down and tap <strong>"Add to Home Screen"</strong></p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-hamboi-purple/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-hamboi-purple font-bold">3</span>
-                  </div>
-                  <p className="text-hamboi-dark/70">Tap <strong>"Add"</strong> in the top right corner</p>
-                </div>
-              </div>
-              <div className="mt-6 p-4 bg-hamboi-light rounded-xl">
-                <div className="flex items-center gap-3">
-                  <Smartphone className="h-6 w-6 text-hamboi-purple" />
-                  <p className="text-sm text-hamboi-dark/70">Hamboi Mindcare will appear on your home screen like a regular app!</p>
-                </div>
-              </div>
-              <Button onClick={() => setShowIOSInstructions(false)} className="w-full mt-4 bg-hamboi-purple hover:bg-hamboi-purple/90">
-                Got it!
-              </Button>
+              <button
+                className="hm-icon-button"
+                onClick={() => setShowIOSInstructions(false)}
+                aria-label="Close installation instructions"
+              >
+                <X size={19} aria-hidden="true" />
+              </button>
             </div>
-          </div>
-        )}
-      </div>
-    </header>
+
+            <ol className="hm-install-steps">
+              <li><span>1</span><p>Tap the Share button at the bottom of Safari</p></li>
+              <li><span>2</span><p>Choose “Add to Home Screen”</p></li>
+              <li><span>3</span><p>Tap “Add” to finish</p></li>
+            </ol>
+
+            <p className="hm-install-note">
+              <Smartphone size={17} aria-hidden="true" />
+              Hamboi will appear on your home screen
+            </p>
+
+            <button className="hm-button" onClick={() => setShowIOSInstructions(false)}>
+              Done
+            </button>
+          </section>
+        </div>
+      )}
+    </>
   )
 }
