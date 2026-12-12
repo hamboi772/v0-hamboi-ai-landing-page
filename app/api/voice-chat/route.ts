@@ -148,14 +148,13 @@ async function callAI(messages: any[], assistantName: string): Promise<{ respons
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient()
-    if (!supabase) return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 })
-
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return NextResponse.json({ error: "Please sign in to use saved chats" }, { status: 401 })
+    const { data: { user } } = supabase
+      ? await supabase.auth.getUser()
+      : { data: { user: null } }
 
     const body = await request.json()
     const userMessage = body.message
-    const conversationId = body.conversationId
+    const conversationId = typeof body.conversationId === "string" ? body.conversationId : null
     const requestedName = typeof body.assistantName === "string" ? body.assistantName.trim().slice(0, 24) : ""
     const assistantName = requestedName || "Hamboi"
 
@@ -165,25 +164,28 @@ export async function POST(request: NextRequest) {
     if (userMessage.trim().length > 500) {
       return NextResponse.json({ error: "Please keep your message under 500 characters" }, { status: 400 })
     }
-    if (typeof conversationId !== "string") {
-      return NextResponse.json({ error: "Start a conversation before sending a message" }, { status: 400 })
+    if (conversationId && (!supabase || !user)) {
+      return NextResponse.json({ error: "Please sign in to use saved chats" }, { status: 401 })
     }
 
-    const { data: conversation, error: loadError } = await supabase
-      .from("chat_conversations")
-      .select("id, title, messages")
-      .eq("id", conversationId)
-      .eq("user_id", user.id)
-      .maybeSingle()
-
-    if (loadError) throw loadError
-    if (!conversation) return NextResponse.json({ error: "Conversation not found" }, { status: 404 })
+    let conversation: { id: string; title: string; messages: any[] } | null = null
+    if (conversationId && supabase && user) {
+      const { data, error } = await supabase
+        .from("chat_conversations")
+        .select("id, title, messages")
+        .eq("id", conversationId)
+        .eq("user_id", user.id)
+        .maybeSingle()
+      if (error) throw error
+      if (!data) return NextResponse.json({ error: "Conversation not found" }, { status: 404 })
+      conversation = data
+    }
 
     const userMessageTrimmed = userMessage.trim()
     const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim()
     if (!checkRateLimit(ip)) return NextResponse.json({ error: "Too many requests" }, { status: 429 })
 
-    const previousMessages = Array.isArray(conversation.messages) ? conversation.messages : []
+    const previousMessages = conversation && Array.isArray(conversation.messages) ? conversation.messages : []
     const userTurn = { role: "user", content: userMessageTrimmed }
     const crisisResponse = detectCrisis(userMessageTrimmed)
     let response: string
@@ -197,19 +199,21 @@ export async function POST(request: NextRequest) {
       provider = result.provider
     }
 
-    const nextMessages = [...previousMessages, userTurn, { role: "assistant", content: response }]
-    const nextTitle = conversation.title === "New conversation"
-      ? userMessageTrimmed.replace(/\s+/g, " ").slice(0, 56) || "New conversation"
-      : conversation.title
+    let title: string | null = null
+    if (conversation && supabase && user && conversationId) {
+      const nextMessages = [...previousMessages, userTurn, { role: "assistant", content: response }]
+      title = conversation.title === "New conversation"
+        ? userMessageTrimmed.replace(/\s+/g, " ").slice(0, 56) || "New conversation"
+        : conversation.title
+      const { error: saveError } = await supabase
+        .from("chat_conversations")
+        .update({ messages: nextMessages, title, updated_at: new Date().toISOString() })
+        .eq("id", conversationId)
+        .eq("user_id", user.id)
+      if (saveError) throw saveError
+    }
 
-    const { error: saveError } = await supabase
-      .from("chat_conversations")
-      .update({ messages: nextMessages, title: nextTitle, updated_at: new Date().toISOString() })
-      .eq("id", conversationId)
-      .eq("user_id", user.id)
-
-    if (saveError) throw saveError
-    return NextResponse.json({ response, title: nextTitle, _provider: provider })
+    return NextResponse.json({ response, title, _provider: provider })
   } catch (error: any) {
     console.error("Chat request failed:", error?.message || error)
     return NextResponse.json({ error: "Chat is temporarily unavailable. Please try again." }, { status: 503 })
