@@ -2365,3 +2365,139 @@
     bottom: 72px;
   }
 }
+
+
+.hm-app-page {
+  min-height: 100vh;
+  background: var(--hm-background);
+  color: var(--hm-text);
+}
+
+.hm-app-main {
+  padding-block: 24px 88px;
+}
+
+.hm-app-breadcrumb {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  color: var(--hm-muted-text);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.hm-app-breadcrumb:hover {
+  color: var(--hm-text);
+}
+
+.hm-app-intro {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  align-items: start;
+  gap: 24px;
+  border-bottom: 1px solid var(--hm-hairline);
+  margin-top: 32px;
+  padding: 32px 0 40px;
+}
+
+.hm-app-intro > .hm-kicker {
+  padding-top: 12px;
+}
+
+.hm-app-intro h1 {
+  margin: 0;
+  color: var(--hm-text);
+  font-family: var(--hm-display);
+  font-size: clamp(44px, 6vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.hm-app-intro p:not(.hm-kicker) {
+  max-width: 620px;
+  margin: 14px 0 0;
+  color: var(--hm-secondary-text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.hm-app-tabs {
+  margin-top: 28px;
+}
+
+.hm-wellness-tabs {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 20px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--hm-hairline);
+  padding: 0;
+  background: transparent;
+}
+
+.hm-wellness-tab {
+  position: relative;
+  min-height: 48px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 0;
+  padding: 0 4px;
+  background: transparent;
+  color: var(--hm-muted-text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.hm-wellness-tab:hover {
+  color: var(--hm-text);
+}
+
+.hm-wellness-tab[data-state="active"] {
+  background: transparent;
+  color: var(--hm-text);
+}
+
+.hm-wellness-tab[data-state="active"]::after {
+  position: absolute;
+  right: 4px;
+  bottom: -1px;
+  left: 4px;
+  height: 2px;
+  background: var(--hm-accent);
+  content: "";
+}
+
+.hm-wellness-content {
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .hm-app-main {
+    padding-block: 16px 64px;
+  }
+
+  .hm-app-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+    padding: 24px 0 28px;
+  }
+
+  .hm-app-intro > .hm-kicker {
+    padding-top: 0;
+  }
+
+  .hm-app-intro p:not(.hm-kicker) {
+    font-size: 14px;
+  }
+
+  .hm-wellness-tabs {
+    gap: 16px;
+  }
+}
