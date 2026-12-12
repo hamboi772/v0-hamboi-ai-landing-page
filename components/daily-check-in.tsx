@@ -74,18 +74,6 @@ export function DailyCheckIn() {
 
   return (
     <div className="hm-checkin">
-      {isAvailable && !isOpen && (
-        <button
-          className="hm-checkin-trigger"
-          onClick={() => setIsOpen(true)}
-          aria-expanded="false"
-          aria-controls="daily-check-in-panel"
-        >
-          <Heart size={16} strokeWidth={1.7} aria-hidden="true" />
-          Daily check-in
-        </button>
-      )}
-
       {isOpen && (
         <section className="hm-checkin-panel" id="daily-check-in-panel" aria-labelledby="daily-check-in-title">
           <div className="hm-checkin-heading">
@@ -132,6 +120,18 @@ export function DailyCheckIn() {
             </button>
           )}
         </section>
+      )}
+
+      {isAvailable && !saved && (
+        <button
+          className="hm-checkin-trigger"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls="daily-check-in-panel"
+        >
+          {isOpen ? <X size={16} aria-hidden="true" /> : <Heart size={16} strokeWidth={1.7} aria-hidden="true" />}
+          {isOpen ? "Close check-in" : "Daily check-in"}
+        </button>
       )}
     </div>
   )
