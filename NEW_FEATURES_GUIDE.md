@@ -77,7 +77,7 @@ Files:
 - `scripts/002_create_mood_journal_referral_tables.sql` creates the mood, journal, and referral tables.
 - `scripts/003_private_mood_journal.sql` replaces the legacy mood and journal policies with user-scoped policies.
 
-**To activate:** On a fresh database, run script 002 first and then script 003 in the Supabase SQL Editor. If the tables already exist, run script 003. Do not rerun script 002 after script 003 because script 002 recreates permissive mood and journal policies.
+**To activate:** On a fresh database, run script 002 first and then script 003 in the Supabase SQL Editor. If the mood and journal tables already exist from script 002, run script 003 to replace their policies. If referral tables are missing, create them with script 002 first, then rerun script 003. Do not rerun script 002 after script 003 because script 002 recreates permissive mood and journal policies.
 
 ### API Routes Created
 - ✅ `/api/moods` - GET moods, POST new mood
