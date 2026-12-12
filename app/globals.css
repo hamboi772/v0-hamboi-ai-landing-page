@@ -2081,3 +2081,241 @@
     align-self: flex-start;
   }
 }
+
+
+.hm-reading-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.hm-reading-controls {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.hm-book-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hm-book-card {
+  grid-column: span 3;
+  display: flex;
+  min-height: 310px;
+  flex-direction: column;
+  border: 1px solid var(--hm-hairline);
+  border-radius: 14px;
+  padding: 22px;
+  background: var(--hm-surface);
+}
+
+.hm-book-card--featured {
+  grid-column: span 6;
+  background: #0F1219;
+}
+
+.hm-book-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--hm-hairline);
+  padding-bottom: 14px;
+  color: var(--hm-muted-text);
+  font-size: 12px;
+}
+
+.hm-book-meta span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-book-card h3 {
+  margin: 22px 0 4px;
+  color: var(--hm-text);
+  font-family: var(--hm-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.hm-book-card--featured h3 {
+  font-size: 36px;
+}
+
+.hm-book-author {
+  margin: 0;
+  color: var(--hm-accent);
+  font-size: 13px;
+}
+
+.hm-book-description {
+  margin: 16px 0 22px;
+  color: var(--hm-secondary-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.hm-book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--hm-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hm-book-link svg {
+  color: var(--hm-accent);
+}
+
+.hm-book-link:hover {
+  color: var(--hm-accent);
+}
+
+.hm-reading-pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.hm-reading-pagination button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--hm-hairline);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hm-reading-pagination button.is-active {
+  border-color: var(--hm-accent);
+  background: var(--hm-accent);
+}
+
+.hm-survey > .max-w-2xl {
+  width: min(1040px, calc(100% - 64px));
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.hm-survey .text-center.mb-14 {
+  max-width: 760px;
+  margin: 0 auto 48px;
+}
+
+.hm-survey .text-center.mb-14 h2 {
+  margin-bottom: 16px;
+}
+
+.hm-survey .text-center.mb-14 p {
+  color: var(--hm-secondary-text) !important;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.hm-survey .text-center.mb-14 > div {
+  border-color: var(--hm-hairline) !important;
+  border-radius: 7px;
+  color: var(--hm-secondary-text) !important;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hm-survey .text-center.mb-14 > div + h2 {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.hm-survey .text-center.mb-14 ~ div[style] {
+  border-color: var(--hm-hairline) !important;
+  border-radius: 14px !important;
+  background: var(--hm-surface) !important;
+}
+
+.hm-survey .text-center.mb-14 ~ div[style] h3 {
+  color: var(--hm-text) !important;
+  font-family: var(--hm-display) !important;
+  font-size: 28px !important;
+  font-weight: 500 !important;
+}
+
+.hm-survey .text-center.mb-14 ~ div[style] p {
+  color: var(--hm-secondary-text) !important;
+}
+
+.hm-survey .text-center.mb-14 ~ div[style] button {
+  min-height: 46px;
+  border-radius: 9px !important;
+  background: var(--hm-accent) !important;
+  color: #06110F !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 900px) {
+  .hm-book-card {
+    grid-column: span 4;
+  }
+
+  .hm-book-card--featured {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 720px) {
+  .hm-reading-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hm-book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hm-book-card,
+  .hm-book-card--featured {
+    grid-column: span 1;
+    min-height: 290px;
+    padding: 18px;
+  }
+
+  .hm-book-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hm-book-card--featured h3,
+  .hm-book-card h3 {
+    font-size: 25px;
+  }
+
+  .hm-survey > .max-w-2xl {
+    width: min(100% - 40px, 1040px);
+  }
+
+  .hm-survey .text-center.mb-14 {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hm-book-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-book-card,
+  .hm-book-card--featured,
+  .hm-book-card:first-child {
+    grid-column: 1;
+    min-height: 0;
+  }
+
+  .hm-survey > .max-w-2xl {
+    width: calc(100% - 32px);
+  }
+}
