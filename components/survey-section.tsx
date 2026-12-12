@@ -285,12 +285,12 @@ export function SurveySection() {
 
         {/* ── Intro card ── */}
         {stage === "intro" && (
-          <div style={{
+          <div className="hm-survey-intro-card" style={{
             background: "#0F1219", border: "1px solid rgba(255, 255, 255, 0.07)",
             borderRadius: 12, padding: "40px 32px", textAlign: "center",
             boxShadow: "none",
           }}>
-            <div style={{ fontSize: 56, marginBottom: 20 }}></div>
+            
             <h3 style={{ fontSize: 22, fontWeight: 700, color: "#F5F5F5", marginBottom: 10, fontFamily: "'DM Sans', sans-serif" }}>
               Talk to Hamboi
             </h3>
@@ -301,7 +301,7 @@ export function SurveySection() {
               onClick={startChat}
               style={{
                 background: "#F5F5F5",
-                color: "#06080F", border: "none", borderRadius: 0,
+                color: "#06080F", border: "none", borderRadius: 12,
                 padding: "14px 32px", fontSize: 15, fontWeight: 700,
                 cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
                 boxShadow: "none",
@@ -317,9 +317,9 @@ export function SurveySection() {
 
         {/* ── Chat ── */}
         {stage === "chat" && (
-          <div style={{
+          <div className="hm-survey-chat" style={{
             background: "#0F1219", border: "1px solid rgba(255, 255, 255, 0.07)",
-            borderRadius: 0, overflow: "hidden",
+            borderRadius: 12, overflow: "hidden",
             boxShadow: "none",
             fontFamily: "'DM Sans', sans-serif",
           }}>
@@ -357,7 +357,7 @@ export function SurveySection() {
                     maxWidth: "72%",
                     background: msg.from === "hamboi" ? "#1A1D26" : "#F5F5F5",
                     color: msg.from === "hamboi" ? "#F5F5F5" : "#06080F",
-                    borderRadius: 0,
+                    borderRadius: 12,
                     padding: "11px 15px", fontSize: 14, lineHeight: 1.5, fontWeight: 500,
                   }}>
                     {msg.text}
@@ -375,7 +375,7 @@ export function SurveySection() {
                   onClick={() => handleReply(r)}
                   style={{
                     background: "transparent", border: "1px solid rgba(255, 255, 255, 0.12)",
-                    borderRadius: 0, padding: "11px 16px", textAlign: "left",
+                    borderRadius: 12, padding: "11px 16px", textAlign: "left",
                     color: "#F5F5F5", fontSize: 13, fontWeight: 600, cursor: "pointer",
                     fontFamily: "'DM Sans', sans-serif", transition: "background-color 0.15s ease",
                   }}
@@ -394,16 +394,16 @@ export function SurveySection() {
 
         {/* ── Result ── */}
         {stage === "result" && persona && (
-          <div style={{
+          <div className="hm-survey-result" style={{
             opacity: resultVisible ? 1 : 0,
             transform: resultVisible ? "translateY(0)" : "translateY(8px)",
             transition: "opacity 0.3s ease, transform 0.3s ease",
             fontFamily: "'DM Sans', sans-serif",
           }}>
             {/* Persona card */}
-            <div style={{
+            <div className="hm-survey-result-card" style={{
               background: "#0F1219", border: "1px solid rgba(255, 255, 255, 0.07)",
-              borderRadius: 0, overflow: "hidden",
+              borderRadius: 12, overflow: "hidden",
               boxShadow: "none",
             }}>
               {/* Top banner */}
@@ -412,7 +412,7 @@ export function SurveySection() {
                 borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 padding: "32px 24px", textAlign: "center",
               }}>
-                <div style={{ fontSize: 56, marginBottom: 12 }}>{persona.emoji}</div>
+                
                 <div style={{ fontSize: 11, color: "#8B8B8B", textTransform: "uppercase", letterSpacing: 3, marginBottom: 6 }}>
                   Your reflection
                 </div>
@@ -429,7 +429,7 @@ export function SurveySection() {
                 {/* Hamboi message */}
                 <div style={{
                   background: "#1A1D26", border: "1px solid rgba(255, 255, 255, 0.07)",
-                  borderRadius: 0, padding: "16px", marginBottom: 20,
+                  borderRadius: 12, padding: "16px", marginBottom: 20,
                   display: "flex", gap: 12, alignItems: "flex-start",
                 }}>
                   <div style={avatarStyle}>H</div>
@@ -451,9 +451,9 @@ export function SurveySection() {
                       <div key={i} style={{
                         display: "flex", alignItems: "center", gap: 10,
                         background: "transparent", border: "1px solid rgba(255, 255, 255, 0.07)",
-                        borderRadius: 0, padding: "10px 14px",
+                        borderRadius: 12, padding: "10px 14px",
                       }}>
-                        <div style={{ width: 8, height: 8, borderRadius: 0, background: "#0CF2C8", flexShrink: 0 }} />
+                        <div style={{ width: 8, height: 8, borderRadius: 12, background: "#0CF2C8", flexShrink: 0 }} />
                         <span style={{ fontSize: 13, fontWeight: 600, color: "#F5F5F5" }}>{f}</span>
                       </div>
                     ))}
@@ -464,7 +464,7 @@ export function SurveySection() {
                 <button
                   style={{
                     width: "100%", background: "#F5F5F5",
-                    color: "#06080F", border: "none", borderRadius: 0, padding: "15px 0",
+                    color: "#06080F", border: "none", borderRadius: 12, padding: "15px 0",
                     fontSize: 15, fontWeight: 700, cursor: "pointer",
                     fontFamily: "'DM Sans', sans-serif",
                     boxShadow: "none", marginBottom: 10,
@@ -477,7 +477,7 @@ export function SurveySection() {
                   onClick={reset}
                   style={{
                     width: "100%", background: "transparent",
-                    border: "1px solid rgba(255, 255, 255, 0.07)", borderRadius: 0, padding: "12px 0",
+                    border: "1px solid rgba(255, 255, 255, 0.07)", borderRadius: 12, padding: "12px 0",
                     fontSize: 13, fontWeight: 600, color: "#F5F5F5", cursor: "pointer",
                     fontFamily: "'DM Sans', sans-serif",
                   }}
