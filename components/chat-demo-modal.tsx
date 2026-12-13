@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Loader2, Menu, MessageSquare, Pencil, Plus, Send, Settings, Trash2, X } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
-import { WellnessAuthGate } from "@/components/wellness-auth-gate"
+import { WellnessAuthGate, useGuestChat } from "@/components/wellness-auth-gate"
 
 interface ChatDemoModalProps {
   isOpen: boolean
@@ -14,6 +14,7 @@ type ChatMessage = { role: "user" | "assistant"; content: string }
 type Conversation = { id: string; title: string; created_at: string; updated_at: string; messages?: ChatMessage[] }
 
 function SignedInChat({ onClose }: { onClose: () => void }) {
+  const isGuest = useGuestChat()
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [messages, setMessages] = useState<ChatMessage[]>([])
@@ -36,6 +37,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
   const loadConversations = useCallback(async () => {
+    if (isGuest) { setConversations([]); setLoadingList(false); return }
     setLoadingList(true)
     try {
       const response = await fetch("/api/chat/conversations")
@@ -47,7 +49,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
     } finally {
       setLoadingList(false)
     }
-  }, [])
+  }, [isGuest])
 
   useEffect(() => {
     let active = true
@@ -96,6 +98,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
 
   const startNewConversation = async () => {
     setError("")
+    if (isGuest) { setActiveId(null); setMessages([]); setShowHistory(false); inputRef.current?.focus(); return }
     try {
       const response = await fetch("/api/chat/conversations", { method: "POST" })
       const data = await response.json()
@@ -173,6 +176,22 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
     setIsProcessing(true)
     setError("")
     setTextInput("")
+    if (isGuest) {
+      const history = messages
+      const userTurn: ChatMessage = { role: "user", content: text }
+      setMessages((current) => [...current, userTurn])
+      try {
+        const response = await fetch("/api/voice-chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, assistantName, history }) })
+        const data = await response.json()
+        if (!response.ok || !data.response) throw new Error(data.error || "I couldn’t send that just now. Please try again.")
+        setMessages((current) => [...current, { role: "assistant", content: data.response }])
+      } catch (guestError) {
+        setMessages((current) => current[current.length - 1]?.role === "user" && current[current.length - 1]?.content === text ? current.slice(0, -1) : current)
+        setError(guestError instanceof Error ? guestError.message : "I couldn’t send that just now. Please try again.")
+        setTextInput(text)
+      } finally { setIsProcessing(false); inputRef.current?.focus() }
+      return
+    }
     let conversationId = activeId
     try {
       if (!conversationId) {
@@ -217,7 +236,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#0CF2C8]/15 bg-[#0CF2C8]/[0.08] text-[#0CF2C8]"><MessageSquare className="h-5 w-5" /></div>
           <div className="min-w-0">
             <p className="truncate font-serif text-xl font-semibold sm:text-2xl">{assistantName}</p>
-            <p className="truncate text-xs text-[#8B8B8B]">{activeConversation?.title || "A private space to talk"}</p>
+            <p className="truncate text-xs text-[#8B8B8B]">{isGuest ? "Guest chat · Not saved" : activeConversation?.title || "A private space to talk"}</p>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
