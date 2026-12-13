@@ -185,7 +185,14 @@ export async function POST(request: NextRequest) {
     const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim()
     if (!checkRateLimit(ip)) return NextResponse.json({ error: "Too many requests" }, { status: 429 })
 
-    const previousMessages = conversation && Array.isArray(conversation.messages) ? conversation.messages : []
+    const guestHistory = Array.isArray(body.history)
+      ? body.history.slice(-12).flatMap((item: any) => {
+          if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") return []
+          const content = item.content.trim().slice(0, 500)
+          return content ? [{ role: item.role, content }] : []
+        })
+      : []
+    const previousMessages = conversation && Array.isArray(conversation.messages) ? conversation.messages : guestHistory
     const userTurn = { role: "user", content: userMessageTrimmed }
     const crisisResponse = detectCrisis(userMessageTrimmed)
     let response: string
