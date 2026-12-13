@@ -77,20 +77,7 @@ export default function AboutPage() {
             A free, private, and always-available mental health companion built specifically for African teenagers — by one of their own.
           </p>
 
-          {/* Stats Bar */}
-          <div className="pt-8 mt-8" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-            <div className="flex items-center justify-center gap-8 flex-wrap">
-              <div className="text-center">
-                <div className="text-3xl font-serif font-light" style={{ color: "#F5F5F5" }}>5.0</div>
-                <div className="text-sm" style={{ color: "#8B8B8B" }}>⭐ on Google</div>
-              </div>
-              <div style={{ width: "1px", height: "40px", backgroundColor: "rgba(255,255,255,0.07)" }} />
-              <div className="text-center">
-                <div className="text-3xl font-serif font-light" style={{ color: "#F5F5F5" }}>200+</div>
-                <div className="text-sm" style={{ color: "#8B8B8B" }}>✓ customer interactions</div>
-              </div>
-            </div>
-          </div>
+
         </div>
       </section>
 
