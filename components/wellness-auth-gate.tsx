@@ -1,12 +1,16 @@
 "use client"
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react"
 import { createClient } from "@/lib/supabase/client"
 
 type AuthUser = { id: string; email?: string }
 
-export function WellnessAuthGate({ children }: { children: ReactNode }) {
+const GuestChatContext = createContext(false)
+export const useGuestChat = () => useContext(GuestChatContext)
+
+export function WellnessAuthGate({ children, allowGuest = false }: { children: ReactNode; allowGuest?: boolean }) {
   const [user, setUser] = useState<AuthUser | null>(null)
+  const [guest, setGuest] = useState(false)
   const [checking, setChecking] = useState(true)
   const [isCreatingAccount, setIsCreatingAccount] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -94,7 +98,7 @@ export function WellnessAuthGate({ children }: { children: ReactNode }) {
 
   if (checking) return <p style={styles.notice}>Checking your sign-in…</p>
 
-  if (!user) {
+  if (!user && !guest) {
     return (
       <section style={styles.card}>
         <h2 style={styles.title}>{isCreatingAccount ? "Create your account" : "Sign in to your private space"}</h2>
@@ -109,11 +113,15 @@ export function WellnessAuthGate({ children }: { children: ReactNode }) {
         <button type="button" onClick={() => { setIsCreatingAccount(!isCreatingAccount); setError(""); setMessage("") }} style={styles.link}>
           {isCreatingAccount ? "Already have an account? Sign in" : "New here? Create an account"}
         </button>
+        {allowGuest && <button type="button" onClick={() => setGuest(true)} style={{ ...styles.link, display: "block", width: "100%", minHeight: 44, marginTop: 14, border: "1px solid rgba(12,242,200,0.3)", borderRadius: 12 }}>{"Continue as guest"}</button>}
       </section>
     )
   }
 
+  if (guest) return <GuestChatContext.Provider value>{children}</GuestChatContext.Provider>
+
   return (
+    <GuestChatContext.Provider value={false}>
     <>
       <div style={styles.signedIn}>
         <span>Signed in{user.email ? ` as ${user.email}` : ""}. Your entries are private.</span>
@@ -121,6 +129,7 @@ export function WellnessAuthGate({ children }: { children: ReactNode }) {
       </div>
       {children}
     </>
+    </GuestChatContext.Provider>
   )
 }
 
