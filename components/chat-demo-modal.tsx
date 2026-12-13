@@ -340,7 +340,7 @@ export function ChatDemoModal({ isOpen, onClose }: ChatDemoModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-2 backdrop-blur-sm sm:p-5">
       <div className="relative w-full max-w-6xl">
         <button type="button" onClick={onClose} aria-label="Close chat" className="absolute right-2 top-2 z-[60] flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0D1120] text-[#A5A5A5] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CF2C8]"><X className="h-5 w-5" /></button>
-        <WellnessAuthGate>
+        <WellnessAuthGate allowGuest>
           <SignedInChat onClose={onClose} />
         </WellnessAuthGate>
       </div>
