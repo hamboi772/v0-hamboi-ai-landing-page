@@ -18,7 +18,7 @@ const features = [
   {
     icon: Shield,
     title: "No Drama Zone",
-    description: "Talk without the judgment. Your words, your rules, completely private.",
+    description: "Talk without judgment. Share only what you’re comfortable sending.",
   },
   {
     icon: LineChart,

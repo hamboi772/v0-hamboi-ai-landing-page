@@ -24,12 +24,12 @@ const faqs = [
   {
     question: "How is my data protected?",
     answer:
-      "All conversations are end-to-end encrypted. We're COPPA and GDPR compliant. Your data is never sold to third parties. You can delete all your data at any time. We conduct regular security audits to ensure your information stays safe.",
+      "Hamboi may send your message and recent chat history to an AI provider to generate a reply. Signed-in chats are saved to your account and can be removed from your saved chats. Guest chats are not added to your account history.",
   },
   {
     question: "Can parents see my conversations?",
     answer:
-      "Your conversations with Hamboi are private by default. Parents can access an optional dashboard that shows general usage patterns and mood trends, but they cannot read your actual conversations without your explicit permission.",
+      "There is no separate parent view in Hamboi chat. Keep your sign-in details to yourself: someone with access to your account can open its saved chats.",
   },
 ]
 

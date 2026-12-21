@@ -4,7 +4,7 @@ import { Shield, Lock, Eye, Trash2, Bell, Users } from "lucide-react"
 
 export const metadata = {
   title: "Privacy Policy | Hamboi AI",
-  description: "Learn how Hamboi AI protects your privacy and keeps your conversations secure.",
+  description: "Learn how Hamboi AI processes messages and saves signed-in chats.",
 }
 
 export default function PrivacyPage() {
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
                   account
                 </li>
                 <li>
-                  <strong>Conversation Data:</strong> Your chats with Hamboi AI to provide personalized support
+                  <strong>Conversation Data:</strong> Hamboi processes messages when you chat. Signed-in chats are saved in your account history. Guest chats are not added to account history.
                 </li>
                 <li>
                   <strong>Usage Data:</strong> How you interact with the app to improve our service
@@ -64,7 +64,11 @@ export default function PrivacyPage() {
                 <li>To detect crisis situations and provide emergency resources</li>
                 <li>To send important updates about the service (optional)</li>
               </ul>
-              <p className="mt-4 font-medium text-hamboi-purple">We NEVER sell your data to third parties. Ever.</p>
+              <p className="mt-4">
+                To generate a reply, Hamboi may send your message and recent chat history to an AI provider.
+                Depending on the site’s configuration and which service is available, that may be Groq, Cerebras,
+                SambaNova, or OpenRouter.
+              </p>
             </section>
 
             <section className="mb-10">
@@ -72,20 +76,10 @@ export default function PrivacyPage() {
                 <Shield className="h-6 w-6 text-hamboi-purple" />
                 <h2 className="text-2xl font-bold m-0">How We Protect Your Data</h2>
               </div>
-              <ul className="space-y-2">
-                <li>
-                  <strong>End-to-End Encryption:</strong> All conversations are encrypted in transit and at rest
-                </li>
-                <li>
-                  <strong>Secure Servers:</strong> Data stored on industry-leading secure cloud infrastructure
-                </li>
-                <li>
-                  <strong>Regular Audits:</strong> We conduct security audits to ensure data protection
-                </li>
-                <li>
-                  <strong>Limited Access:</strong> Only authorized personnel can access systems, never individual chats
-                </li>
-              </ul>
+              <p>
+                Chats are not end-to-end encrypted. Hamboi uses Supabase to store signed-in chat history and requires a
+                signed-in account to open its saved chats. You can remove a conversation from that history in the chat interface.
+              </p>
             </section>
 
             <section className="mb-10">
@@ -101,7 +95,6 @@ export default function PrivacyPage() {
                 <li>Users under 13 require parental consent</li>
                 <li>Parents can request access to or deletion of their child's data</li>
                 <li>We never target advertising to minors</li>
-                <li>Optional parent dashboard for transparency (teen controls what's shared)</li>
               </ul>
             </section>
 
@@ -139,9 +132,8 @@ export default function PrivacyPage() {
                 <h2 className="text-2xl font-bold m-0">Crisis Situations</h2>
               </div>
               <p>
-                If our AI detects that you may be in immediate danger, we may share limited information with crisis
-                services to ensure your safety. This is the only situation where we would share your data without
-                explicit consent.
+                For some messages that suggest immediate danger, the chat may show support resources. Hamboi chat
+                does not contact crisis services on your behalf.
               </p>
             </section>
 

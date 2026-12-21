@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { Loader2, Menu, MessageSquare, Pencil, Plus, Send, Settings, Trash2, X } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { WellnessAuthGate, useGuestChat } from "@/components/wellness-auth-gate"
@@ -15,6 +15,7 @@ type Conversation = { id: string; title: string; created_at: string; updated_at:
 
 function SignedInChat({ onClose }: { onClose: () => void }) {
   const isGuest = useGuestChat()
+  const chatPrivacyNoticeId = useId()
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [messages, setMessages] = useState<ChatMessage[]>([])
@@ -236,7 +237,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#0CF2C8]/15 bg-[#0CF2C8]/[0.08] text-[#0CF2C8]"><MessageSquare className="h-5 w-5" /></div>
           <div className="min-w-0">
             <p className="truncate font-serif text-xl font-semibold sm:text-2xl">{assistantName}</p>
-            <p className="truncate text-xs text-[#8B8B8B]">{isGuest ? "Guest chat · Not saved" : activeConversation?.title || "A private space to talk"}</p>
+            <p className="truncate text-xs text-[#8B8B8B]">{isGuest ? "Guest chat · No saved history" : activeConversation?.title || "Chat with Hamboi"}</p>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -263,7 +264,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
               </div>
             ))}
           </div>
-          <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] leading-5 text-[#777B86]">Only you can see your conversations.</p>
+          <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] leading-5 text-[#777B86]">These chats are saved to your account.</p>
         </aside>
 
         <section className="relative flex min-h-0 flex-col bg-[radial-gradient(ellipse_at_top,rgba(12,242,200,0.035),transparent_44%),#06080F]">
@@ -273,7 +274,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
                 <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-[22px] border border-[#0CF2C8]/20 bg-[#0CF2C8]/[0.06] text-[#0CF2C8]"><MessageSquare className="h-7 w-7" /></span>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0CF2C8]">A space to be heard</p>
                 <h2 className="font-serif text-3xl font-semibold sm:text-4xl">{firstName ? `Hi, ${firstName}.` : "Hi there."}</h2>
-                <p className="mt-3 max-w-md text-sm leading-7 text-[#A5A5A5]">What’s on your mind today? You can take your time. Your saved conversations stay private to your account.</p>
+                <p className="mt-3 max-w-md text-sm leading-7 text-[#A5A5A5]">What’s on your mind today? Take your time and share only what you’re comfortable sharing.</p>
                 {conversations.length === 0 && !loadingList && <button type="button" onClick={startNewConversation} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#0CF2C8]/25 px-4 text-sm font-semibold text-[#0CF2C8] hover:bg-[#0CF2C8]/[0.06]"><Plus className="h-4 w-4" />Start a conversation</button>}
               </div>
             ) : loadingChat ? (
@@ -297,8 +298,15 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
           {error && <div role="alert" className="mx-4 mb-3 rounded-xl border border-[#C084FC]/20 bg-[#7C3AED]/[0.09] px-4 py-3 text-sm text-[#E9D5FF] sm:mx-8">{error}</div>}
           <div className="border-t border-white/[0.06] bg-[#0D1120]/90 px-4 pb-4 pt-3 sm:px-8">
             <p className="mx-auto mb-2 max-w-3xl text-xs leading-5 text-[#8B8B8B]">A supportive AI companion, not a therapist or a replacement for a trusted person.</p>
+            <p id={chatPrivacyNoticeId} className="mx-auto mb-2 max-w-3xl text-xs leading-5 text-[#A5A5A5]">
+              Hamboi may send your message and recent chat history to an AI provider to generate a reply.{" "}
+              {isGuest
+                ? "Hamboi doesn’t add guest chats to account history."
+                : "Hamboi saves signed-in conversations to your account."}{" "}
+              Avoid sharing details that identify you or others.
+            </p>
             <form onSubmit={(event) => { event.preventDefault(); void sendMessage() }} className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-white/[0.1] bg-[#0F1219] p-2 focus-within:border-[#0CF2C8]/50 focus-within:ring-2 focus-within:ring-[#0CF2C8]/10">
-              <textarea ref={inputRef} value={textInput} onChange={(event) => setTextInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void sendMessage() } }} rows={1} placeholder={`Message ${assistantName}…`} aria-label="Write a message" disabled={isProcessing} className="max-h-32 min-h-11 flex-1 resize-y bg-transparent px-3 py-3 text-sm leading-6 text-[#F5F5F5] placeholder:text-[#777B86] focus:outline-none disabled:opacity-60" />
+              <textarea ref={inputRef} value={textInput} onChange={(event) => setTextInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void sendMessage() } }} rows={1} placeholder={`Message ${assistantName}…`} aria-label="Write a message" aria-describedby={chatPrivacyNoticeId} disabled={isProcessing} className="max-h-32 min-h-11 flex-1 resize-y bg-transparent px-3 py-3 text-sm leading-6 text-[#F5F5F5] placeholder:text-[#777B86] focus:outline-none disabled:opacity-60" />
               <button type="submit" disabled={!textInput.trim() || isProcessing} aria-label="Send message" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0CF2C8] text-[#06080F] transition hover:bg-[#72F7DE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40">{isProcessing ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}</button>
             </form>
             <p className="mt-2 text-center text-[11px] text-[#777B86]">Enter to send · Shift + Enter for a new line</p>
@@ -315,7 +323,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
             {conversations.map((item) => <div key={item.id} className="flex items-center gap-1 rounded-xl border border-white/[0.05] px-2 py-1"><button onClick={() => void openConversation(item.id)} className="min-w-0 flex-1 py-2 text-left"><span className="block truncate text-sm">{item.title}</span><span className="text-[11px] text-[#777B86]">{new Date(item.updated_at).toLocaleDateString()}</span></button><button onClick={() => { setRenameTarget(item); setRenameDraft(item.title) }} aria-label={`Rename ${item.title}`} className="p-2 text-[#8B8B8B]"><Pencil className="h-4 w-4" /></button><button onClick={() => setDeleteId(item.id)} aria-label={`Delete ${item.title}`} className="p-2 text-[#8B8B8B]"><Trash2 className="h-4 w-4" /></button></div>)}
             {!loadingList && conversations.length === 0 && <p className="py-4 text-sm text-[#8B8B8B]">No saved chats yet. Start a new one whenever you’re ready.</p>}
           </div>
-          <p className="mt-4 text-xs text-[#777B86]">Only you can see your conversations.</p>
+          <p className="mt-4 text-xs text-[#777B86]">These chats are saved to your account.</p>
         </aside>
       </div>}
 
