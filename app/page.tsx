@@ -24,6 +24,10 @@ import { DailyCheckIn } from "@/components/daily-check-in"
 import { ReferralTracker } from "@/components/referral-tracker"
 import { ScrollRevealProvider } from "@/components/scroll-reveal-provider"
 
+export const metadata = {
+  verification: { google: "dVisXXGE04nZvAAd6cPr__R5XsYMb1wzTlpidZyMVx0" },
+}
+
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-background">
