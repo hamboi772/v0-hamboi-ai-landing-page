@@ -5,12 +5,12 @@ const nextConfig = {
     return ["www.hamboimindcare.site", "hamboimindcare.site"].flatMap((host) => {
       const has = [{ type: "host", value: host }]
       return [
-        { source: "/", has, destination: "https://www.hamboimindcare.com/", permanent: true },
+        { source: "/", has, destination: "https://www.hamboimindcare.com/", statusCode: 301 },
         {
           source: "/:path((?!api/|_next/|service-worker[.]js$).+)",
           has,
           destination: "https://www.hamboimindcare.com/:path",
-          permanent: true,
+          statusCode: 301,
         },
       ]
     })
