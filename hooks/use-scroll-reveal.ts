@@ -11,6 +11,12 @@ export function useScrollReveal() {
   useEffect(() => {
     if (typeof window === "undefined") return
 
+    const elements = document.querySelectorAll(".reveal:not(.visible)")
+    if (typeof IntersectionObserver !== "function") {
+      elements.forEach((el) => el.classList.add("visible"))
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -24,8 +30,6 @@ export function useScrollReveal() {
       { threshold: 0.12 }
     )
 
-    // Observe all .reveal elements that don't yet have .visible
-    const elements = document.querySelectorAll(".reveal:not(.visible)")
     elements.forEach((el) => observer.observe(el))
 
     return () => observer.disconnect()

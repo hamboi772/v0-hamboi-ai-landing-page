@@ -20,12 +20,17 @@ export function ReferralTracker() {
     const refCode = urlParams.get("ref")
     if (!refCode) return
 
-    // ✅ FIX: Use shared helper — guaranteed same ID as the dashboard
-    const userId = getOrCreateUserId()
-
-    const trackedReferrals: string[] = JSON.parse(
-      localStorage.getItem("hamboi_tracked_referrals") || "[]"
-    )
+    // Tracking is optional. Don't send conversions without a stable local ID.
+    let userId: string
+    let trackedReferrals: string[]
+    try {
+      userId = getOrCreateUserId()
+      const saved: unknown = JSON.parse(localStorage.getItem("hamboi_tracked_referrals") || "[]")
+      if (!Array.isArray(saved) || !saved.every((code) => typeof code === "string")) return
+      trackedReferrals = saved
+    } catch {
+      return
+    }
 
     if (trackedReferrals.includes(refCode)) {
       // Already tracked — just clean URL

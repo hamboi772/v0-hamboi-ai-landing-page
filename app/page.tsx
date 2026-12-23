@@ -1,3 +1,4 @@
+import { HomeWidget } from "@/components/home-widget"
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { MissionStatement } from "@/components/mission-statement"
@@ -31,7 +32,7 @@ export default function HomePage() {
       <Header />
       <HeroSection />
       <MissionStatement />
-      <DailyWellnessTipWrapper />
+      <HomeWidget><DailyWellnessTipWrapper /></HomeWidget>
       <FeaturesSection />
       <AboutUsSection />
       <HowItWorksSection />
@@ -45,11 +46,11 @@ export default function HomePage() {
       <DownloadSection />
       <DonationSection />
       <Footer />
-      <InstallPrompt />
-      <WelcomeBackModal />
-      <ShareAppModal />
-      <DailyCheckIn />
-      <ReferralTracker />
+      <HomeWidget><InstallPrompt /></HomeWidget>
+      <HomeWidget><WelcomeBackModal /></HomeWidget>
+      <HomeWidget><ShareAppModal /></HomeWidget>
+      <HomeWidget><DailyCheckIn /></HomeWidget>
+      <HomeWidget><ReferralTracker /></HomeWidget>
     </main>
   )
 }
