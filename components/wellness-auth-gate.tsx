@@ -1,6 +1,8 @@
 "use client"
 
-import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useId, useState, type FormEvent, type ReactNode } from "react"
+import type { AuthChangeEvent, Session } from "@supabase/supabase-js"
+import { Leaf, MessageCircle } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 
 type AuthUser = { id: string; email?: string }
@@ -9,6 +11,7 @@ const GuestChatContext = createContext(false)
 export const useGuestChat = () => useContext(GuestChatContext)
 
 export function WellnessAuthGate({ children, allowGuest = false }: { children: ReactNode; allowGuest?: boolean }) {
+  const headingId = useId()
   const [user, setUser] = useState<AuthUser | null>(null)
   const [guest, setGuest] = useState(false)
   const [checking, setChecking] = useState(true)
@@ -27,7 +30,7 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
 
     let active = true
     let authStateChanged = false
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
       authStateChanged = true
       setUser(session?.user ?? null)
     })
@@ -37,7 +40,7 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
         const { data, error: authError } = await supabase.auth.getUser()
         if (!active) return
         if (!authStateChanged) setUser(data.user)
-        if (authError) setError("Could not verify your sign-in. Please refresh and try again.")
+        if (authError && authError.name !== "AuthSessionMissingError") setError("Could not verify your sign-in. Please refresh and try again.")
       } catch {
         if (active) setError("Could not verify your sign-in. Please refresh and try again.")
       } finally {
@@ -96,24 +99,50 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
     setUser(null)
   }
 
-  if (checking) return <p style={styles.notice}>Checking your sign-in…</p>
+  if (checking) return (
+    <p role="status" className="mx-auto max-w-md rounded-[1rem] border border-[#A78BFA]/20 bg-[#1A1630] px-5 py-4 text-sm text-[#D9D1E9]">
+      Checking your sign-in…
+    </p>
+  )
 
   if (!user && !guest) {
     return (
-      <section style={styles.card}>
-        <h2 style={styles.title}>{isCreatingAccount ? "Create your account" : "Sign in to your private space"}</h2>
-        <p style={styles.description}>Your mood check-ins and journal entries are private to your account.</p>
-        <form onSubmit={handleSubmit} style={styles.form}>
-          <label style={styles.label}>Email<input name="email" type="email" autoComplete="email" required style={styles.input} /></label>
-          <label style={styles.label}>Password<input name="password" type="password" autoComplete={isCreatingAccount ? "new-password" : "current-password"} minLength={6} required style={styles.input} /></label>
-          {error && <p role="alert" style={styles.error}>{error}</p>}
-          {message && <p role="status" style={styles.message}>{message}</p>}
-          <button type="submit" disabled={busy} style={styles.button}>{busy ? "Please wait…" : isCreatingAccount ? "Create account" : "Sign in"}</button>
-        </form>
-        <button type="button" onClick={() => { setIsCreatingAccount(!isCreatingAccount); setError(""); setMessage("") }} style={styles.link}>
-          {isCreatingAccount ? "Already have an account? Sign in" : "New here? Create an account"}
-        </button>
-        {allowGuest && <button type="button" onClick={() => setGuest(true)} style={{ ...styles.link, display: "block", width: "100%", minHeight: 44, marginTop: 14, border: "1px solid rgba(12,242,200,0.3)", borderRadius: 12 }}>{"Continue as guest"}</button>}
+      <section
+        aria-labelledby={headingId}
+        className="mx-auto w-full max-w-md overflow-hidden rounded-[1.75rem] border border-[#A78BFA]/25 bg-[#17132A] shadow-2xl shadow-black/35"
+      >
+        <div className="h-1 bg-gradient-to-r from-[#A78BFA] via-[#A78BFA]/50 to-[#5EEAD4]" aria-hidden="true" />
+        <div className="px-5 py-6 sm:px-8 sm:py-8">
+          <div className="mb-5 flex items-center gap-3 text-sm font-semibold text-[#DDD0FA]">
+            <span className="grid size-10 place-items-center rounded-[1rem] bg-[#A78BFA]/15 text-[#C9B3F7]">
+              {allowGuest ? <MessageCircle className="size-5" aria-hidden="true" /> : <Leaf className="size-5" aria-hidden="true" />}
+            </span>
+            {allowGuest ? "Hamboi Chat" : "Hamboi Wellness"}
+          </div>
+          <h2 id={headingId} className="font-serif text-[2rem] leading-[1.06] text-[#FBF8FF]">
+            {isCreatingAccount ? "Create your account" : "Sign in to your space"}
+          </h2>
+          <p className="mb-6 mt-3 text-sm leading-relaxed text-[#D1C8E1]">
+            {allowGuest ? "Sign in to keep chat history in your account, or continue as a guest." : "Sign in to see your mood check-ins and journal entries."}
+          </p>
+          <form onSubmit={handleSubmit} className="grid gap-4">
+            <label className={labelStyle}>Email<input name="email" type="email" autoComplete="email" required className={inputStyle} /></label>
+            <label className={labelStyle}>Password<input name="password" type="password" autoComplete={isCreatingAccount ? "new-password" : "current-password"} minLength={6} required className={inputStyle} /></label>
+            {error && <p role="alert" className="rounded-[0.875rem] border border-red-300/20 bg-red-400/10 px-3 py-2 text-sm text-red-200">{error}</p>}
+            {message && <p role="status" className="rounded-[0.875rem] border border-[#5EEAD4]/25 bg-[#5EEAD4]/10 px-3 py-2 text-sm text-[#A7F3E7]">{message}</p>}
+            <button type="submit" disabled={busy} className="min-h-11 rounded-[0.875rem] bg-[#5EEAD4] px-4 py-2.5 font-semibold text-[#102822] transition hover:bg-[#99F6E4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4] disabled:cursor-not-allowed disabled:opacity-65">
+              {busy ? "Please wait…" : isCreatingAccount ? "Create account" : "Sign in"}
+            </button>
+          </form>
+          <button type="button" onClick={() => { setIsCreatingAccount(!isCreatingAccount); setError(""); setMessage("") }} className={linkStyle}>
+            {isCreatingAccount ? "Already have an account? Sign in" : "New here? Create an account"}
+          </button>
+          {allowGuest && (
+            <button type="button" onClick={() => setGuest(true)} className={linkStyle + " mt-1 w-full border border-[#A78BFA]/30 px-3"}>
+              Continue as guest
+            </button>
+          )}
+        </div>
       </section>
     )
   }
@@ -123,9 +152,9 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
   return (
     <GuestChatContext.Provider value={false}>
     <>
-      <div style={styles.signedIn}>
-        <span>Signed in{user.email ? ` as ${user.email}` : ""}. Your entries are private.</span>
-        <button type="button" onClick={handleSignOut} style={styles.signOut}>Sign out</button>
+      <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-[1rem] border border-[#A78BFA]/20 bg-[#19142D]/95 px-3 py-2 text-sm text-[#D1C8E1] sm:px-4">
+        <span className="min-w-0 break-words">Signed in{user?.email ? ` as ${user.email}` : ""}.</span>
+        <button type="button" onClick={handleSignOut} className="min-h-10 shrink-0 rounded-[0.875rem] border border-[#A78BFA]/30 px-3 font-medium text-[#E4D6FD] hover:bg-[#A78BFA]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]">Sign out</button>
       </div>
       {children}
     </>
@@ -133,18 +162,6 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
   )
 }
 
-const styles: Record<string, React.CSSProperties> = {
-  card: { maxWidth: 460, margin: "0 auto", padding: 24, background: "#0D1120", border: "1px solid rgba(255,255,255,0.12)", color: "#F5F5F5" },
-  title: { fontSize: 26, margin: "0 0 8px", fontFamily: "'Cormorant Garamond', serif" },
-  description: { color: "#A5A5A5", fontSize: 14, lineHeight: 1.6, marginBottom: 20 },
-  form: { display: "grid", gap: 14 },
-  label: { display: "grid", gap: 7, color: "#D0D0D0", fontSize: 13 },
-  input: { width: "100%", boxSizing: "border-box", background: "#06080F", color: "#F5F5F5", border: "1px solid rgba(255,255,255,0.18)", padding: "12px 14px", fontSize: 15 },
-  button: { background: "#0CF2C8", color: "#06080F", border: 0, padding: "13px 16px", fontWeight: 700, cursor: "pointer" },
-  link: { marginTop: 16, border: 0, background: "transparent", color: "#0CF2C8", cursor: "pointer", padding: 0 },
-  error: { color: "#FCA5A5", fontSize: 13, margin: 0 },
-  message: { color: "#86EFAC", fontSize: 13, margin: 0 },
-  notice: { color: "#A5A5A5", padding: 16 },
-  signedIn: { display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", marginBottom: 24, color: "#A5A5A5", fontSize: 13 },
-  signOut: { background: "transparent", color: "#0CF2C8", border: "1px solid rgba(12,242,200,0.3)", padding: "8px 12px", cursor: "pointer" },
-}
+const labelStyle = "grid gap-2 text-sm font-medium text-[#E9E1F2]"
+const inputStyle = "min-h-11 w-full rounded-[0.875rem] border border-[#A78BFA]/30 bg-[#100D20] px-3 py-2 text-base text-[#FBF8FF] outline-none focus:border-[#5EEAD4] focus:ring-2 focus:ring-[#5EEAD4]/30"
+const linkStyle = "mt-2 min-h-11 rounded-[0.875rem] text-sm font-semibold text-[#DCC9FD] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]"
