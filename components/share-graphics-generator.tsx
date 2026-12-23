@@ -23,7 +23,7 @@ export function ShareGraphicsGenerator() {
                 <li>💡 Daily wellness tips</li>
               </ul>
             </div>
-            <p className="text-xl font-bold">hamboi-mindcare.vercel.app</p>
+            <p className="text-xl font-bold">www.hamboimindcare.com</p>
             <p className="text-sm opacity-80">Install the app from your browser</p>
           </div>
         </div>

@@ -117,7 +117,7 @@ async function callAI(messages: any[], assistantName: string): Promise<{ respons
           Authorization: `Bearer ${provider.key}`,
           ...(provider.name === "OpenRouter"
             ? {
-                "HTTP-Referer": "https://hamboimindcare.site",
+                "HTTP-Referer": "https://www.hamboimindcare.com",
                 "X-Title": "Hamboi Mindcare",
               }
             : {}),

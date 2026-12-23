@@ -4,7 +4,7 @@ export default function CookiePolicy() {
       <h1 className="text-3xl font-bold mb-2">Cookie Policy</h1>
       <p className="text-sm text-gray-400 mb-8">Last Updated: March 2026</p>
 
-      <p className="mb-6">This Cookie Policy explains how Hamboi Mindcare uses cookies and similar technologies when you visit hamboimindcare.site.</p>
+      <p className="mb-6">This Cookie Policy explains how Hamboi Mindcare uses cookies and similar technologies when you visit www.hamboimindcare.com.</p>
 
       <h2 className="text-xl font-semibold mb-2">3.1 What Are Cookies?</h2>
       <p className="mb-6 text-gray-300">Cookies are small text files stored on your device when you visit a website. They help websites remember your preferences and improve your experience.</p>

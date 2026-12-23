@@ -1,7 +1,11 @@
 const CACHE_NAME = "hamboi-mindcare-v2"
 
+// A previously installed worker on the old domain may still serve cached HTML.
+const oldDomain = ["www.hamboimindcare.site", "hamboimindcare.site"].includes(self.location.hostname)
+
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
+    if (oldDomain) return self.skipWaiting()
     // A missing icon or disabled storage must not keep the old worker active.
     try {
       const cache = await caches.open(CACHE_NAME)
@@ -18,11 +22,17 @@ self.addEventListener("activate", (event) => {
     try {
       await caches.delete("hamboi-mindcare-v1")
     } catch {}
+    if (oldDomain) {
+      await caches.delete(CACHE_NAME).catch(() => {})
+      await self.registration.unregister()
+      return
+    }
     await self.clients.claim()
   })())
 })
 
 self.addEventListener("fetch", (event) => {
+  if (oldDomain) return
   const request = event.request
   const url = new URL(request.url)
   if (request.method !== "GET" || url.origin !== self.location.origin) return

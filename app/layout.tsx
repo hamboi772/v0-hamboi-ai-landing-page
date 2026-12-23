@@ -3,10 +3,14 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { ResizeObserverFix } from "@/components/resize-observer-fix"
+import { SITE_URL } from "@/lib/site-url"
 import "./fonts.css"
 import "./globals.css"
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // Resolve each page against its own pathname, including individual articles.
+  alternates: { canonical: "./" },
   title: "Hamboi Mindcare - Your Mental Health Companion for Teens",
   description:
     "Talk to Hamboi Mindcare anytime you need support. 24/7 mental health companion designed specifically for teenagers. Private, safe, and always here for you.",
@@ -17,7 +21,8 @@ export const metadata: Metadata = {
     title: "Hamboi Mindcare - Your Mental Health Matters",
     description: "Talk to Hamboi Mindcare anytime you need support. Private, safe, and always here for you.",
     type: "website",
-    url: "https://hamboimindcare.site",
+    url: "./",
+    siteName: "Hamboi Mindcare",
   },
   twitter: {
     card: "summary_large_image",
@@ -46,14 +51,14 @@ const personSchema = {
   "alternateName": "Hamboi",
   "jobTitle": "Founder",
   "description": "Nigerian teenage founder of Hamboi MindCare, a free AI-powered mental health platform for African teenagers.",
-  "url": "https://hamboimindcare.site",
+  "url": SITE_URL,
   "sameAs": [
     "https://www.linkedin.com/in/abiodun-hamboi-hameed"
   ],
   "worksFor": {
     "@type": "Organization",
     "name": "Hamboi MindCare",
-    "url": "https://hamboimindcare.site"
+    "url": SITE_URL
   }
 }
 
@@ -79,7 +84,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Hamboi Mindcare",
+            url: SITE_URL,
+          }]) }}
         />
       </head>
       <body className="font-sans antialiased">

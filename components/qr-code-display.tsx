@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useRef } from "react"
 import QRCode from "qrcode"
+import { SITE_URL } from "@/lib/site-url"
 
 export function QRCodeDisplay() {
-  const appUrl = "https://v0-hamboi-ai-landing-page-7e7t-ge0ebg3mq.vercel.app"
+  const appUrl = SITE_URL
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [copied, setCopied] = useState(false)
   const [qrGenerated, setQrGenerated] = useState(false)
