@@ -1,19 +1,10 @@
 
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Cormorant_Garamond, DM_Sans } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ResizeObserverFix } from "@/components/resize-observer-fix"
+import "./fonts.css"
 import "./globals.css"
-
-const _cormorantGaramond = Cormorant_Garamond({ 
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"]
-})
-const _dmSans = DM_Sans({ 
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"]
-})
 
 export const metadata: Metadata = {
   title: "Hamboi Mindcare - Your Mental Health Companion for Teens",
@@ -74,6 +65,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-background">
       <head>
+        <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
