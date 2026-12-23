@@ -9,24 +9,29 @@ export function WelcomeBackModal() {
   const [username, setUsername] = useState("")
 
   useEffect(() => {
-    // Check if user is returning
-    const lastVisit = localStorage.getItem("hamboi_last_visit")
-    const userName = localStorage.getItem("hamboi_username")
-    const visitCount = Number.parseInt(localStorage.getItem("hamboi_visit_count") || "0")
+    try {
+      // Check if user is returning
+      const lastVisit = localStorage.getItem("hamboi_last_visit")
+      const userName = localStorage.getItem("hamboi_username")
+      const visitCount = Number.parseInt(localStorage.getItem("hamboi_visit_count") || "0")
 
-    if (lastVisit && userName) {
-      const daysSinceLastVisit = Math.floor((Date.now() - Number.parseInt(lastVisit)) / (1000 * 60 * 60 * 24))
+      if (lastVisit && userName) {
+        const daysSinceLastVisit = Math.floor((Date.now() - Number.parseInt(lastVisit)) / (1000 * 60 * 60 * 24))
 
-      // Show welcome back if they haven't visited in at least 1 day
-      if (daysSinceLastVisit >= 1) {
-        setUsername(userName)
-        setIsOpen(true)
+        // Show welcome back if they haven't visited in at least 1 day
+        if (daysSinceLastVisit >= 1) {
+          setUsername(userName)
+          setIsOpen(true)
+        }
       }
-    }
 
-    // Update visit tracking
-    localStorage.setItem("hamboi_last_visit", Date.now().toString())
-    localStorage.setItem("hamboi_visit_count", (visitCount + 1).toString())
+      // Update visit tracking
+      localStorage.setItem("hamboi_last_visit", Date.now().toString())
+      localStorage.setItem("hamboi_visit_count", (visitCount + 1).toString())
+    } catch {
+      // Visit history is optional. Some browsers deny access to site storage.
+      return
+    }
   }, [])
 
   if (!isOpen) return null
@@ -62,3 +67,4 @@ export function WelcomeBackModal() {
     </div>
   )
 }
+
