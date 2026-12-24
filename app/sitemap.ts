@@ -1,3 +1,4 @@
+import { bookContents } from "@/lib/book-content"
 import type { MetadataRoute } from "next"
 import { getAllArticles } from "@/lib/data/articles"
 import { getAllMarkdownArticles } from "@/lib/markdown-utils"
@@ -16,5 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getAllMarkdownArticles(),
   ]
   const articlePaths = articles.map(({ slug }) => "/articles/" + encodeURIComponent(slug))
-  return Array.from(new Set([...paths, ...articlePaths]), (path) => ({ url: SITE_URL + path }))
+  const readers = Object.keys(bookContents).map((id) => "/read/" + encodeURIComponent(id))
+  return Array.from(new Set([...paths, ...articlePaths, ...readers]), (path) => ({ url: SITE_URL + path }))
 }

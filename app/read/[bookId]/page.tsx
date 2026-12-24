@@ -22,16 +22,21 @@ export default function BookReaderPage() {
   const book = bookContents[bookId]
 
   useEffect(() => {
-    // Get or create user ID
-    let storedUserId = localStorage.getItem("userId")
-    if (!storedUserId) {
-      storedUserId = `user_${Date.now()}_${Math.random().toString(36).substring(7)}`
-      localStorage.setItem("userId", storedUserId)
-    }
-    setUserId(storedUserId)
+    try {
+      // Get or create user ID
+      let storedUserId = localStorage.getItem("userId")
+      if (!storedUserId) {
+        storedUserId = `user_${Date.now()}_${Math.random().toString(36).substring(7)}`
+        localStorage.setItem("userId", storedUserId)
+      }
+      setUserId(storedUserId)
 
-    // Load reading progress
-    loadProgress(storedUserId)
+      // Load reading progress
+      loadProgress(storedUserId)
+    } catch {
+      // Reading remains available when browser storage is disabled.
+      setIsLoading(false)
+    }
   }, [bookId])
 
   const loadProgress = async (uid: string) => {
@@ -99,7 +104,14 @@ export default function BookReaderPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <div className="p-6">
+          <h1 className="text-2xl font-bold">{book.title}</h1>
+          <p>{book.author}</p>
+          <ol className="list-decimal pl-6 my-4">
+            {book.chapters.map((chapter) => <li key={chapter.number}>{chapter.title}</li>)}
+          </ol>
+          <Loader2 aria-label="Loading reading progress" className="w-8 h-8 animate-spin text-purple-600" />
+        </div>
       </div>
     )
   }
