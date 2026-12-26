@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Heart, CreditCard, Building2, ArrowRight, Loader2 } from "lucide-react"
+import { Heart, CreditCard, Mail, ArrowRight, Loader2 } from "lucide-react"
 import { usePaystackPayment } from "react-paystack"
 
 export default function DonatePage() {
@@ -167,40 +167,18 @@ export default function DonatePage() {
             </CardContent>
           </Card>
 
-          {/* Bank Transfer */}
-          <Card className="border-2 border-hamboi-green/40 shadow-lg hover:shadow-xl transition-shadow bg-hamboi-dark-card">
+          <Card className="border-2 border-hamboi-green/40 bg-[#1E1B2E] self-start">
             <CardHeader>
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-hamboi-green to-hamboi-cyan flex items-center justify-center mb-4">
-                <Building2 className="h-6 w-6 text-white" />
-              </div>
-              <CardTitle className="text-2xl text-white">Bank Transfer</CardTitle>
-              <CardDescription className="text-hamboi-text-muted">Transfer directly to our bank account</CardDescription>
+              <Mail className="h-6 w-6 text-hamboi-green" />
+              <CardTitle className="text-2xl text-white">Donation questions</CardTitle>
+              <CardDescription className="text-hamboi-text-muted">
+                For help with a donation or a receipt, email us.
+              </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="p-4 bg-[#2a2640] rounded-xl border border-hamboi-purple/40">
-                <p className="text-sm text-hamboi-text-muted font-semibold mb-1">Bank</p>
-                <p className="font-bold text-lg text-white">OPay</p>
-              </div>
-
-              <div className="p-4 bg-[#2a2640] rounded-xl border border-hamboi-purple/40">
-                <p className="text-sm text-hamboi-text-muted font-semibold mb-1">Account Name</p>
-                <p className="font-bold text-lg text-white">Sekinat Arinola Abiodun</p>
-              </div>
-
-              <div className="p-4 bg-[#2a2640] rounded-xl border border-hamboi-purple/40">
-                <p className="text-sm text-hamboi-text-muted font-semibold mb-1">Account Number</p>
-                <p className="font-bold text-2xl text-white font-mono">8169533452</p>
-              </div>
-
-              <div className="p-4 bg-hamboi-purple/20 rounded-xl border border-hamboi-purple/40">
-                <p className="text-sm text-white">
-                  After transfer, please send us an email at{" "}
-                  <a href="mailto:hamboimindcare.support@gmail.com" className="text-hamboi-green font-bold">
-                    hamboimindcare.support@gmail.com
-                  </a>{" "}
-                  with your name and amount for acknowledgment.
-                </p>
-              </div>
+            <CardContent>
+              <a href="mailto:hamboimindcare.support@gmail.com" className="break-words text-hamboi-green font-bold underline">
+                hamboimindcare.support@gmail.com
+              </a>
             </CardContent>
           </Card>
         </div>

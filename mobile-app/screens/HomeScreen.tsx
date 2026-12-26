@@ -65,9 +65,8 @@ export default function HomeScreen({ navigation }: any) {
         <View style={styles.donationCard}>
           <Text style={styles.donationText}>Help us keep mental health support free for all Nigerian teens</Text>
           <View style={styles.bankDetails}>
-            <Text style={styles.bankLabel}>OPay Bank Transfer:</Text>
-            <Text style={styles.bankInfo}>Sekinat Arinola Abiodun</Text>
-            <Text style={styles.bankInfo}>8169533452</Text>
+            <Text style={styles.bankLabel}>Donation questions</Text>
+            <Text selectable style={styles.bankInfo}>hamboimindcare.support@gmail.com</Text>
           </View>
         </View>
       </View>
