@@ -4,12 +4,27 @@ import { createClient } from "@/lib/supabase/server"
 
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>()
 
+export const maxDuration = 60
+
 const providers = [
   {
     name: "Groq",
     url: "https://api.groq.com/openai/v1/chat/completions",
     key: process.env.GROQ_API_KEY,
     model: "openai/gpt-oss-120b",
+  },
+  // Try independent Groq model quotas before switching providers.
+  {
+    name: "Groq",
+    url: "https://api.groq.com/openai/v1/chat/completions",
+    key: process.env.GROQ_API_KEY,
+    model: "llama-3.3-70b-versatile",
+  },
+  {
+    name: "Groq",
+    url: "https://api.groq.com/openai/v1/chat/completions",
+    key: process.env.GROQ_API_KEY,
+    model: "openai/gpt-oss-20b",
   },
   {
     name: "Cerebras",
@@ -102,8 +117,11 @@ The Hamboi MindCare goal is to make teenagers feel heard, supported, and a littl
 Most importantly, help each person feel heard, supported, and a little less alone while keeping the conversation safe. Never use the phrase "E get small issue on my end right now" unless the application has detected a real technical failure.`
 
 async function callAI(messages: any[], assistantName: string): Promise<{ response: string; provider: string }> {
+  const deadline = Date.now() + 40_000
   for (const provider of providers) {
     if (!provider.key) continue
+    const remaining = deadline - Date.now()
+    if (remaining < 500) break
 
     try {
       const personalizedSystemPrompt = systemPrompt
@@ -112,6 +130,7 @@ async function callAI(messages: any[], assistantName: string): Promise<{ respons
         .replace("I'm Hamboi,", "I'm " + assistantName + ",")
       const res = await fetch(provider.url, {
         method: "POST",
+        signal: AbortSignal.timeout(Math.min(7_000, remaining)),
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${provider.key}`,
@@ -124,20 +143,32 @@ async function callAI(messages: any[], assistantName: string): Promise<{ respons
         },
         body: JSON.stringify({
           model: provider.model,
-          max_tokens: 300,
+          // GPT-OSS uses the completion budget for both reasoning and visible text.
+          ...(provider.model.startsWith("openai/gpt-oss-")
+            ? { reasoning_effort: "low", max_completion_tokens: 1024 }
+            : { max_tokens: 400 }),
           temperature: 0.7,
           messages: [{ role: "system", content: personalizedSystemPrompt }, ...messages],
         }),
       })
 
-      if (!res.ok) continue
+      // Never log request bodies, credentials, or provider response text.
+      if (!res.ok) {
+        console.warn("Chat upstream HTTP", provider.model, res.status)
+        continue
+      }
 
       const data = await res.json()
-      const response = data?.choices?.[0]?.message?.content?.trim()
-
-      if (!response) continue
-      return { response, provider: provider.name }
-    } catch {
+      const choice = data?.choices?.[0]
+      const content = choice?.message?.content
+      if (typeof content !== "string" || !content.trim()) {
+        console.warn("Chat upstream empty", provider.model, choice?.finish_reason === "length" ? "length" : "other")
+        continue
+      }
+      return { response: content.trim(), provider: provider.name }
+    } catch (error) {
+      console.warn("Chat upstream failure", provider.model,
+        error instanceof Error && error.name === "TimeoutError" ? "timeout" : "network or format")
       continue
     }
   }
@@ -222,7 +253,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ response, title, _provider: provider })
   } catch (error: any) {
-    console.error("Chat request failed:", error?.message || error)
+    console.error("Chat request failed:", error?.message === "All providers failed" ? "All providers failed" : "request or storage")
     return NextResponse.json({ error: "Chat is temporarily unavailable. Please try again." }, { status: 503 })
   }
 }
