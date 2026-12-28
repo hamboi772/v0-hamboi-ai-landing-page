@@ -8,7 +8,7 @@ export default function AboutPage() {
     },
     {
       title: "Privacy First",
-      desc: "Your conversations are never linked to your identity. What you share stays between you and the platform — always.",
+      desc: "We explain what is saved and how AI providers process messages, so you can choose what to share.",
     },
     {
       title: "African-Built",
@@ -53,12 +53,12 @@ export default function AboutPage() {
       desc: "Real articles written for real teens about stress, anxiety, peer pressure, family struggles and more.",
     },
     {
-      title: "Private & Safe",
-      desc: "Your conversations are completely anonymous. We never store or share your personal identity.",
+      title: "Your Privacy",
+      desc: "Guest chats are not added to account history. Signed-in chats are saved, and both may be processed by an AI provider.",
     },
     {
-      title: "Always Available",
-      desc: "Available 24/7 on any device. Support whenever and wherever you need it most.",
+      title: "Here to Support You",
+      desc: "Use the tools when the service is available. Hamboi is not an emergency service.",
     },
   ]
 
@@ -74,7 +74,7 @@ export default function AboutPage() {
             About Hamboi Mindcare
           </h1>
           <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: "#8B8B8B" }}>
-            A free, private, and always-available mental health companion built specifically for African teenagers — by one of their own.
+            A youth-led mental health support platform built for African teenagers, with articles and AI tools for reflection.
           </p>
 
 
@@ -199,7 +199,7 @@ export default function AboutPage() {
         <section className="text-center py-16" style={{ borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
           <h2 className="text-4xl font-serif font-light mb-6" style={{ color: "#F5F5F5" }}>Ready to Start?</h2>
           <p className="text-lg leading-relaxed max-w-lg mx-auto mb-8" style={{ color: "#8B8B8B" }}>
-            You don't have to figure it all out alone. Hamboi Mindcare is here — free, private, and always ready to listen.
+            You don't have to figure it all out alone. Explore Hamboi for information and reflection, and reach out to a trusted person when you need help.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
@@ -233,6 +233,7 @@ export default function AboutPage() {
       {/* Footer note */}
       <div className="text-center py-8" style={{ color: "#8B8B8B" }}>
         <p className="text-sm">Hamboi Mindcare is a support tool, not a replacement for professional mental health care.</p>
+        <a href="/privacy" className="text-sm underline" style={{ color: "#0CF2C8" }}>Learn how we handle your data</a>
       </div>
     </div>
   )

@@ -298,7 +298,7 @@ function SignedInChat({ onClose }: { onClose: () => void }) {
 
           {error && <div role="alert" className="mx-4 mb-3 rounded-[0.875rem] border border-[#C4A1F6]/20 bg-[#7C3AED]/[0.09] px-4 py-3 text-sm text-[#F0DFFF] sm:mx-8">{error}</div>}
           <div className="shrink-0 border-t border-[#C4A1F6]/20 bg-[#1E1B2E] px-3 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-2.5 sm:px-8 sm:pb-4 sm:pt-3">
-            <p className="mx-auto mb-2 max-w-3xl text-xs leading-5 text-[#BAB2CC]">A supportive AI companion, not a therapist or a replacement for a trusted person.</p>
+            <p className="mx-auto mb-2 max-w-3xl text-xs leading-5 text-[#BAB2CC]">A supportive AI companion, not a therapist or an emergency service. <a href="/resources" target="_blank" rel="noopener noreferrer" className="font-semibold underline text-[#0CF2C8]">Urgent help and resources</a>.</p>
             <p id={chatPrivacyNoticeId} className="mx-auto mb-2 max-w-3xl border-l-2 border-[#C4A1F6]/55 pl-2 text-xs leading-[1.35] text-[#E6DFF0] sm:mb-3 sm:pl-3 sm:leading-5">
               Hamboi may send your message and recent chat history to an AI provider to generate a reply.{" "}
               {isGuest

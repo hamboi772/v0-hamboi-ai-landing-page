@@ -89,7 +89,7 @@ export default function TermsPage() {
               <ul className="space-y-2">
                 <li>The Service is designed for users aged 13-19</li>
                 <li>Users under 13 require verifiable parental consent</li>
-                <li>Parents/guardians may monitor their minor's usage through optional dashboard features</li>
+                <li>Hamboi does not offer a separate parent view for chats. Parents and guardians may contact us with privacy or account questions.</li>
               </ul>
             </section>
 

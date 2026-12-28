@@ -107,7 +107,7 @@ export function HeroSection() {
               <TypewriterHeadline />
 
               <p className="text-lg md:text-xl text-hamboi-text-muted max-w-xl text-pretty leading-relaxed">
-                No judgment here 💚 Just vibes, real support, and someone who actually gets it. Talk whenever, wherever — your AI friend is always down to listen.
+                No judgment here 💚 A space to reflect on your feelings, explore helpful resources and chat with an AI support tool.
               </p>
 
               <div className="flex flex-col gap-8">
@@ -187,8 +187,8 @@ export function HeroSection() {
                       </svg>
                     </div>
                     <div>
-                      <p className="font-bold text-white text-sm">Private & Safe</p>
-                      <p className="text-xs text-hamboi-text-muted">Just between us</p>
+                      <p className="font-bold text-white text-sm">Your Privacy</p>
+                      <p className="text-xs text-hamboi-text-muted">Share thoughtfully</p>
                     </div>
                   </div>
                 </div>
@@ -199,8 +199,8 @@ export function HeroSection() {
                       <MessageSquare className="w-6 h-6 text-hamboi-purple" />
                     </div>
                     <div>
-                      <p className="font-bold text-white text-sm">Always Here</p>
-                      <p className="text-xs text-hamboi-text-muted">24/7 support</p>
+                      <p className="font-bold text-white text-sm">AI Chat</p>
+                      <p className="text-xs text-hamboi-text-muted">Not emergency care</p>
                     </div>
                   </div>
                 </div>

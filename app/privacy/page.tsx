@@ -4,7 +4,7 @@ import { Shield, Lock, Eye, Trash2, Bell, Users } from "lucide-react"
 
 export const metadata = {
   title: "Privacy Policy | Hamboi AI",
-  description: "Learn how Hamboi AI processes messages and saves signed-in chats.",
+  description: "Learn how Hamboi processes chats and stores signed-in wellness data.",
 }
 
 export default function PrivacyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               <Shield className="h-8 w-8 text-hamboi-purple" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Privacy Policy</h1>
-            <p className="text-muted-foreground">Last updated: December 5, 2025</p>
+            <p className="text-muted-foreground">Last updated: December 28, 2026</p>
           </div>
 
           <div className="prose prose-lg max-w-none">
@@ -38,11 +38,13 @@ export default function PrivacyPage() {
               <p>We collect minimal information to provide you with the best experience:</p>
               <ul className="space-y-2">
                 <li>
-                  <strong>Account Information:</strong> Email address and password (encrypted) when you create an
-                  account
+                  <strong>Account Information:</strong> Your email address and authentication information when you create an account. Sign-in is handled through Supabase Auth.
                 </li>
                 <li>
                   <strong>Conversation Data:</strong> Hamboi processes messages when you chat. Signed-in chats are saved in your account history. Guest chats are not added to account history.
+                </li>
+                <li>
+                  <strong>Wellness Data:</strong> When signed in, your mood ratings and optional notes, journal titles and text, mood tags, and timestamps are saved to your account using Supabase.
                 </li>
                 <li>
                   <strong>Usage Data:</strong> How you interact with the app to improve our service
@@ -60,8 +62,8 @@ export default function PrivacyPage() {
               </div>
               <ul className="space-y-2">
                 <li>To provide personalized mental health support</li>
-                <li>To improve Hamboi AI's responses and helpfulness</li>
-                <li>To detect crisis situations and provide emergency resources</li>
+                <li>To let you revisit your mood and journal entries and see your own progress</li>
+                <li>To show support resources for some messages that may indicate immediate danger</li>
                 <li>To send important updates about the service (optional)</li>
               </ul>
               <p className="mt-4">
@@ -78,7 +80,7 @@ export default function PrivacyPage() {
               </div>
               <p>
                 Chats are not end-to-end encrypted. Hamboi uses Supabase to store signed-in chat history and requires a
-                signed-in account to open its saved chats. You can remove a conversation from that history in the chat interface.
+                signed-in account to open its saved chats. You can remove a conversation from that history in the chat interface. Journal entries and mood check-ins require sign-in and are stored separately from chat history. Deleting a saved chat does not necessarily remove data already processed by an AI provider.
               </p>
             </section>
 
@@ -88,12 +90,11 @@ export default function PrivacyPage() {
                 <h2 className="text-2xl font-bold m-0">For Users Under 18</h2>
               </div>
               <p>
-                Hamboi AI is designed for teenagers aged 13-19. We comply with COPPA (Children's Online Privacy
-                Protection Act) and GDPR requirements for minors.
+                Hamboi is designed for teenagers aged 13–19. If you are under 18, review the terms with your parent or guardian. Share only information you are comfortable sending; avoid names, addresses, and other identifying details.
               </p>
               <ul className="space-y-2">
-                <li>Users under 13 require parental consent</li>
-                <li>Parents can request access to or deletion of their child's data</li>
+                <li>Our terms require verifiable parental consent for users under 13. Do not use the service until that consent has been arranged.</li>
+                <li>Parents and guardians can contact us with privacy questions or requests; we must consider applicable privacy rights and verify authority before disclosing data.</li>
                 <li>We never target advertising to minors</li>
               </ul>
             </section>
@@ -103,19 +104,19 @@ export default function PrivacyPage() {
                 <Trash2 className="h-6 w-6 text-hamboi-purple" />
                 <h2 className="text-2xl font-bold m-0">Your Rights</h2>
               </div>
-              <p>You have full control over your data:</p>
+              <p>You can contact us to exercise your privacy rights:</p>
               <ul className="space-y-2">
                 <li>
                   <strong>Access:</strong> Request a copy of all your data
                 </li>
                 <li>
-                  <strong>Delete:</strong> Delete your account and all associated data
+                  <strong>Delete:</strong> You can delete saved chats and journal entries in the app. Contact us to request removal of mood data or deletion of your account and associated data.
                 </li>
                 <li>
-                  <strong>Export:</strong> Download your conversation history
+                  <strong>Export:</strong> Request a copy of your saved conversation history
                 </li>
                 <li>
-                  <strong>Opt-out:</strong> Disable data collection for improvement purposes
+                  <strong>Object or opt out:</strong> Contact us about optional data processing and applicable privacy rights
                 </li>
               </ul>
               <p className="mt-4">
@@ -133,7 +134,7 @@ export default function PrivacyPage() {
               </div>
               <p>
                 For some messages that suggest immediate danger, the chat may show support resources. Hamboi chat
-                does not contact crisis services on your behalf.
+                does not contact crisis services on your behalf and may not recognize every crisis. If you are in immediate danger, contact local emergency services or go to the nearest emergency department.
               </p>
             </section>
 

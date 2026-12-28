@@ -45,7 +45,7 @@ export default function ResourcesPage() {
             Support & Stories
           </h1>
           <p className="text-lg md:text-xl text-hamboi-text-muted max-w-2xl mx-auto leading-relaxed">
-            Find the help you need, read stories from fellow students, and know that you are never alone.
+            Find published support contacts in Nigeria and stories from fellow students. Availability may change; confirm directly with the provider.
           </p>
         </div>
       </section>
@@ -81,6 +81,7 @@ export default function ResourcesPage() {
                       <Clock className="h-4 w-4" />
                       <span>{resource.availability}</span>
                     </div>
+                    <a href={resource.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-sm font-semibold underline text-hamboi-green">Provider / published contact details</a>
                     <div className="space-y-2">
                       {resource.phone.map((number, idx) => (
                         <a
@@ -104,7 +105,7 @@ export default function ResourcesPage() {
                 <div>
                   <h3 className="font-bold text-red-200 mb-1">In Case of Emergency</h3>
                   <p className="text-red-100/70 text-sm">
-                    If you are in immediate danger, call <strong>112</strong> (National) or <strong>767</strong> (Lagos) immediately.
+                    If you are in immediate danger in Nigeria, call <a href="tel:112" className="font-bold underline">112</a> (National) or <a href="tel:767" className="font-bold underline">767</a> (Lagos), or go to the nearest emergency department. Outside Nigeria, contact local emergency services.
                   </p>
                 </div>
               </div>

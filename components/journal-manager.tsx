@@ -170,7 +170,7 @@ export function JournalManager() {
         </div>
         <div className="mt-5 flex items-start gap-2 border-t border-[#A78BFA]/15 pt-4 text-xs leading-5 text-[#C6BFDC]">
           <span aria-hidden="true" className="text-[#61E6D2]">✦</span>
-          Your entries are private to your account.
+          Entries are saved to your account. Avoid details you would not want stored.
         </div>
       </section>
 
@@ -180,7 +180,7 @@ export function JournalManager() {
             <div>
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#61E6D2]">{editingEntry ? "A small edit" : "Take your time"}</p>
               <h3 className="font-serif text-2xl font-semibold text-[#F8F6FD] sm:text-3xl">{editingEntry ? "Edit your entry" : "Start a new entry"}</h3>
-              <p className="mt-1 text-sm text-[#A89CBE]">{editingEntry ? "Your changes will stay private to your account." : "This is your space. There’s no perfect way to write."}</p>
+              <p className="mt-1 text-sm text-[#A89CBE]">{editingEntry ? "Your changes will be saved to your account." : "This is your space. There’s no perfect way to write."}</p>
             </div>
             <button type="button" onClick={cancelEdit} aria-label="Close editor" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.08] text-xl text-[#C6BFDC] transition hover:border-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61E6D2]">×</button>
           </div>

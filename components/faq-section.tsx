@@ -9,12 +9,12 @@ const faqs = [
   {
     question: "How does the AI work?",
     answer:
-      "Hamboi uses advanced AI trained specifically for teen mental health support. It listens to what you share, provides empathetic responses, and offers evidence-based coping strategies. It learns your preferences over time to give more personalized support.",
+      "Hamboi uses AI models to generate supportive responses and suggest general coping strategies based on the messages you share. AI can make mistakes and does not replace a qualified professional.",
   },
   {
     question: "Is it a replacement for therapy?",
     answer:
-      "No, Hamboi is a support tool, not a replacement for professional therapy or medical advice. We encourage seeking help from licensed professionals for serious mental health concerns. Hamboi can complement therapy by providing 24/7 support between sessions.",
+      "No, Hamboi is a support tool, not a replacement for professional therapy or medical advice. We encourage seeking help from licensed professionals for serious mental health concerns. Hamboi offers information and reflection tools when available, but it is not an emergency service.",
   },
   {
     question: "What if I'm in crisis?",

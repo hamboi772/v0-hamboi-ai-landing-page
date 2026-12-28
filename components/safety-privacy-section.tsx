@@ -13,8 +13,8 @@ const safetyFeatures = [
   },
   {
     icon: AlertTriangle,
-    title: "Crisis Detection",
-    description: "Immediate resources when you need professional help.",
+    title: "Crisis Resources",
+    description: "Hamboi may offer help resources, but cannot recognize every crisis or contact emergency services for you.",
   },
   {
     icon: MessageCircle,

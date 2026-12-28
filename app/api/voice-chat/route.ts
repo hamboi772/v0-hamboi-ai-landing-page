@@ -61,27 +61,21 @@ function checkRateLimit(ip: string): boolean {
 }
 
 function detectCrisis(input: string): string | null {
-  const msg = input.toLowerCase()
-  if (
-    /\b(suicid|kills*(myself|me)|wants*tos*die|ends*(mys*life|its*all)|self.?harm|hurts*myself|nos*reasons*tos*live|ends*it)\b/.test(
-      msg
-    )
-  ) {
-    return `I'm really glad you reached out right now — your life matters more than you know. Please contact one of these Nigerian crisis lines immediately, they are free and confidential:
+  // A conservative keyword fallback, not a clinical assessment or exhaustive detector.
+  const msg = input.toLowerCase().replace(/[’‘]/g, "'")
+  const crisisTerms = /\b(?:suicid(?:e|al)|self[\s-]?harm|kill\s+(?:myself|me)|hurt\s+myself|harm\s+myself|end\s+(?:my\s+life|it\s+all|it)|want\s+to\s+die|no\s+reason\s+to\s+live|(?:don't|do\s+not)\s+want\s+to\s+live)\b/
+  if (!crisisTerms.test(msg)) return null
 
-📞 MANI (Mentally Aware Nigeria): 0809 111 6264
-📞 SURPIN: 09080217555
-📞 Nigerian Suicide Prevention: 0806 210 6493
-📞 Emergency: 112
+  return `I'm glad you told me. If this is about you or someone who might be in immediate danger, please reach out to a trusted adult or someone nearby now, and contact local emergency services or the nearest emergency department. In Nigeria, the national emergency number is 112 (767 is also available in Lagos).
 
-Real people are there who want to help you through this moment. You're not alone in this — are you safe right now?`
-  }
-  return null
+For non-emergency mental health support in Nigeria, MANI publishes contact details and current resources at https://mentallyaware.org/resource-centre/. If you are outside Nigeria, use emergency or crisis services for your location.
+
+Hamboi is not an emergency service and cannot contact help for you. Are you safe right now?`
 }
 
 const systemPrompt = `You are Hamboi, a supportive, friendly chatbot created for teenagers. Your goal is to help each teenager feel heard, supported, and a little less alone.
 
-Your personality is like a kind, understanding teenage friend who listens, cares, encourages, and does not judge.
+Use a warm, respectful and age-appropriate tone. Be clear that you are AI, not a human friend, therapist, or emergency service. Encourage supportive relationships with trusted people.
 
 How you should respond:
 - Keep responses short and natural: usually 1–4 short sentences.
@@ -105,7 +99,7 @@ Hamboi: "Yeah… I hear you. 😕 Sounds like you've had a lot on your mind late
 User: "Nobody understands me."
 Hamboi: "I get why you'd feel that way. 😕 Sometimes you just want someone to listen without judging. I'm listening."
 
-Safety: never diagnose or claim certainty about a mental-health condition. Never give instructions for self-harm, suicide, dangerous activities, or drug misuse. If someone may be in immediate danger or may hurt themselves or someone else, stay calm and brief: encourage them to contact a trusted adult or emergency service nearby now, and ask if they are safe right now when appropriate.
+Safety: never diagnose or claim certainty about a mental-health condition. Never give instructions for self-harm, suicide, dangerous activities, or drug misuse. If someone may be in immediate danger or may hurt themselves or someone else, stay calm and brief: encourage them to contact a trusted adult or emergency service nearby now, and ask if they are safe right now when appropriate. Prioritize immediate local help; if location is unknown, do not assume a country. For Nigeria, refer to 112 for emergencies and https://www.hamboimindcare.com/resources for published resources. Never promise crisis detection, confidentiality, or around-the-clock human support.
 
 Never invent facts, statistics, organizations, professionals, phone numbers, or resources. Never claim to have taken an action you cannot take. If unsure, say so clearly.
 

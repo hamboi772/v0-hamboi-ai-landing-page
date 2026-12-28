@@ -21,7 +21,7 @@ export function MentalHealthResources() {
             Nigerian Mental Health Resources
           </h2>
           <p className="text-lg md:text-xl text-hamboi-text-muted max-w-2xl mx-auto leading-relaxed">
-            Free crisis hotlines and mental health support services available across Nigeria
+            Published contacts for mental health support in Nigeria. Check availability; if you are in immediate danger, contact emergency services.
           </p>
         </div>
 
@@ -84,6 +84,8 @@ export function MentalHealthResources() {
                   <span>{resource.availability}</span>
                 </div>
 
+                <a href={resource.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-sm font-semibold underline text-hamboi-green">Provider / published contact details</a>
+
                 <div className="space-y-2">
                   {resource.phone.map((number, idx) => (
                     <a
@@ -120,8 +122,7 @@ export function MentalHealthResources() {
             <div>
               <h3 className="font-bold text-red-900 mb-2 text-lg">In Case of Emergency</h3>
               <p className="text-red-800 leading-relaxed">
-                If you or someone you know is in immediate danger, please call <strong>112</strong> (National Emergency)
-                or <strong>767</strong> (Lagos Emergency) immediately.
+                If you or someone you know is in immediate danger in Nigeria, call <a href="tel:112" className="font-bold underline">112</a> (National Emergency) or <a href="tel:767" className="font-bold underline">767</a> (Lagos Emergency), or go to the nearest emergency department. Outside Nigeria, contact local emergency services.
               </p>
             </div>
           </div>

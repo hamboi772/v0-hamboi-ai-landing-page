@@ -12,8 +12,8 @@ const BG = "#06080F"
 const features = [
   {
     icon: MessageCircle,
-    title: "Chat 24/7",
-    description: "Someone's always here. 3am existential crisis? We got you.",
+    title: "AI Chat",
+    description: "A space to reflect when the service is available. Not an emergency service.",
   },
   {
     icon: Shield,
@@ -28,7 +28,7 @@ const features = [
   {
     icon: Brain,
     title: "Real Strategies",
-    description: "Actual coping tools that work. Not fluff, real help.",
+    description: "Explore general coping strategies and find what helps you.",
   },
   {
     icon: AlertCircle,
