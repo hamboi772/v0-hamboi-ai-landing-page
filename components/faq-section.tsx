@@ -19,7 +19,15 @@ const faqs = [
   {
     question: "What if I'm in crisis?",
     answer:
-      "Hamboi can detect when you might be in crisis and will immediately provide resources including the 988 Suicide & Crisis Lifeline and Crisis Text Line. Your safety is our priority.",
+      (
+        <>
+          If you are in immediate danger, contact local emergency services or go to the nearest emergency department.
+          For mental health support in Nigeria, see our{" "}
+          <a href="/resources" className="underline font-semibold text-hamboi-green">Nigeria resources</a>.
+          If you are elsewhere, use a crisis service for your location. Hamboi is not an emergency service and
+          may not recognize every crisis.
+        </>
+      ),
   },
   {
     question: "How is my data protected?",
