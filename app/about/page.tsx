@@ -1,5 +1,7 @@
 "use client"
 
+import { mentalHealthStats } from "@/lib/data/mental-health-facts"
+
 export default function AboutPage() {
   const values = [
     {
@@ -28,20 +30,7 @@ export default function AboutPage() {
     },
   ]
 
-  const problems = [
-    {
-      stat: "75%",
-      desc: "of mental health conditions begin before age 25",
-    },
-    {
-      stat: "90%",
-      desc: "of African teens have no access to mental health support",
-    },
-    {
-      stat: "1 in 7",
-      desc: "teenagers globally experience a mental health disorder",
-    },
-  ]
+  const problems = mentalHealthStats
 
   const offerings = [
     {
@@ -109,7 +98,7 @@ export default function AboutPage() {
               The Reality
             </p>
             <h2 className="text-4xl font-serif font-light mb-8" style={{ color: "#F5F5F5" }}>The Problem</h2>
-            <p style={{ color: "#8B8B8B" }}>Teen mental health in Africa is in crisis — and most of it goes unseen, unheard, and untreated.</p>
+            <p style={{ color: "#8B8B8B" }}>Adolescent mental health deserves early attention, and access to support remains uneven.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0" style={{ borderLeft: "1px solid rgba(255,255,255,0.07)", borderTop: "1px solid rgba(255,255,255,0.07)" }}>
             {problems.map((item, i) => (
@@ -125,12 +114,14 @@ export default function AboutPage() {
                   {item.stat}
                 </div>
                 <p style={{ color: "#8B8B8B" }}>{item.desc}</p>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs underline" style={{ color: "#0CF2C8" }}>{item.source}</a>
               </div>
             ))}
           </div>
           <div className="mt-8 pt-8" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
             <p className="text-center leading-relaxed" style={{ color: "#8B8B8B" }}>
-              In Nigeria and across Africa, mental health stigma, lack of resources, and cultural silence leave millions of teenagers suffering alone. <span style={{ color: "#F5F5F5" }}>Hamboi Mindcare exists to change that.</span>
+              In Nigeria and across Africa, stigma and limited services can make it difficult to find support. <span style={{ color: "#F5F5F5" }}>Hamboi Mindcare exists to help make support easier to find.</span>{" "}
+              <a href="https://www.unicef.org/nigeria/media/14381/file/Nigeria%20SitAn%202024%20Report_pdf.pdf.pdf#page=119" target="_blank" rel="noopener noreferrer" className="underline text-sm" style={{ color: "#0CF2C8" }}>UNICEF Nigeria, 2024</a>
             </p>
           </div>
         </section>

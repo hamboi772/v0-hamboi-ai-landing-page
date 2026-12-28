@@ -74,7 +74,7 @@ export default function VolunteerPage() {
           </h2>
           <div className="space-y-4">
             <p className="text-base leading-relaxed" style={{ color: "#8B8B8B" }}>
-              Hamboi Mindcare is currently run entirely by one founder — Abiodun Abdul Hameed, age 15, from Nigeria. There are no paid positions available right now. But this platform is growing, and we genuinely welcome passionate volunteers who believe in what we're building.
+              Hamboi Mindcare is a youth-led initiative founded by Abiodun Abdul Hameed from Nigeria, who began building Hamboi at age 15. There are no paid positions available right now. But this platform is growing, and we genuinely welcome passionate volunteers who believe in what we're building.
             </p>
             <p className="text-base leading-relaxed" style={{ color: "#8B8B8B" }}>
               If you're a Nigerian teenager, student, or young professional who cares about mental health — there's a place for you here.

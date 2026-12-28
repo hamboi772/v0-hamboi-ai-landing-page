@@ -1,19 +1,19 @@
 import { notFound } from "next/navigation"
-import { bookContents } from "@/lib/book-content"
+import { getReadingResource, readingResources } from "@/lib/book-content"
 
 type Params = { bookId: string }
 
 export function generateStaticParams() {
-  return Object.keys(bookContents).map((bookId) => ({ bookId }))
+  return readingResources.map(({ id }) => ({ bookId: id }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const { bookId } = await params
-  if (!Object.prototype.hasOwnProperty.call(bookContents, bookId)) notFound()
-  const book = bookContents[bookId]
+  const resource = getReadingResource(bookId)
+  if (!resource) notFound()
   return {
-    title: `${book.title} | Hamboi Mindcare`,
-    description: `Explore ${book.title} by ${book.author} on Hamboi Mindcare. Start with “${book.chapters[0].title}”.`,
+    title: `${resource.title} | Hamboi Mindcare Reading Library`,
+    description: resource.description,
   }
 }
 

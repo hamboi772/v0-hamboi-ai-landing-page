@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   title: "Hamboi Mindcare - Your Mental Health Companion for Teens",
   description:
-    "Talk to Hamboi Mindcare anytime you need support. 24/7 mental health companion designed specifically for teenagers. Private, safe, and always here for you.",
+    "Explore youth-led mental health resources, articles, mood tracking, journaling and supportive AI chat for teenagers. Not an emergency service.",
   keywords: ["mental health", "teens", "anxiety", "stress", "AI companion", "teen support", "emotional wellness"],
   authors: [{ name: "Abdulhameed Abolarinwa Abiodun" }],
   manifest: "/manifest.json",
   openGraph: {
     title: "Hamboi Mindcare - Your Mental Health Matters",
-    description: "Talk to Hamboi Mindcare anytime you need support. Private, safe, and always here for you.",
+    description: "Explore mental health education and reflection tools for teenagers, built in Nigeria.",
     type: "website",
     url: "./",
     siteName: "Hamboi Mindcare",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Hamboi Mindcare - Your Mental Health Matters",
-    description: "Talk to Hamboi Mindcare anytime you need support. Private, safe, and always here for you.",
+    description: "Explore mental health education and reflection tools for teenagers, built in Nigeria.",
   },
   appleWebApp: {
     capable: true,

@@ -31,7 +31,7 @@ export default function CareersPage() {
             Join the Mission
           </h1>
           <p className="text-xl mb-8" style={{ color: "#8B8B8B", fontFamily: "'DM Sans', sans-serif" }}>
-            Hamboi Mindcare is a student-led platform built by one 15-year-old with a big vision. We're not a corporation — we're a movement. And we'd love your help.
+            Hamboi Mindcare is a student-led platform started by a young founder at age 15 with a big vision. We're not a corporation — we're a movement. And we'd love your help.
           </p>
           <div className="flex flex-wrap gap-4">
             <a
@@ -78,7 +78,7 @@ export default function CareersPage() {
           </h2>
           <div className="space-y-4" style={{ color: "#8B8B8B", fontFamily: "'DM Sans', sans-serif", lineHeight: 1.8 }}>
             <p>
-              Hamboi Mindcare is currently run entirely by one founder — Abiodun Abdul Hameed, age 15, from Nigeria. There are no paid positions available right now. But this platform is growing, and we genuinely welcome passionate volunteers who believe in what we're building.
+              Hamboi Mindcare is a youth-led initiative founded by Abiodun Abdul Hameed from Nigeria, who began building Hamboi at age 15. There are no paid positions available right now. But this platform is growing, and we genuinely welcome passionate volunteers who believe in what we're building.
             </p>
             <p>
               If you're a Nigerian teenager, student, or young professional who cares about mental health — there's a place for you here.
