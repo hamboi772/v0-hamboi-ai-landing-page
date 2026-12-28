@@ -1,52 +1,25 @@
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking } from "react-native"
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native"
+import { emergencyContacts, supportContacts, RESOURCES_URL, openExternalLink, openPhone } from "../lib/mobile-links"
 
-interface Resource {
-  name: string
-  phone: string
-  hours: string
-}
-
-const resources: Resource[] = [
-  {
-    name: "Mental Health Foundation Nigeria",
-    phone: "+234 814 777 0070",
-    hours: "24/7",
-  },
-  {
-    name: "Suicide Prevention Helpline",
-    phone: "+234 806 210 6493",
-    hours: "24/7",
-  },
-  {
-    name: "She Writes Woman",
-    phone: "+234 809 210 0009",
-    hours: "Mon-Fri, 9am-5pm",
-  },
-  {
-    name: "Mentally Aware Nigeria",
-    phone: "+234 706 337 7777",
-    hours: "24/7",
-  },
-]
+const resources = [...emergencyContacts, ...supportContacts]
 
 export default function ResourcesScreen() {
-  const handleCall = (phone: string) => {
-    Linking.openURL(`tel:${phone}`)
-  }
-
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Mental Health Resources</Text>
-        <Text style={styles.headerSubtitle}>Nigerian crisis hotlines and support services</Text>
+        <Text style={styles.headerSubtitle}>Published Nigerian contacts; availability may change. Outside Nigeria, use local emergency services.</Text>
       </View>
 
       {resources.map((resource, idx) => (
         <View key={idx} style={styles.resourceCard}>
           <Text style={styles.resourceName}>{resource.name}</Text>
           <Text style={styles.resourceHours}>{resource.hours}</Text>
-          <TouchableOpacity style={styles.callButton} onPress={() => handleCall(resource.phone)}>
+          <TouchableOpacity style={styles.callButton} accessibilityRole="button" onPress={() => openPhone(resource.phone)}>
             <Text style={styles.callButtonText}>📞 Call {resource.phone}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity accessibilityRole="button" onPress={() => openExternalLink(resource.source)}>
+            <Text style={{ color: "#7C3AED", textDecorationLine: "underline", marginTop: 12 }}>Published contact details</Text>
           </TouchableOpacity>
         </View>
       ))}
@@ -61,10 +34,10 @@ export default function ResourcesScreen() {
 
       <View style={styles.disclaimer}>
         <Text style={styles.disclaimerText}>
-          These resources provide professional mental health support. If you're in immediate danger, please call
-          emergency services or go to the nearest hospital.
+          If you're in immediate danger, contact local emergency services or go to the nearest emergency department. Hamboi cannot contact help for you.
         </Text>
       </View>
+      <TouchableOpacity accessibilityRole="button" style={styles.resourceCard} onPress={() => openExternalLink(RESOURCES_URL)}><Text style={{ color: "#7C3AED", textDecorationLine: "underline" }}>View more resources on HamboiMindCare.com</Text></TouchableOpacity>
     </ScrollView>
   )
 }

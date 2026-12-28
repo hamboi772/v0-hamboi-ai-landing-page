@@ -35,20 +35,11 @@ eas build:list
 The download link will be provided in terminal after build completes, or check:
 - https://expo.dev
 
-## App Details
+## App details and verification
 
-- Package Name: com.hamboi.mindcare
-- Version: 1.0.0
-- Features: Mood Tracker, Journal, Referral, Books, Voice Chat, Crisis Support
-
-## New Features Added
-
-This version includes all the latest features:
-- Bottom tab navigation with 4 main tabs
-- Mood tracker with 5 mood options
-- Mental health journal with save/view entries
-- Referral system with shareable code
-- Book library with 7 readable books
-- Direct links to hamboimindcare.site for full web features
-
-Build time: ~15 minutes on EAS cloud servers.
+- Package name (app.json): `com.hamboimindcare.app`
+- Version (app.json): 1.0.0
+- Current entry point: `App.js`, a web launcher for https://www.hamboimindcare.com.
+- Other screens are prototypes and are not wired into navigation in this package.
+- Mood tracking and journaling require sign-in on the web. The native prototype must not store or submit those entries without account authentication.
+- Confirm current Expo SDK and build-service compatibility before running any publishing commands. Test the actual launcher and links on a device; source edits alone do not update an installed APK.

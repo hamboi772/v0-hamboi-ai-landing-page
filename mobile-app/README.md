@@ -1,79 +1,18 @@
-# Hamboi Mindcare Mobile App
+# Hamboi MindCare mobile source
 
-A React Native mobile app for mental health support built with Expo.
+## Current app
+This Expo project's actual entry point is `App.js` (via `expo/AppEntry.js`). It is a lightweight launcher that opens the current website: https://www.hamboimindcare.com. It also links to the web wellness tools, urgent help, and privacy information, with Nigeria/Lagos emergency dialler links.
 
-## Features
+The separate files in `screens/` are prototypes, not currently connected to native navigation. They must not be described as features of the installed app until wired and tested on a device:
+- Chat: guest AI chat using the .com API, with provider disclosure and access to resources.
+- Mood and journal: open the authenticated web wellness tools; no native collection of sensitive entries without sign-in.
+- Resources and crisis: Nigeria-specific published contacts and local emergency guidance.
+- Reading library: links to verified publisher/organisation resources, not full copies of books.
+- Sharing: public .com URL only; no arbitrary referral codes or purported tracking.
 
-- AI-powered chat support
-- Crisis hotlines and resources
-- Mental health information
-- 24/7 availability
-- Completely private and secure
+## Run locally
+Install the project's dependencies inside `mobile-app` and use its existing `npm start`, `npm run android`, or `npm run ios` scripts. The project currently specifies Expo SDK 48. Before attempting a new distribution build, check current Expo support, update dependencies in a separate review if needed, and verify the app on Android and iOS. Source changes do not update an existing APK.
 
-## Setup
+The canonical website URL and public links are defined in `lib/mobile-links.js`. Do not use old deployment or domain URLs, embed service credentials, or send unauthenticated wellness data.
 
-1. Install dependencies:
-\`\`\`bash
-npm install
-\`\`\`
-
-2. Start the development server:
-\`\`\`bash
-npm start
-\`\`\`
-
-3. Run on Android:
-\`\`\`bash
-npm run android
-\`\`\`
-
-4. Run on iOS:
-\`\`\`bash
-npm run ios
-\`\`\`
-
-## Building for Production
-
-### Android (Play Store)
-
-1. Build APK/AAB:
-\`\`\`bash
-expo build:android
-\`\`\`
-
-2. Follow the prompts to configure your app signing
-
-3. Download the APK/AAB file when complete
-
-4. Upload to Google Play Console
-
-### iOS (App Store)
-
-1. Build IPA:
-\`\`\`bash
-expo build:ios
-\`\`\`
-
-2. Follow the prompts to configure your certificates
-
-3. Download the IPA file when complete
-
-4. Upload to App Store Connect
-
-## Environment
-
-The app connects to your web API at:
-`https://v0-hamboi-ai-landing-page-7e7t-ge0ebg3mq.vercel.app`
-
-To change this, edit `app.json` under `expo.extra.apiUrl`
-
-## Publishing
-
-To publish updates over-the-air:
-\`\`\`bash
-expo publish
-\`\`\`
-
-## Support
-
-For questions or issues, contact the Hamboi Mindcare team.
+No native app build or store release is implied by these changes.

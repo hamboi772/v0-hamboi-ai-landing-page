@@ -1,15 +1,7 @@
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking } from "react-native"
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native"
+import { emergencyContacts, supportContacts, RESOURCES_URL, openExternalLink, openPhone } from "../lib/mobile-links"
 
 export default function CrisisScreen() {
-  const emergencyNumbers = [
-    { name: "Emergency Services", phone: "112" },
-    { name: "Mental Health Foundation", phone: "+234 814 777 0070" },
-    { name: "Suicide Prevention", phone: "+234 806 210 6493" },
-  ]
-
-  const handleCall = (phone: string) => {
-    Linking.openURL(`tel:${phone}`)
-  }
 
   return (
     <ScrollView style={styles.container}>
@@ -17,22 +9,36 @@ export default function CrisisScreen() {
         <Text style={styles.urgentIcon}>🚨</Text>
         <Text style={styles.urgentTitle}>You Are Not Alone</Text>
         <Text style={styles.urgentText}>
-          If you're in crisis, please reach out for help immediately. These services are here for you 24/7.
+          If you or someone else is in immediate danger, contact local emergency services or go to the nearest emergency department. Tell a trusted adult or someone nearby now. Hamboi cannot contact help for you.
         </Text>
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Immediate Help</Text>
-        {emergencyNumbers.map((contact, idx) => (
-          <TouchableOpacity key={idx} style={styles.emergencyButton} onPress={() => handleCall(contact.phone)}>
+        <Text style={styles.sectionTitle}>Emergency Help in Nigeria</Text>
+        {emergencyContacts.map((contact, idx) => (
+          <TouchableOpacity key={idx} style={styles.emergencyButton} accessibilityRole="button" onPress={() => openPhone(contact.phone)}>
             <Text style={styles.emergencyName}>{contact.name}</Text>
-            <Text style={styles.emergencyPhone}>📞 {contact.phone}</Text>
+            <Text style={styles.emergencyPhone}>📞 {contact.phone} · {contact.hours}</Text>
           </TouchableOpacity>
         ))}
       </View>
 
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Non-emergency mental health support</Text>
+        <Text style={styles.copingText}>Nigeria-specific contacts; confirm availability with the provider. Outside Nigeria, use services for your location.</Text>
+        {supportContacts.map((contact) => (
+          <View key={contact.phone} style={styles.copingCard}>
+            <Text style={styles.copingTitle}>{contact.name}</Text>
+            <Text style={styles.copingText}>{contact.hours}</Text>
+            <TouchableOpacity accessibilityRole="button" onPress={() => openPhone(contact.phone)}><Text style={{ color: "#7C3AED", fontWeight: "bold", marginTop: 8 }}>Call {contact.phone}</Text></TouchableOpacity>
+            <TouchableOpacity accessibilityRole="button" onPress={() => openExternalLink(contact.source)}><Text style={{ color: "#7C3AED", textDecorationLine: "underline", marginTop: 6 }}>Published contact details</Text></TouchableOpacity>
+          </View>
+        ))}
+        <TouchableOpacity accessibilityRole="button" onPress={() => openExternalLink(RESOURCES_URL)}><Text style={{ color: "#7C3AED", textDecorationLine: "underline" }}>More support resources</Text></TouchableOpacity>
+      </View>
+
       <View style={styles.copingSection}>
-        <Text style={styles.sectionTitle}>While You Wait</Text>
+        <Text style={styles.sectionTitle}>While waiting for help</Text>
         <View style={styles.copingCard}>
           <Text style={styles.copingTitle}>Grounding Technique (5-4-3-2-1)</Text>
           <Text style={styles.copingText}>
@@ -54,7 +60,7 @@ export default function CrisisScreen() {
 
       <View style={styles.reminderBox}>
         <Text style={styles.reminderText}>
-          This is temporary. You matter. Help is available. You will get through this.
+          You matter. These exercises are optional and do not replace immediate help. Stay with a trusted person if you can.
         </Text>
       </View>
     </ScrollView>

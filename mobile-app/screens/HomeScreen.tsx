@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native"
-import LinearGradient from "react-native-linear-gradient"
+import { PRIVACY_URL, openExternalLink } from "../lib/mobile-links"
 
 export default function HomeScreen({ navigation }: any) {
   return (
@@ -10,7 +10,7 @@ export default function HomeScreen({ navigation }: any) {
       </TouchableOpacity>
 
       {/* Hero Section */}
-      <LinearGradient colors={["#8B5CF6", "#60A5FA"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+      <View style={styles.hero}>
         <View style={styles.heroContent}>
           <Text style={styles.badge}>Your feelings are valid</Text>
           <Text style={styles.heroTitle}>
@@ -22,13 +22,13 @@ export default function HomeScreen({ navigation }: any) {
             <Text style={styles.acronymText}>Hope And Mind Balance: Outreach Initiative</Text>
           </View>
           <Text style={styles.heroDescription}>
-            Talk to Hamboi Mindcare anytime you need support. You're not alone.
+            Explore mental health information and AI reflection tools when available. You're not alone.
           </Text>
           <TouchableOpacity style={styles.primaryButton} onPress={() => navigation.navigate("Chat")}>
             <Text style={styles.primaryButtonText}>Start Chatting</Text>
           </TouchableOpacity>
         </View>
-      </LinearGradient>
+      </View>
 
       {/* Features */}
       <View style={styles.section}>
@@ -36,16 +36,17 @@ export default function HomeScreen({ navigation }: any) {
 
         <View style={styles.featureCard}>
           <Text style={styles.featureIcon}>💬</Text>
-          <Text style={styles.featureTitle}>24/7 AI Support</Text>
+          <Text style={styles.featureTitle}>AI Chat</Text>
           <Text style={styles.featureDescription}>
-            Chat anytime about your feelings, stress, anxiety, or just need someone to listen
+            Talk about feelings and coping strategies. Hamboi is not an emergency service.
           </Text>
         </View>
 
         <View style={styles.featureCard}>
           <Text style={styles.featureIcon}>🔒</Text>
-          <Text style={styles.featureTitle}>100% Private</Text>
-          <Text style={styles.featureDescription}>Your conversations are completely confidential and secure</Text>
+          <Text style={styles.featureTitle}>Privacy Information</Text>
+          <Text style={styles.featureDescription}>AI chat messages may be sent to a provider for replies; signed-in web chats are saved to your account.</Text>
+          <TouchableOpacity accessibilityRole="button" onPress={() => openExternalLink(PRIVACY_URL)}><Text style={{ color: "#7C3AED", textDecorationLine: "underline", marginTop: 8 }}>Read the privacy policy</Text></TouchableOpacity>
         </View>
 
         <View style={styles.featureCard}>
@@ -72,7 +73,7 @@ export default function HomeScreen({ navigation }: any) {
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.footerText}>Hamboi Mindcare - Here for you 24/7</Text>
+        <Text style={styles.footerText}>Hamboi Mindcare — support and education for teens</Text>
       </View>
     </ScrollView>
   )
@@ -94,6 +95,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   hero: {
+    backgroundColor: "#8B5CF6",
     padding: 24,
     paddingTop: 40,
     paddingBottom: 60,

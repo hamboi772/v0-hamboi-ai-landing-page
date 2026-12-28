@@ -12,7 +12,7 @@ import {
   Platform,
   ActivityIndicator,
 } from "react-native"
-import Constants from "expo-constants"
+import { SITE_URL, RESOURCES_URL, PRIVACY_URL, openExternalLink } from "../lib/mobile-links"
 
 interface Message {
   user: string
@@ -27,7 +27,7 @@ export default function ChatScreen() {
   const [error, setError] = useState("")
   const scrollViewRef = useRef<ScrollView>(null)
 
-  const apiUrl = Constants.expoConfig?.extra?.apiUrl
+  const apiUrl = SITE_URL
 
   useEffect(() => {
     scrollViewRef.current?.scrollToEnd({ animated: true })
@@ -56,9 +56,9 @@ export default function ChatScreen() {
 
       const data = await response.json()
 
-      if (data.error) {
+      if (!response.ok || typeof data.response !== "string") {
         setError(
-          data.error === "quota-exceeded"
+          response.status === 429
             ? "Message limit reached. Please try again later."
             : "Something went wrong. Please try again.",
         )
@@ -94,7 +94,7 @@ export default function ChatScreen() {
           <View style={styles.emptyState}>
             <Text style={styles.emptyIcon}>💬</Text>
             <Text style={styles.emptyTitle}>Start a conversation</Text>
-            <Text style={styles.emptyText}>Share what's on your mind. I'm here to listen and support you.</Text>
+            <Text style={styles.emptyText}>Share only what you feel comfortable sending. This is a guest AI chat, not professional care.</Text>
           </View>
         )}
 
@@ -136,8 +136,10 @@ export default function ChatScreen() {
 
       <View style={styles.warningBanner}>
         <Text style={styles.warningText}>
-          AI-generated responses. Not a substitute for professional care. Crisis? Call a helpline.
+          AI responses may be wrong. Messages may be processed by an outside AI provider. This guest chat is not saved to account history; it is not an emergency service.
         </Text>
+        <TouchableOpacity accessibilityRole="button" onPress={() => openExternalLink(RESOURCES_URL)}><Text style={{ textAlign: "center", color: "#92400E", fontWeight: "700", textDecorationLine: "underline", marginTop: 5 }}>Urgent help and resources</Text></TouchableOpacity>
+        <TouchableOpacity accessibilityRole="button" onPress={() => openExternalLink(PRIVACY_URL)}><Text style={{ textAlign: "center", color: "#92400E", textDecorationLine: "underline", marginTop: 4 }}>Privacy information</Text></TouchableOpacity>
       </View>
 
       <View style={styles.inputContainer}>
