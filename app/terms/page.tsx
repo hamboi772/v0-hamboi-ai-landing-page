@@ -116,16 +116,16 @@ export default function TermsPage() {
               <div className="bg-red-50 border border-red-200 rounded-xl p-4 mt-4">
                 <ul className="space-y-2 mb-0">
                   <li>
-                    <strong>Call 988</strong> (Suicide & Crisis Lifeline - US)
-                  </li>
-                  <li>
-                    <strong>Text HOME to 741741</strong> (Crisis Text Line)
-                  </li>
-                  <li>
                     <strong>Call your local emergency services</strong>
                   </li>
                   <li>
                     <strong>Go to your nearest emergency room</strong>
+                  </li>
+                  <li>
+                    <strong>Call or text 988</strong> (Suicide & Crisis Lifeline, U.S. and territories)
+                  </li>
+                  <li>
+                    <strong>Text HOME to 741741</strong> (Crisis Text Line, U.S. and Puerto Rico)
                   </li>
                 </ul>
               </div>

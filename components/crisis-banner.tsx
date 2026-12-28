@@ -14,15 +14,14 @@ export function CrisisBanner() {
         <div className="flex items-center gap-2">
           <Phone className="h-4 w-4" />
           <span>
-            Nigeria:{" "}
-  <a href="tel:08091116264" className="underline font-bold">
-    0809 111 6264
-  </a>{" "}
-  | International:{" "}
-  <a href="tel:988" className="underline font-bold">
-    988
-  </a>{" "}
-  (Suicide & Crisis Lifeline)
+            Nigeria (MANI):{" "}
+            <a href="tel:08091116264" className="underline font-bold">
+              0809 111 6264
+            </a>{" "}
+            |{" "}
+            <a href="https://mentallyaware.org/resource-centre/" className="underline font-bold">
+              More crisis support in Nigeria
+            </a>
           </span>
         </div>
         <button

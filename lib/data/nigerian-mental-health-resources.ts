@@ -10,8 +10,8 @@ export const nigerianMentalHealthResources: MentalHealthResource[] = [
   {
     name: "Mentally Aware Nigeria Initiative (MANI)",
     phone: ["0809 111 6264", "0811 1680 686"],
-    description: "24-hour crisis helpline with trained mental health professionals",
-    availability: "24/7",
+    description: "Mental health counselling and support in Nigeria",
+    availability: "Check current hours",
     type: "crisis",
   },
   {
