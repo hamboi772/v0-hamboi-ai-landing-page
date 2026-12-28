@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useEffect, useId, useState, type FormEvent, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react"
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js"
 import { Leaf, MessageCircle } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
@@ -19,6 +19,7 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
+  const signingOut = useRef(false)
 
   useEffect(() => {
     const supabase = createClient()
@@ -29,29 +30,47 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
     }
 
     let active = true
-    let authStateChanged = false
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
-      authStateChanged = true
+    let generation = 0
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event: AuthChangeEvent, session: Session | null) => {
+      if (!active || signingOut.current || event === "INITIAL_SESSION") return
+      generation += 1
       setUser(session?.user ?? null)
+      if (event === "SIGNED_OUT" || session?.user) setGuest(false)
+      setChecking(false)
     })
 
     async function checkUser() {
+      const requestGeneration = ++generation
+      setChecking(true)
       try {
         const { data, error: authError } = await supabase.auth.getUser()
-        if (!active) return
-        if (!authStateChanged) setUser(data.user)
+        if (!active || generation !== requestGeneration) return
+        setUser(authError ? null : data.user)
+        if (data.user) setGuest(false)
         if (authError && authError.name !== "AuthSessionMissingError") setError("Could not verify your sign-in. Please refresh and try again.")
       } catch {
-        if (active) setError("Could not verify your sign-in. Please refresh and try again.")
+        if (active && generation === requestGeneration) {
+          setUser(null)
+          setError("Could not verify your sign-in. Please refresh and try again.")
+        }
       } finally {
-        if (active) setChecking(false)
+        if (active && generation === requestGeneration) setChecking(false)
       }
     }
 
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setUser(null)
+        setGuest(false)
+        void checkUser()
+      }
+    }
+    window.addEventListener("pageshow", onPageShow)
     void checkUser()
     return () => {
       active = false
       subscription.unsubscribe()
+      window.removeEventListener("pageshow", onPageShow)
     }
   }, [])
 
@@ -94,9 +113,28 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
   }
 
   async function handleSignOut() {
-    const supabase = createClient()
-    if (supabase) await supabase.auth.signOut()
+    // Unmount account-specific panels before requesting sign-out.
+    signingOut.current = true
+    setChecking(true)
     setUser(null)
+    setGuest(false)
+    setError("")
+    try {
+      for (const key of ["hamboi_user_id", "hamboi_tracked_referrals", "hamboi_last_checkin", "hamboi_username", "userId"]) {
+        try { localStorage.removeItem(key) } catch {}
+      }
+      const supabase = createClient()
+      if (!supabase) throw new Error("Sign-out unavailable")
+      const { error: signOutError } = await supabase.auth.signOut({ scope: "local" })
+      if (signOutError) throw signOutError
+    } catch {
+      setError("Could not confirm sign-out. This screen has been cleared. Refresh and sign out again before leaving a shared device.")
+    } finally {
+      setUser(null)
+      setGuest(false)
+      signingOut.current = false
+      setChecking(false)
+    }
   }
 
   if (checking) return (
@@ -147,10 +185,10 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
     )
   }
 
-  if (guest) return <GuestChatContext.Provider value>{children}</GuestChatContext.Provider>
+  if (guest) return <GuestChatContext.Provider key="guest" value>{children}</GuestChatContext.Provider>
 
   return (
-    <GuestChatContext.Provider value={false}>
+    <GuestChatContext.Provider key={user?.id ?? "signed-out"} value={false}>
     <>
       <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-[1rem] border border-[#A78BFA]/20 bg-[#19142D]/95 px-3 py-2 text-sm text-[#D1C8E1] sm:px-4">
         <span className="min-w-0 break-words">Signed in{user?.email ? ` as ${user.email}` : ""}.</span>

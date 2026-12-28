@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server"
+import { type NextRequest } from "next/server"
+import { privateJson } from "@/lib/private-response"
 import { createClient } from "@/lib/supabase/server"
 
 type Context = { params: Promise<{ id: string }> }
@@ -6,8 +7,8 @@ type Context = { params: Promise<{ id: string }> }
 async function getOwnedConversation(id: string) {
   const supabase = await createClient()
   if (!supabase) return { supabase: null, user: null, conversation: null, error: null }
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { supabase, user: null, conversation: null, error: null }
+  const { data: { user }, error: authError } = await supabase.auth.getUser()
+  if (authError || !user) return { supabase, user: null, conversation: null, error: null }
 
   const result = await supabase
     .from("chat_conversations")
@@ -21,25 +22,27 @@ async function getOwnedConversation(id: string) {
 export async function GET(_request: NextRequest, { params }: Context) {
   const { id } = await params
   const { supabase, user, conversation, error } = await getOwnedConversation(id)
-  if (!supabase) return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 })
-  if (!user) return NextResponse.json({ error: "Please sign in to view this chat" }, { status: 401 })
+  if (!supabase) return privateJson({ error: "Supabase is not configured" }, { status: 503 })
+  if (!user) return privateJson({ error: "Please sign in to view this chat" }, { status: 401 })
   if (error) {
-    console.error("Chat load error:", error)
-    return NextResponse.json({ error: "Could not load this chat" }, { status: 500 })
+    console.error("Chat load error:")
+    return privateJson({ error: "Could not load this chat" }, { status: 500 })
   }
-  if (!conversation) return NextResponse.json({ error: "Chat not found" }, { status: 404 })
-  return NextResponse.json({ conversation })
+  if (!conversation) return privateJson({ error: "Chat not found" }, { status: 404 })
+  return privateJson({ conversation })
 }
 
 export async function PATCH(request: NextRequest, { params }: Context) {
   const { id } = await params
-  const { supabase, user } = await getOwnedConversation(id)
-  if (!supabase) return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 })
-  if (!user) return NextResponse.json({ error: "Please sign in to rename this chat" }, { status: 401 })
+  const { supabase, user, conversation, error: ownershipError } = await getOwnedConversation(id)
+  if (!supabase) return privateJson({ error: "Supabase is not configured" }, { status: 503 })
+  if (!user) return privateJson({ error: "Please sign in to rename this chat" }, { status: 401 })
+  if (ownershipError) return privateJson({ error: "Could not verify chat ownership" }, { status: 500 })
+  if (!conversation) return privateJson({ error: "Chat not found" }, { status: 404 })
 
   const body = await request.json()
   const title = typeof body.title === "string" ? body.title.trim().slice(0, 80) : ""
-  if (!title) return NextResponse.json({ error: "Enter a conversation title" }, { status: 400 })
+  if (!title) return privateJson({ error: "Enter a conversation title" }, { status: 400 })
 
   const { data, error } = await supabase
     .from("chat_conversations")
@@ -47,28 +50,34 @@ export async function PATCH(request: NextRequest, { params }: Context) {
     .eq("id", id)
     .eq("user_id", user.id)
     .select("id, title, created_at, updated_at")
-    .single()
+    .maybeSingle()
   if (error) {
-    console.error("Chat rename error:", error)
-    return NextResponse.json({ error: "Could not rename this chat" }, { status: 500 })
+    console.error("Chat rename error:")
+    return privateJson({ error: "Could not rename this chat" }, { status: 500 })
   }
-  return NextResponse.json({ conversation: data })
+  if (!data) return privateJson({ error: "Chat not found" }, { status: 404 })
+  return privateJson({ conversation: data })
 }
 
 export async function DELETE(_request: NextRequest, { params }: Context) {
   const { id } = await params
-  const { supabase, user } = await getOwnedConversation(id)
-  if (!supabase) return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 })
-  if (!user) return NextResponse.json({ error: "Please sign in to delete this chat" }, { status: 401 })
+  const { supabase, user, conversation, error: ownershipError } = await getOwnedConversation(id)
+  if (!supabase) return privateJson({ error: "Supabase is not configured" }, { status: 503 })
+  if (!user) return privateJson({ error: "Please sign in to delete this chat" }, { status: 401 })
+  if (ownershipError) return privateJson({ error: "Could not verify chat ownership" }, { status: 500 })
+  if (!conversation) return privateJson({ error: "Chat not found" }, { status: 404 })
 
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("chat_conversations")
     .delete()
     .eq("id", id)
     .eq("user_id", user.id)
+    .select("id")
+    .maybeSingle()
   if (error) {
-    console.error("Chat delete error:", error)
-    return NextResponse.json({ error: "Could not delete this chat" }, { status: 500 })
+    console.error("Chat delete error:")
+    return privateJson({ error: "Could not delete this chat" }, { status: 500 })
   }
-  return NextResponse.json({ success: true })
+  if (!data) return privateJson({ error: "Chat not found" }, { status: 404 })
+  return privateJson({ success: true })
 }

@@ -47,7 +47,7 @@ export default function PrivacyPage() {
                   <strong>Wellness Data:</strong> When signed in, your mood ratings and optional notes, journal titles and text, mood tags, and timestamps are saved to your account using Supabase.
                 </li>
                 <li>
-                  <strong>Usage Data:</strong> How you interact with the app to improve our service
+                  <strong>Usage Data:</strong> How you interact with the app to improve our service. The reading and sharing tools do not automatically create new reading-progress or referral-tracking records; historical records may still exist.
                 </li>
                 <li>
                   <strong>Device Information:</strong> Basic device info for app compatibility
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
               </div>
               <p>
                 Chats are not end-to-end encrypted. Hamboi uses Supabase to store signed-in chat history and requires a
-                signed-in account to open its saved chats. You can remove a conversation from that history in the chat interface. Journal entries and mood check-ins require sign-in and are stored separately from chat history. Deleting a saved chat does not necessarily remove data already processed by an AI provider.
+                signed-in account to open its saved chats. You can remove a conversation from that history in the chat interface. Journal entries and mood check-ins require sign-in and are stored separately from chat history. The website's offline cache is limited to public static assets. Deleting a saved chat does not necessarily remove data already processed by an AI provider.
               </p>
             </section>
 

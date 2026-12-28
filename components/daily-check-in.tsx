@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js"
 import { Heart, Smile, Meh, Frown, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -25,6 +25,7 @@ export function DailyCheckIn() {
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState("")
+  const accountId = useRef<string | null>(null)
 
   useEffect(() => {
     const supabase = createClient()
@@ -35,19 +36,29 @@ export function DailyCheckIn() {
 
     let active = true
     let authChanged = false
+    const applyUser = (user: { id: string } | null) => {
+      const nextId = user?.id ?? null
+      if (accountId.current !== nextId) {
+        accountId.current = nextId
+        setSelectedMood(null)
+        setSaving(false)
+        setSaved(false)
+        setError("")
+      }
+      setAuth(nextId ? "signed-in" : "guest")
+    }
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event: AuthChangeEvent, session: Session | null) => {
       if (!active || event === "INITIAL_SESSION") return
       authChanged = true
-      setAuth(session?.user ? "signed-in" : "guest")
-      setError("")
+      applyUser(session?.user ?? null)
     })
 
     void supabase.auth.getUser().then(
-      ({ data }: { data: { user: unknown } }) => {
-        if (active && !authChanged) setAuth(data.user ? "signed-in" : "guest")
+      ({ data, error: authError }: { data: { user: { id: string } | null }; error?: unknown }) => {
+        if (active && !authChanged) applyUser(authError ? null : data.user)
       },
       () => {
-        if (active && !authChanged) setAuth("guest")
+        if (active && !authChanged) applyUser(null)
       },
     )
 
@@ -58,11 +69,7 @@ export function DailyCheckIn() {
   }, [])
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem("hamboi_last_checkin") === new Date().toDateString()) return
-    } catch {
-      // Check-ins can still work when browser storage is blocked.
-    }
+    try { localStorage.removeItem("hamboi_last_checkin") } catch {}
     const timer = window.setTimeout(() => setShowCheckIn(true), 5000)
     return () => window.clearTimeout(timer)
   }, [])
@@ -74,7 +81,8 @@ export function DailyCheckIn() {
   }, [saved])
 
   async function handleMoodSelect(value: number) {
-    if (auth !== "signed-in" || saving || saved) return
+    const savingFor = accountId.current
+    if (auth !== "signed-in" || !savingFor || saving || saved) return
     setSelectedMood(value)
     setError("")
     setSaving(true)
@@ -85,7 +93,11 @@ export function DailyCheckIn() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mood_value: value }),
       })
+      if (accountId.current !== savingFor) return
       if (response.status === 401) {
+        accountId.current = null
+        setSaving(false)
+        setSelectedMood(null)
         setAuth("guest")
         setError("Your session expired. Sign in to save a mood.")
         return
@@ -94,18 +106,16 @@ export function DailyCheckIn() {
         setError("We couldn’t save your mood. Please try again.")
         return
       }
-      try {
-        localStorage.setItem("hamboi_last_checkin", new Date().toDateString())
-      } catch {
-        // The server saved the mood regardless of browser storage.
-      }
+      if (accountId.current !== savingFor) return
       setSaved(true)
       toast.success("Mood saved. You can see it in your dashboard.")
     } catch {
-      setError("We couldn’t save your mood. Please try again.")
+      if (accountId.current === savingFor) setError("We couldn’t save your mood. Please try again.")
     } finally {
-      setSaving(false)
-      setSelectedMood(null)
+      if (accountId.current === savingFor) {
+        setSaving(false)
+        setSelectedMood(null)
+      }
     }
   }
 

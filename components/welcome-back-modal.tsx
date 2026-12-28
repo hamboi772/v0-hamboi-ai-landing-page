@@ -6,21 +6,19 @@ import { Button } from "@/components/ui/button"
 
 export function WelcomeBackModal() {
   const [isOpen, setIsOpen] = useState(false)
-  const [username, setUsername] = useState("")
 
   useEffect(() => {
     try {
       // Check if user is returning
       const lastVisit = localStorage.getItem("hamboi_last_visit")
-      const userName = localStorage.getItem("hamboi_username")
+      localStorage.removeItem("hamboi_username")
       const visitCount = Number.parseInt(localStorage.getItem("hamboi_visit_count") || "0")
 
-      if (lastVisit && userName) {
+      if (lastVisit) {
         const daysSinceLastVisit = Math.floor((Date.now() - Number.parseInt(lastVisit)) / (1000 * 60 * 60 * 24))
 
         // Show welcome back if they haven't visited in at least 1 day
         if (daysSinceLastVisit >= 1) {
-          setUsername(userName)
           setIsOpen(true)
         }
       }
@@ -52,7 +50,7 @@ export function WelcomeBackModal() {
             <Sparkles className="h-8 w-8 text-white" />
           </div>
 
-          <h2 className="text-2xl font-bold text-white">Welcome back, {username}!</h2>
+          <h2 className="text-2xl font-bold text-white">Welcome back!</h2>
 
           <p className="text-hamboi-text-muted">We're glad to see you again. How are you feeling today?</p>
 

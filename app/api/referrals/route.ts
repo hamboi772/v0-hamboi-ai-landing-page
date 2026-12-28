@@ -1,73 +1,31 @@
-import { type NextRequest, NextResponse } from "next/server"
-import { createClient } from "@supabase/supabase-js"
+import { privateJson } from "@/lib/private-response"
+import { createClient } from "@/lib/supabase/server"
 
-function generateCode(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-  let code = ""
-  for (let i = 0; i < 8; i++) {
-    code += chars.charAt(Math.floor(Math.random() * chars.length))
-  }
-  return code
-}
-
-export async function POST(request: NextRequest) {
+// Sharing remains available without tracking. Historic codes can only be read
+// by the matching authenticated account; no caller-supplied owner IDs are used.
+export async function GET() {
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+    const supabase = await createClient()
+    if (!supabase) return privateJson({ error: "Database not configured" }, { status: 503 })
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) return privateJson({ error: "Please sign in" }, { status: 401 })
 
-    if (!supabaseUrl || !supabaseKey) {
-      return NextResponse.json({ error: "Database not configured" }, { status: 503 })
-    }
-
-    const supabase = createClient(supabaseUrl, supabaseKey)
-
-    const body = await request.json()
-    const { referrer_id } = body
-
-    // Check if already exists
-    const { data: existing } = await supabase.from("referrals").select("*").eq("referrer_id", referrer_id).single()
-
-    if (existing) {
-      return NextResponse.json({ success: true, referral: existing })
-    }
-
-    // Create new
     const { data, error } = await supabase
       .from("referrals")
-      .insert({ referrer_id, referral_code: generateCode() })
-      .select()
-      .single()
+      .select("referral_code, referred_count, created_at")
+      .eq("referrer_id", user.id)
+      .order("created_at", { ascending: true })
+      .limit(1)
+      .maybeSingle()
 
     if (error) throw error
-
-    return NextResponse.json({ success: true, referral: data })
-  } catch (error) {
-    console.error("Referral error:", error)
-    return NextResponse.json({ error: "Failed to create referral" }, { status: 500 })
+    return privateJson({ success: true, referral: data || null })
+  } catch {
+    console.error("Referral lookup failed")
+    return privateJson({ error: "Could not load referral information" }, { status: 500 })
   }
 }
 
-export async function GET(request: NextRequest) {
-  try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-
-    if (!supabaseUrl || !supabaseKey) {
-      return NextResponse.json({ error: "Database not configured" }, { status: 503 })
-    }
-
-    const supabase = createClient(supabaseUrl, supabaseKey)
-
-    const { searchParams } = new URL(request.url)
-    const referrer_id = searchParams.get("referrer_id")
-
-    const { data, error } = await supabase.from("referrals").select("*").eq("referrer_id", referrer_id).single()
-
-    if (error && error.code !== "PGRST116") throw error
-
-    return NextResponse.json({ success: true, referral: data || null })
-  } catch (error) {
-    console.error("Fetch referral error:", error)
-    return NextResponse.json({ error: "Failed to fetch referral" }, { status: 500 })
-  }
+export async function POST() {
+  return privateJson({ error: "Referral code creation is paused. Share the public website instead." }, { status: 410 })
 }

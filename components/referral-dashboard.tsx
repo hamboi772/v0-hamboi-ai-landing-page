@@ -1,26 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
+import { SITE_URL } from "@/lib/site-url"
 import { toast } from "sonner"
 
 export function ReferralDashboard() {
   const [copied, setCopied] = useState(false)
 
-  const [userId] = useState(() => {
-    if (typeof window !== "undefined") {
-      let id = localStorage.getItem("hamboi_user_id")
-      if (!id) {
-        id = `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
-        localStorage.setItem("hamboi_user_id", id)
-      }
-      return id
-    }
-    return ""
-  })
-
-  const referralUrl = typeof window !== "undefined"
-    ? `${window.location.origin}?ref=${userId.substring(0, 8)}`
-    : ""
+  const referralUrl = SITE_URL
 
   const copyLink = async () => {
     try {
@@ -47,7 +34,7 @@ export function ReferralDashboard() {
       {/* Referral link */}
       <div style={{ marginBottom: 32 }}>
         <label style={{ fontSize: 12, fontWeight: 600, color: "#8B8B8B", display: "block", marginBottom: 10 }}>
-          Your referral link
+          Public website link
         </label>
         <div style={{ display: "flex", gap: 10 }}>
           <input
@@ -89,7 +76,7 @@ export function ReferralDashboard() {
       {/* Description */}
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: 24 }}>
         <p style={{ fontSize: 15, color: "#8B8B8B", lineHeight: 1.6 }}>
-          When someone signs up using your link, they'll join our community of teens supporting each other. No tracking, no spam — just real mental health support.
+          Share this public link without a referral identifier. Hamboi does not automatically track referrals or claim sign-ups from this link.
         </p>
       </div>
     </div>

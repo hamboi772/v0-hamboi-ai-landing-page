@@ -1,5 +1,6 @@
 // Hamboi Mindcare - Multi-Provider Fallback + Supabase Persistence
-import { type NextRequest, NextResponse } from "next/server"
+import { type NextRequest } from "next/server"
+import { privateJson } from "@/lib/private-response"
 import { createClient } from "@/lib/supabase/server"
 
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>()
@@ -173,9 +174,10 @@ async function callAI(messages: any[], assistantName: string): Promise<{ respons
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient()
-    const { data: { user } } = supabase
+    const identity = supabase
       ? await supabase.auth.getUser()
-      : { data: { user: null } }
+      : { data: { user: null }, error: null }
+    const user = identity.error ? null : identity.data.user
 
     const body = await request.json()
     const userMessage = body.message
@@ -184,13 +186,13 @@ export async function POST(request: NextRequest) {
     const assistantName = requestedName.replace(/[^a-zA-Z0-9 _-]/g, "").replace(/\s+/g, " ").trim().slice(0, 24) || "Hamboi"
 
     if (!userMessage || typeof userMessage !== "string" || !userMessage.trim()) {
-      return NextResponse.json({ error: "Message is required" }, { status: 400 })
+      return privateJson({ error: "Message is required" }, { status: 400 })
     }
     if (userMessage.trim().length > 500) {
-      return NextResponse.json({ error: "Please keep your message under 500 characters" }, { status: 400 })
+      return privateJson({ error: "Please keep your message under 500 characters" }, { status: 400 })
     }
     if (conversationId && (!supabase || !user)) {
-      return NextResponse.json({ error: "Please sign in to use saved chats" }, { status: 401 })
+      return privateJson({ error: "Please sign in to use saved chats" }, { status: 401 })
     }
 
     let conversation: { id: string; title: string; messages: any[] } | null = null
@@ -202,13 +204,13 @@ export async function POST(request: NextRequest) {
         .eq("user_id", user.id)
         .maybeSingle()
       if (error) throw error
-      if (!data) return NextResponse.json({ error: "Conversation not found" }, { status: 404 })
+      if (!data) return privateJson({ error: "Conversation not found" }, { status: 404 })
       conversation = data
     }
 
     const userMessageTrimmed = userMessage.trim()
     const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim()
-    if (!checkRateLimit(ip)) return NextResponse.json({ error: "Too many requests" }, { status: 429 })
+    if (!checkRateLimit(ip)) return privateJson({ error: "Too many requests" }, { status: 429 })
 
     const guestHistory = Array.isArray(body.history)
       ? body.history.slice(-12).flatMap((item: any) => {
@@ -245,9 +247,9 @@ export async function POST(request: NextRequest) {
       if (saveError) throw saveError
     }
 
-    return NextResponse.json({ response, title, _provider: provider })
+    return privateJson({ response, title, _provider: provider })
   } catch (error: any) {
     console.error("Chat request failed:", error?.message === "All providers failed" ? "All providers failed" : "request or storage")
-    return NextResponse.json({ error: "Chat is temporarily unavailable. Please try again." }, { status: 503 })
+    return privateJson({ error: "Chat is temporarily unavailable. Please try again." }, { status: 503 })
   }
 }

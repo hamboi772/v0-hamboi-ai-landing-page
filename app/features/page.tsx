@@ -11,7 +11,7 @@ import Link from "next/link"
 const wellnessTabs = [
   { value: "mood", label: "Mood tracker", shortLabel: "Mood", icon: HeartPulse },
   { value: "journal", label: "Journal", shortLabel: "Journal", icon: BookOpen },
-  { value: "referral", label: "Share & refer", shortLabel: "Share", icon: Share2 },
+  { value: "referral", label: "Share Hamboi", shortLabel: "Share", icon: Share2 },
 ] as const
 
 const tabClasses = "group min-h-13 min-w-0 flex-col gap-1.5 rounded-[0.875rem] border-transparent bg-transparent px-1 py-2.5 text-xs text-[#C6BFDC] hover:bg-white/[0.05] hover:text-white focus-visible:ring-[#61E6D2]/70 data-[state=active]:border-[#61E6D2]/30 data-[state=active]:bg-[#61E6D2]/10 data-[state=active]:text-[#ADF6E8] sm:min-h-14 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
