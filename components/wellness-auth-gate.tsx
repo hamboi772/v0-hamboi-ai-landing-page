@@ -172,6 +172,9 @@ export function WellnessAuthGate({ children, allowGuest = false }: { children: R
               {busy ? "Please wait…" : isCreatingAccount ? "Create account" : "Sign in"}
             </button>
           </form>
+          {!isCreatingAccount && (
+            <a href="/auth/forgot-password" className={linkStyle + " inline-flex items-center"}>Forgot password?</a>
+          )}
           <button type="button" onClick={() => { setIsCreatingAccount(!isCreatingAccount); setError(""); setMessage("") }} className={linkStyle}>
             {isCreatingAccount ? "Already have an account? Sign in" : "New here? Create an account"}
           </button>
