@@ -87,13 +87,15 @@ export default function PrivacyPage() {
             <section className="mb-10">
               <div className="flex items-center gap-3 mb-4">
                 <Users className="h-6 w-6 text-hamboi-purple" />
-                <h2 className="text-2xl font-bold m-0">For Users Under 18</h2>
+                <h2 className="text-2xl font-bold m-0">For Users Under 13</h2>
               </div>
               <p>
-                Hamboi is designed for teenagers aged 13–19. If you are under 18, review the terms with your parent or guardian. Share only information you are comfortable sending; avoid names, addresses, and other identifying details.
+                Hamboi is designed for teenagers aged 13–19. Our terms require verifiable parental consent for users under 13. Do not use the service until that consent has been arranged.
               </p>
+              <h3 className="text-lg font-semibold mt-6">Guidance for teenagers and guardians</h3>
               <ul className="space-y-2">
-                <li>Our terms require verifiable parental consent for users under 13. Do not use the service until that consent has been arranged.</li>
+                <li>If you are under 18, review the terms with your parent or guardian.</li>
+                <li>Share only information you are comfortable sending; avoid names, addresses, and other identifying details.</li>
                 <li>Parents and guardians can contact us with privacy questions or requests; we must consider applicable privacy rights and verify authority before disclosing data.</li>
                 <li>We never target advertising to minors</li>
               </ul>
