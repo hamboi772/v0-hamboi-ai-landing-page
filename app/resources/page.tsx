@@ -4,11 +4,12 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { getAllMarkdownArticles } from "@/lib/markdown-utils"
+import { readingResources } from "@/lib/book-content"
 import { nigerianMentalHealthResources } from "@/lib/data/nigerian-mental-health-resources"
 
 export const metadata = {
-  title: "Resources | Hamboi Mindcare",
-  description: "Explore mental health resources, student stories, and crisis support available across Nigeria.",
+  title: "Teen Mental Health Resources in Nigeria | Hamboi MindCare",
+  description: "Find published mental health support contacts in Nigeria, student stories, free WHO and UNICEF guides, and recommended reading for teenagers.",
 }
 
 export default function ResourcesPage() {
@@ -194,6 +195,31 @@ export default function ResourcesPage() {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Direct, server-rendered links to every reading resource. */}
+      <section aria-labelledby="reading-library-title" className="pb-24 pt-12 border-t border-hamboi-purple/20">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <div className="flex items-center gap-3 mb-4">
+            <BookOpen aria-hidden="true" className="w-8 h-8 text-hamboi-cyan" />
+            <h2 id="reading-library-title" className="text-3xl font-bold">Reading Library</h2>
+          </div>
+          <p className="text-hamboi-text-muted mb-8 max-w-2xl">
+            Explore free guides and recommended books from their original publishers. These are educational resources, not a substitute for professional support.
+          </p>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {readingResources.map((resource) => (
+              <li key={resource.id}>
+                <Link href={`/read/${resource.id}`} className="block h-full rounded-2xl border border-hamboi-purple/40 bg-hamboi-dark-card p-5 transition-colors hover:border-hamboi-cyan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hamboi-cyan">
+                  <span className="text-xs text-hamboi-green">{resource.category}</span>
+                  <h3 className="mt-2 text-lg font-bold text-white">{resource.title}</h3>
+                  <p className="mt-1 text-sm text-hamboi-text-muted">{resource.author}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-hamboi-text-muted">{resource.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

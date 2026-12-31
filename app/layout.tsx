@@ -11,9 +11,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Resolve each page against its own pathname, including individual articles.
   alternates: { canonical: "./" },
-  title: "Hamboi Mindcare - Your Mental Health Companion for Teens",
+  title: "Hamboi MindCare | Mental Health Resources for Teens in Nigeria",
   description:
-    "Explore youth-led mental health resources, articles, mood tracking, journaling and supportive AI chat for teenagers. Not an emergency service.",
+    "Youth-led mental health resources for teenagers in Nigeria: student stories, mood tracking, journaling and supportive AI chat. Not an emergency service.",
   keywords: ["mental health", "teens", "anxiety", "stress", "AI companion", "teen support", "emotional wellness"],
   authors: [{ name: "Abdulhameed Abolarinwa Abiodun" }],
   manifest: "/manifest.json",

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
 import { getReadingResource, readingResources } from "@/lib/book-content"
+import { SITE_URL } from "@/lib/site-url"
 
 type Params = { bookId: string }
 
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   return {
     title: `${resource.title} | Hamboi Mindcare Reading Library`,
     description: resource.description,
+    alternates: { canonical: SITE_URL + "/read/" + encodeURIComponent(resource.id) },
   }
 }
 
