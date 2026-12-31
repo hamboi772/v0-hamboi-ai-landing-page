@@ -53,7 +53,7 @@ function walk(e){if(Array.isArray(e))return e.flatMap(walk);if(!React.isValidEle
  assert.ok(!calls.some(x=>x.update))
  updateError=true;assert.equal((await api.POST(post(good))).status,400);assert.ok(jarValues.has(marker));updateError=false
  let response=await api.POST(post(good));assert.deepEqual(response.body,{success:true,signedOut:true});assert.match(response.headers.get('cache-control'),/no-store/);assert.ok(!jarValues.has(marker));assert.equal((await api.POST(post(good))).status,401);assert.ok(calls.some(x=>x.signOut?.scope==='global'))
- redirect(await callback.GET(reqGet(site+'/auth/recovery?token_hash=SYNTHETIC-HASH&type=signup')));assert.ok(calls.some(x=>x.verify?.type==='recovery'));assert.ok(jarValues.has(marker))
+ redirect(await callback.GET(reqGet(site+'/auth/recovery?token_hash=SYNTHETIC-HASH&type=signup')),true);assert.ok(!calls.some(x=>x.verify));assert.ok(!jarValues.has(marker));redirect(await callback.GET(reqGet(site+'/auth/recovery?code=SYNTHETIC-CODE&code=EXTRA')),true);assert.ok(!jarValues.has(marker))
  assert.equal((await callback.GET(reqGet('https://preview.invalid/auth/recovery?code=NEVER-EXCHANGE'))).status,403);assert.ok(!calls.some(x=>x.exchange==='NEVER-EXCHANGE'))
  assert.equal((await api.GET(reqGet('https://preview.invalid/api/auth/reset-password'))).status,403)
  // UI email requests are mocked, and preview origin cannot initiate a reset.
@@ -66,5 +66,5 @@ function walk(e){if(Array.isArray(e))return e.flatMap(walk);if(!React.isValidEle
  assert.ok(changes.some(x=>typeof x.v==='string'&&x.v.includes("If there’s an account")))
  global.window.location.href='https://preview.invalid/auth/forgot-password'
  const before=calls.length;await form.props.onSubmit({preventDefault(){},currentTarget:{email:'synthetic@example.invalid'}});assert.equal(calls.length,before)
- console.log('PASS: recovery-only code/hash, origin protection, session binding, expired/mismatched links, password match/strength, one-time marker, global sign-out, generic recovery request, preview email blocked.')
+ console.log('PASS: recovery-only PKCE code, raw token hashes and duplicate codes rejected, origin protection, session binding, expired/mismatched links, password match/strength, one-time marker, global sign-out, generic recovery request, preview email blocked.')
 })().catch(e=>{console.error(e);process.exitCode=1})

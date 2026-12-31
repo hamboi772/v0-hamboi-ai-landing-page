@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               <Shield className="h-8 w-8 text-hamboi-purple" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Privacy Policy</h1>
-            <p className="text-muted-foreground">Last updated: December 28, 2026</p>
+            <p className="text-muted-foreground">Last updated: December 31, 2026</p>
           </div>
 
           <div className="prose prose-lg max-w-none">
@@ -70,6 +70,12 @@ export default function PrivacyPage() {
                 To generate a reply, Hamboi may send your message and recent chat history to an AI provider.
                 Depending on the site’s configuration and which service is available, that may be Groq, Cerebras,
                 SambaNova, or OpenRouter.
+              </p>
+              <p className="mt-4">
+                Supabase Auth uses Resend to deliver account emails, including sign-up confirmations and password
+                reset links. Resend receives your email address, the account message and delivery information.
+                On our current free plan, email content and logs are retained for up to 30 days and stored in
+                the United States. We do not include journal entries, mood notes or chat messages in these emails.
               </p>
             </section>
 
